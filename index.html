@@ -1,1822 +1,1994 @@
-<title>حلقتي</title>
-<meta name="claude:viewport-fit-sides" content="cover" />
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
-/>
-<style>
-  :root {
-    --bg: #f6f5f1;
-    --surface: #ffffff;
-    --ink: #1d2a33;
-    --muted: #6b7680;
-    --brand: #1f5f7a;
-    --brand-2: #3d8ba6;
-    --soft: #e4edf1;
-    --amber: #d8a23a;
-    --warn: #b4441d;
-    --warn-soft: #fbe8df;
-    --line: #dfe6ea;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0e1519;
-      --surface: #162027;
-      --ink: #e8eef2;
-      --muted: #97a6b0;
-      --brand: #7fc4dc;
-      --brand-2: #9fd7e8;
-      --soft: #1c2d37;
-      --amber: #e5b653;
-      --warn: #f0a07c;
-      --warn-soft: #3a251d;
-      --line: #263640;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0e1519;
-    --surface: #162027;
-    --ink: #e8eef2;
-    --muted: #97a6b0;
-    --brand: #7fc4dc;
-    --brand-2: #9fd7e8;
-    --soft: #1c2d37;
-    --amber: #e5b653;
-    --warn: #f0a07c;
-    --warn-soft: #3a251d;
-    --line: #263640;
-    color-scheme: dark;
-  }
-  * {
-    box-sizing: border-box;
-  }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font:
-      500 15px/1.75 Tajawal,
-      "Noto Sans Arabic",
-      Tahoma,
-      sans-serif;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    padding-block: 18px 60px;
-  }
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-  }
-  .brand {
-    font-weight: 800;
-    font-size: 30px;
-    color: var(--brand);
-    line-height: 1;
-  }
-  .brand small {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-  .teacher {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .teacher span {
-    font-size: 13px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .tabs {
-    display: flex;
-    gap: 6px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 4px;
-    border-radius: 14px;
-    margin-bottom: 16px;
-  }
-  .tabs button {
-    flex: 1;
-    background: transparent;
-    color: var(--muted);
-    border: 0;
-    border-radius: 10px;
-    padding: 9px;
-    font-weight: 700;
-  }
-  .tabs button.on {
-    background: var(--brand);
-    color: #fff;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 14px;
-    min-width: 0;
-  }
-  .card h2 {
-    font-size: 20px;
-    font-weight: 800;
-    margin: 0 0 8px;
-  }
-  .muted {
-    color: var(--muted);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .grid3 {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-  }
-  @media (max-width: 440px) {
-    .grid,
-    .grid3 {
-      grid-template-columns: 1fr;
-    }
-  }
-  .people {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 12px;
-  }
-  label {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 4px;
-    font-weight: 700;
-  }
-  input,
-  select,
-  textarea {
-    width: 100%;
-    font: inherit;
-    color: var(--ink);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 9px 12px;
-    min-width: 0;
-  }
-  textarea {
-    min-height: 80px;
-    resize: vertical;
-  }
-  input[type="checkbox"],
-  input[type="radio"] {
-    width: auto;
-  }
-  :focus-visible {
-    outline: 2px solid var(--amber);
-    outline-offset: 2px;
-  }
-  button {
-    font: inherit;
-    cursor: pointer;
-    border: 0;
-    border-radius: 12px;
-    padding: 10px 16px;
-    background: var(--brand);
-    color: #fff;
-    font-weight: 700;
-  }
-  button.ghost {
-    background: var(--soft);
-    color: var(--brand);
-  }
-  button.danger {
-    background: var(--warn-soft);
-    color: var(--warn);
-  }
-  button.small {
-    padding: 6px 12px;
-    font-size: 13px;
-  }
-  .pcard {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    text-align: start;
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    font-weight: 500;
-    padding: 16px;
-    border-radius: 18px;
-  }
-  .pcard b {
-    font-size: 19px;
-    font-weight: 800;
-  }
-  .pcard .big {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--brand);
-    margin-top: 6px;
-  }
-  .pcard .bar {
-    height: 6px;
-    border-radius: 9px;
-    background: var(--soft);
-    overflow: hidden;
-    margin-top: 8px;
-  }
-  .pcard .bar i {
-    display: block;
-    height: 100%;
-    background: var(--brand-2);
-  }
-  .ring {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: conic-gradient(var(--brand) calc(var(--p) * 1%), var(--soft) 0);
-    display: grid;
-    place-items: center;
-    flex: none;
-  }
-  .ring span {
-    width: 74px;
-    height: 74px;
-    border-radius: 50%;
-    background: var(--surface);
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 17px;
-  }
-  .hero {
-    display: flex;
-    gap: 18px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .hero .txt {
-    flex: 1;
-    min-width: 200px;
-  }
-  .stack {
-    display: flex;
-    height: 12px;
-    border-radius: 9px;
-    overflow: hidden;
-    background: var(--soft);
-    margin: 10px 0 6px;
-  }
-  .stack i {
-    display: block;
-    height: 100%;
-  }
-  .legend {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .legend i {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    border-radius: 3px;
-    margin-inline-end: 5px;
-  }
-  .juz {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 5px;
-    margin-top: 10px;
-  }
-  .juz div {
-    aspect-ratio: 1;
-    border-radius: 7px;
-    display: grid;
-    place-items: center;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--soft);
-    color: var(--ink);
-    min-width: 0;
-  }
-  .alert {
-    background: var(--warn-soft);
-    color: var(--warn);
-    padding: 8px 12px;
-    border-radius: 12px;
-    margin: 8px 0;
-    font-weight: 700;
-  }
-  .sess {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 0;
-    border-top: 1px solid var(--line);
-  }
-  .tag {
-    display: inline-block;
-    font-size: 12px;
-    padding: 1px 9px;
-    border-radius: 99px;
-    background: var(--soft);
-    color: var(--brand);
-    margin-inline-end: 4px;
-    font-weight: 700;
-  }
-  .tag.w {
-    background: var(--warn-soft);
-    color: var(--warn);
-  }
-  .check {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    padding: 9px 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    margin: 0 0 6px;
-    cursor: pointer;
-    background: var(--surface);
-  }
-  .seg {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-  }
-  .seg label {
-    margin: 0;
-    cursor: pointer;
-    background: var(--soft);
-    color: var(--brand);
-    padding: 8px 14px;
-    border-radius: 99px;
-    font-weight: 700;
-  }
-  .seg input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-  }
-  .seg input:checked + span {
-    color: #fff;
-  }
-  .seg label:has(input:checked) {
-    background: var(--brand);
-    color: #fff;
-  }
-  .toast {
-    position: fixed;
-    bottom: max(20px, env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--ink);
-    color: var(--bg);
-    padding: 9px 18px;
-    border-radius: 99px;
-    opacity: 0;
-    transition: opacity 0.25s;
-    pointer-events: none;
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .toast.show {
-    opacity: 1;
-  }
-  details summary {
-    cursor: pointer;
-    color: var(--brand);
-    font-weight: 800;
-  }
-  .preview {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 12px;
-    overflow: hidden;
-  }
-</style>
-
-<style id="report-css">
-  .rep {
-    background: #fff;
-    color: #1d2a33;
-    font-family: Tajawal, "Noto Sans Arabic", Tahoma, sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-    position: relative;
-    overflow: hidden;
-  }
-  .rep h1 {
-    margin: 0;
-    font-weight: 800;
-    line-height: 1.15;
-  }
-  .rep .k {
-    font-size: 12px;
-    color: #1f5f7a;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-  .rep .meta {
-    color: #6b7680;
-    font-size: 13px;
-  }
-  /* general: short, one page, big numbers */
-  .rep.g {
-    padding: 30px 32px;
-    min-height: 520px;
-  }
-  .rep.g::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 8px;
-    background: #1f5f7a;
-  }
-  .rep.g h1 {
-    font-size: 40px;
-    margin-top: 10px;
-  }
-  .rep.g .hero-n {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 14px;
-    margin: 22px 0 18px;
-  }
-  .rep.g .hero-n .b {
-    background: #1f5f7a;
-    color: #fff;
-    border-radius: 18px;
-    padding: 22px;
-  }
-  .rep.g .hero-n .b .n {
-    font-size: 58px;
-    font-weight: 800;
-    line-height: 1;
-  }
-  .rep.g .hero-n .s {
-    background: #eaf2f6;
-    border-radius: 18px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .rep.g .hero-n .s .n {
-    font-size: 30px;
-    font-weight: 800;
-    color: #1f5f7a;
-    line-height: 1.1;
-  }
-  .rep.g .row3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .rep.g .row3 div {
-    border-top: 3px solid #d8a23a;
-    padding-top: 8px;
-  }
-  .rep.g .row3 b {
-    display: block;
-    font-size: 22px;
-    font-weight: 800;
-  }
-  .rep.g .row3 span {
-    font-size: 12.5px;
-    color: #6b7680;
-  }
-  /* detailed: sectioned document, different structure */
-  .rep.d {
-    padding: 30px 34px;
-  }
-  .rep.d header {
-    border-bottom: 3px solid #1f5f7a;
-    padding-bottom: 14px;
-    margin-bottom: 6px;
-  }
-  .rep.d header h1 {
-    font-size: 34px;
-    margin-top: 6px;
-  }
-  .rep.d section {
-    margin-top: 22px;
-    break-inside: avoid;
-  }
-  .rep.d .sec {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    border-bottom: 1px solid #dfe6ea;
-    padding-bottom: 6px;
-    margin-bottom: 10px;
-  }
-  .rep.d .sec i {
-    font-style: normal;
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-    background: #1f5f7a;
-    border-radius: 8px;
-    padding: 2px 9px;
-  }
-  .rep.d .sec b {
-    font-size: 18px;
-    font-weight: 800;
-  }
-  .rep.d table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12.5px;
-  }
-  .rep.d th {
-    background: #eaf2f6;
-    color: #1f5f7a;
-    font-weight: 800;
-    text-align: start;
-    padding: 6px 8px;
-  }
-  .rep.d td {
-    border-bottom: 1px solid #e3eaee;
-    padding: 6px 8px;
-    vertical-align: top;
-  }
-  .rep.d .kv {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-  .rep.d .kv div {
-    background: #f3f7f9;
-    border-radius: 12px;
-    padding: 10px;
-  }
-  .rep.d .kv b {
-    display: block;
-    font-size: 20px;
-    font-weight: 800;
-    color: #1f5f7a;
-  }
-  .rep.d .kv span {
-    font-size: 12px;
-    color: #6b7680;
-  }
-  .rep .juzrow {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 4px;
-  }
-  .rep .juzrow div {
-    border-radius: 6px;
-    text-align: center;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 0;
-  }
-  .rep .juzrow small {
-    display: block;
-    font-weight: 500;
-    font-size: 10px;
-    color: #1d2a33;
-    opacity: 0.8;
-  }
-  .rep.d .note {
-    border-inline-start: 3px solid #d8a23a;
-    padding: 4px 12px;
-    margin: 6px 0;
-    background: #fbf8f1;
-    border-radius: 0 10px 10px 0;
-  }
-  .rep.d .foot {
-    margin-top: 24px;
-    font-size: 11.5px;
-    color: #6b7680;
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #dfe6ea;
-    padding-top: 8px;
-  }
-  @media print {
-    .rep.d section {
-      break-inside: avoid;
-    }
-    .rep.d {
-      break-after: page;
-    }
-  }
-</style>
-
-<div class="top">
-  <div class="brand">حلقتي<small>سجل الحفظ والمراجعة والحضور</small></div>
-  <div class="teacher">
-    <span>المعلم</span
-    ><input
-      id="teacher"
-      style="width: 200px"
-      placeholder="اسم المعلم"
-      onchange="setTeacher(this.value)"
-    /><button type="button" class="ghost small" onclick="signOutNow()">
-      خروج
-    </button>
-  </div>
-</div>
-<nav class="tabs">
-  <button type="button" id="t-home" onclick="go('home')">الطلاب</button
-  ><button type="button" id="t-rep" onclick="go('reports')">التقارير</button>
-</nav>
-<main id="app"></main>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-<script>
-  const KEY = "halaqati.v3";
-  const SURAHS = [
-    ["الفاتحة", 7],
-    ["البقرة", 286],
-    ["آل عمران", 200],
-    ["النساء", 176],
-    ["المائدة", 120],
-    ["الأنعام", 165],
-    ["الأعراف", 206],
-    ["الأنفال", 75],
-    ["التوبة", 129],
-    ["يونس", 109],
-    ["هود", 123],
-    ["يوسف", 111],
-    ["الرعد", 43],
-    ["إبراهيم", 52],
-    ["الحجر", 99],
-    ["النحل", 128],
-    ["الإسراء", 111],
-    ["الكهف", 110],
-    ["مريم", 98],
-    ["طه", 135],
-    ["الأنبياء", 112],
-    ["الحج", 78],
-    ["المؤمنون", 118],
-    ["النور", 64],
-    ["الفرقان", 77],
-    ["الشعراء", 227],
-    ["النمل", 93],
-    ["القصص", 88],
-    ["العنكبوت", 69],
-    ["الروم", 60],
-    ["لقمان", 34],
-    ["السجدة", 30],
-    ["الأحزاب", 73],
-    ["سبإ", 54],
-    ["فاطر", 45],
-    ["يس", 83],
-    ["الصافات", 182],
-    ["ص", 88],
-    ["الزمر", 75],
-    ["غافر", 85],
-    ["فصلت", 54],
-    ["الشورى", 53],
-    ["الزخرف", 89],
-    ["الدخان", 59],
-    ["الجاثية", 37],
-    ["الأحقاف", 35],
-    ["محمد", 38],
-    ["الفتح", 29],
-    ["الحجرات", 18],
-    ["ق", 45],
-    ["الذاريات", 60],
-    ["الطور", 49],
-    ["النجم", 62],
-    ["القمر", 55],
-    ["الرحمن", 78],
-    ["الواقعة", 96],
-    ["الحديد", 29],
-    ["المجادلة", 22],
-    ["الحشر", 24],
-    ["الممتحنة", 13],
-    ["الصف", 14],
-    ["الجمعة", 11],
-    ["المنافقون", 11],
-    ["التغابن", 18],
-    ["الطلاق", 12],
-    ["التحريم", 12],
-    ["الملك", 30],
-    ["القلم", 52],
-    ["الحاقة", 52],
-    ["المعارج", 44],
-    ["نوح", 28],
-    ["الجن", 28],
-    ["المزمل", 20],
-    ["المدثر", 56],
-    ["القيامة", 40],
-    ["الإنسان", 31],
-    ["المرسلات", 50],
-    ["النبأ", 40],
-    ["النازعات", 46],
-    ["عبس", 42],
-    ["التكوير", 29],
-    ["الانفطار", 19],
-    ["المطففين", 36],
-    ["الانشقاق", 25],
-    ["البروج", 22],
-    ["الطارق", 17],
-    ["الأعلى", 19],
-    ["الغاشية", 26],
-    ["الفجر", 30],
-    ["البلد", 20],
-    ["الشمس", 15],
-    ["الليل", 21],
-    ["الضحى", 11],
-    ["الشرح", 8],
-    ["التين", 8],
-    ["العلق", 19],
-    ["القدر", 5],
-    ["البينة", 8],
-    ["الزلزلة", 8],
-    ["العاديات", 11],
-    ["القارعة", 11],
-    ["التكاثر", 8],
-    ["العصر", 3],
-    ["الهمزة", 9],
-    ["الفيل", 5],
-    ["قريش", 4],
-    ["الماعون", 7],
-    ["الكوثر", 3],
-    ["الكافرون", 6],
-    ["النصر", 3],
-    ["المسد", 5],
-    ["الإخلاص", 4],
-    ["الفلق", 5],
-    ["الناس", 6],
-  ];
-  // Juz start positions [surah, ayah] (standard Mushaf divisions)
-  const JUZ_START = [
-    [1, 1],
-    [2, 142],
-    [2, 253],
-    [3, 93],
-    [4, 24],
-    [4, 148],
-    [5, 82],
-    [6, 111],
-    [7, 88],
-    [8, 41],
-    [9, 93],
-    [11, 6],
-    [12, 53],
-    [15, 1],
-    [17, 1],
-    [18, 75],
-    [21, 1],
-    [23, 1],
-    [25, 21],
-    [27, 56],
-    [29, 46],
-    [33, 31],
-    [36, 28],
-    [39, 32],
-    [41, 47],
-    [46, 1],
-    [51, 31],
-    [58, 1],
-    [67, 1],
-    [78, 1],
-  ];
-  const TOTAL = 6236;
-  const ATT = { present: "حاضر", late: "متأخر", absent: "غائب", excuse: "عذر" };
-  const ATT_COLOR = {
-    present: "#1f5f7a",
-    late: "#d8a23a",
-    absent: "#b4441d",
-    excuse: "#9aa7b0",
-  };
-  const GRADE = { strong: "متقن", good: "جيد", redo: "يحتاج إعادة" };
-  const GRADE_COLOR = { strong: "#1f5f7a", good: "#6fa8bf", redo: "#d8a23a" };
-
-  // Quran positions
-  const OFF = [0];
-  SURAHS.forEach((s) => OFF.push(OFF[OFF.length - 1] + s[1]));
-  function gi(s, a) {
-    return OFF[s - 1] + a - 1;
-  }
-  const JG = JUZ_START.map(([s, a]) => gi(s, a));
-  function juzOf(g) {
-    let j = 0;
-    for (let k = 0; k < 30; k++) if (JG[k] <= g) j = k;
-    return j + 1;
-  }
-  function refOf(g) {
-    let k = 0;
-    while (k < 113 && OFF[k + 1] <= g) k++;
-    return { s: k + 1, a: g - OFF[k] + 1 };
-  }
-  function sName(s) {
-    return SURAHS[s - 1][0];
-  }
-  function ayatOf(s) {
-    return SURAHS[s - 1][1];
-  }
-  function validRange(r) {
-    if (!r) return false;
-    const { fs, fa, ts, ta } = r;
-    if (![fs, fa, ts, ta].every(Number.isInteger)) return false;
-    if (fs < 1 || ts < 1 || fs > 114 || ts > 114) return false;
-    if (fa < 1 || fa > ayatOf(fs) || ta < 1 || ta > ayatOf(ts)) return false;
-    return gi(ts, ta) >= gi(fs, fa);
-  }
-  function rangeCount(r) {
-    return gi(r.ts, r.ta) - gi(r.fs, r.fa) + 1;
-  }
-  function rangeText(r, short) {
-    if (!r) return "—";
-    if (r.fs === r.ts)
-      return short
-        ? sName(r.fs) + " " + r.fa + "–" + r.ta
-        : "سورة " + sName(r.fs) + " من الآية " + r.fa + " إلى الآية " + r.ta;
-    return short
-      ? sName(r.fs) + " " + r.fa + " – " + sName(r.ts) + " " + r.ta
-      : "من سورة " +
-          sName(r.fs) +
-          " الآية " +
-          r.fa +
-          " إلى سورة " +
-          sName(r.ts) +
-          " الآية " +
-          r.ta;
-  }
-
-  let data = { students: [], teacher: "" };
-  let me = null,
-    ready = false;
-  let view = "home",
-    sel = null,
-    repSel = new Set(),
-    repType = "general";
-
-  function esc(s) {
-    return String(s ?? "").replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
-  }
-  function uid() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  }
-  function today() {
-    return new Date().toISOString().slice(0, 10);
-  }
-  function daysAgo(d) {
-    return (Date.now() - new Date(d).getTime()) / 86400000;
-  }
-  function cur() {
-    return data.students.find((x) => x.id === sel);
-  }
-  function toast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(t._h);
-    t._h = setTimeout(() => t.classList.remove("show"), 2200);
-  }
-
-  // Storage lives in Firebase (see the module script at the bottom). One document per student under users/<uid>/students; the teacher's name in users/<uid>.
-  let started = false,
-    authChecked = false,
-    unsubS = null,
-    unsubP = null;
-  function saveStudent(st) {
-    if (!me) {
-      toast("سجّل الدخول أولاً");
-      return;
-    }
-    HDB.saveStudent(me, st).catch(() => toast("تعذّر الحفظ، تأكد من الاتصال"));
-  }
-  function start() {
-    if (started || !window.HDB) return;
-    started = true;
-    HDB.onUser((uid) => {
-      authChecked = true;
-      me = uid;
-      if (unsubS) {
-        unsubS();
-        unsubS = null;
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1f5f7a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="حلقتي" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <title>حلقتي</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --surface: #ffffff;
+        --ink: #1d2a33;
+        --muted: #6b7680;
+        --brand: #1f5f7a;
+        --brand-2: #3d8ba6;
+        --soft: #e4edf1;
+        --amber: #d8a23a;
+        --warn: #b4441d;
+        --warn-soft: #fbe8df;
+        --line: #dfe6ea;
       }
-      if (unsubP) {
-        unsubP();
-        unsubP = null;
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0e1519;
+          --surface: #162027;
+          --ink: #e8eef2;
+          --muted: #97a6b0;
+          --brand: #7fc4dc;
+          --brand-2: #9fd7e8;
+          --soft: #1c2d37;
+          --amber: #e5b653;
+          --warn: #f0a07c;
+          --warn-soft: #3a251d;
+          --line: #263640;
+          color-scheme: dark;
+        }
       }
-      if (!uid) {
-        data = { students: [], teacher: "" };
+      :root[data-theme="dark"] {
+        --bg: #0e1519;
+        --surface: #162027;
+        --ink: #e8eef2;
+        --muted: #97a6b0;
+        --brand: #7fc4dc;
+        --brand-2: #9fd7e8;
+        --soft: #1c2d37;
+        --amber: #e5b653;
+        --warn: #f0a07c;
+        --warn-soft: #3a251d;
+        --line: #263640;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 15px/1.75 Tajawal,
+          "Noto Sans Arabic",
+          Tahoma,
+          sans-serif;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        padding-block: 18px 60px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 30px;
+        color: var(--brand);
+        line-height: 1;
+      }
+      .brand small {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .teacher {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .teacher span {
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 4px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+      }
+      .tabs button {
+        flex: 1;
+        background: transparent;
+        color: var(--muted);
+        border: 0;
+        border-radius: 10px;
+        padding: 9px;
+        font-weight: 700;
+      }
+      .tabs button.on {
+        background: var(--brand);
+        color: #fff;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 14px;
+        min-width: 0;
+      }
+      .card h2 {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 0 0 8px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 440px) {
+        .grid,
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .people {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 4px;
+        font-weight: 700;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px 12px;
+        min-width: 0;
+      }
+      textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      input[type="checkbox"],
+      input[type="radio"] {
+        width: auto;
+      }
+      :focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 2px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+        border-radius: 12px;
+        padding: 10px 16px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 700;
+      }
+      button.ghost {
+        background: var(--soft);
+        color: var(--brand);
+      }
+      button.danger {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      button.small {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+      .pcard {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: start;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        font-weight: 500;
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .pcard b {
+        font-size: 19px;
+        font-weight: 800;
+      }
+      .pcard .big {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--brand);
+        margin-top: 6px;
+      }
+      .pcard .bar {
+        height: 6px;
+        border-radius: 9px;
+        background: var(--soft);
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .pcard .bar i {
+        display: block;
+        height: 100%;
+        background: var(--brand-2);
+      }
+      .ring {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--brand) calc(var(--p) * 1%),
+          var(--soft) 0
+        );
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .ring span {
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: var(--surface);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 17px;
+      }
+      .hero {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .hero .txt {
+        flex: 1;
+        min-width: 200px;
+      }
+      .stack {
+        display: flex;
+        height: 12px;
+        border-radius: 9px;
+        overflow: hidden;
+        background: var(--soft);
+        margin: 10px 0 6px;
+      }
+      .stack i {
+        display: block;
+        height: 100%;
+      }
+      .legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .legend i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        margin-inline-end: 5px;
+      }
+      .juz {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 5px;
+        margin-top: 10px;
+      }
+      .juz div {
+        aspect-ratio: 1;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--soft);
+        color: var(--ink);
+        min-width: 0;
+      }
+      .alert {
+        background: var(--warn-soft);
+        color: var(--warn);
+        padding: 8px 12px;
+        border-radius: 12px;
+        margin: 8px 0;
+        font-weight: 700;
+      }
+      .sess {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        padding: 1px 9px;
+        border-radius: 99px;
+        background: var(--soft);
+        color: var(--brand);
+        margin-inline-end: 4px;
+        font-weight: 700;
+      }
+      .tag.w {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .check {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 0 0 6px;
+        cursor: pointer;
+        background: var(--surface);
+      }
+      .seg {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .seg label {
+        margin: 0;
+        cursor: pointer;
+        background: var(--soft);
+        color: var(--brand);
+        padding: 8px 14px;
+        border-radius: 99px;
+        font-weight: 700;
+      }
+      .seg input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .seg input:checked + span {
+        color: #fff;
+      }
+      .seg label:has(input:checked) {
+        background: var(--brand);
+        color: #fff;
+      }
+      .toast {
+        position: fixed;
+        bottom: max(20px, env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 9px 18px;
+        border-radius: 99px;
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      details summary {
+        cursor: pointer;
+        color: var(--brand);
+        font-weight: 800;
+      }
+      .preview {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 12px;
+        overflow: hidden;
+      }
+    </style>
+
+    <style id="report-css">
+      .rep {
+        background: #fff;
+        color: #1d2a33;
+        font-family: Tajawal, "Noto Sans Arabic", Tahoma, sans-serif;
+        font-size: 14px;
+        line-height: 1.7;
+        position: relative;
+        overflow: hidden;
+      }
+      .rep h1 {
+        margin: 0;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .rep .k {
+        font-size: 12px;
+        color: #1f5f7a;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .rep .meta {
+        color: #6b7680;
+        font-size: 13px;
+      }
+      /* general: short, one page, big numbers */
+      .rep.g {
+        padding: 30px 32px;
+        min-height: 520px;
+      }
+      .rep.g::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 8px;
+        background: #1f5f7a;
+      }
+      .rep.g h1 {
+        font-size: 40px;
+        margin-top: 10px;
+      }
+      .rep.g .hero-n {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 14px;
+        margin: 22px 0 18px;
+      }
+      .rep.g .hero-n .b {
+        background: #1f5f7a;
+        color: #fff;
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .rep.g .hero-n .b .n {
+        font-size: 58px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .rep.g .hero-n .s {
+        background: #eaf2f6;
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .rep.g .hero-n .s .n {
+        font-size: 30px;
+        font-weight: 800;
+        color: #1f5f7a;
+        line-height: 1.1;
+      }
+      .rep.g .row3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .rep.g .row3 div {
+        border-top: 3px solid #d8a23a;
+        padding-top: 8px;
+      }
+      .rep.g .row3 b {
+        display: block;
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .rep.g .row3 span {
+        font-size: 12.5px;
+        color: #6b7680;
+      }
+      /* detailed: sectioned document, different structure */
+      .rep.d {
+        padding: 30px 34px;
+      }
+      .rep.d header {
+        border-bottom: 3px solid #1f5f7a;
+        padding-bottom: 14px;
+        margin-bottom: 6px;
+      }
+      .rep.d header h1 {
+        font-size: 34px;
+        margin-top: 6px;
+      }
+      .rep.d section {
+        margin-top: 22px;
+        break-inside: avoid;
+      }
+      .rep.d .sec {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        border-bottom: 1px solid #dfe6ea;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .rep.d .sec i {
+        font-style: normal;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fff;
+        background: #1f5f7a;
+        border-radius: 8px;
+        padding: 2px 9px;
+      }
+      .rep.d .sec b {
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .rep.d table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      .rep.d th {
+        background: #eaf2f6;
+        color: #1f5f7a;
+        font-weight: 800;
+        text-align: start;
+        padding: 6px 8px;
+      }
+      .rep.d td {
+        border-bottom: 1px solid #e3eaee;
+        padding: 6px 8px;
+        vertical-align: top;
+      }
+      .rep.d .kv {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .rep.d .kv div {
+        background: #f3f7f9;
+        border-radius: 12px;
+        padding: 10px;
+      }
+      .rep.d .kv b {
+        display: block;
+        font-size: 20px;
+        font-weight: 800;
+        color: #1f5f7a;
+      }
+      .rep.d .kv span {
+        font-size: 12px;
+        color: #6b7680;
+      }
+      .rep .juzrow {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 4px;
+      }
+      .rep .juzrow div {
+        border-radius: 6px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 0;
+      }
+      .rep .juzrow small {
+        display: block;
+        font-weight: 500;
+        font-size: 10px;
+        color: #1d2a33;
+        opacity: 0.8;
+      }
+      .rep.d .note {
+        border-inline-start: 3px solid #d8a23a;
+        padding: 4px 12px;
+        margin: 6px 0;
+        background: #fbf8f1;
+        border-radius: 0 10px 10px 0;
+      }
+      .rep.d .foot {
+        margin-top: 24px;
+        font-size: 11.5px;
+        color: #6b7680;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #dfe6ea;
+        padding-top: 8px;
+      }
+      @media print {
+        .rep.d section {
+          break-inside: avoid;
+        }
+        .rep.d {
+          break-after: page;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="brand">حلقتي<small>سجل الحفظ والمراجعة والحضور</small></div>
+      <div class="teacher">
+        <span>المعلم</span
+        ><input
+          id="teacher"
+          style="width: 200px"
+          placeholder="اسم المعلم"
+          onchange="setTeacher(this.value)"
+        /><button type="button" class="ghost small" onclick="signOutNow()">
+          خروج
+        </button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button type="button" id="t-home" onclick="go('home')">الطلاب</button
+      ><button type="button" id="t-rep" onclick="go('reports')">
+        التقارير
+      </button>
+    </nav>
+    <main id="app">
+      <p class="muted" style="text-align: center">جاري التحميل…</p>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const KEY = "halaqati.v3";
+      const SURAHS = [
+        ["الفاتحة", 7],
+        ["البقرة", 286],
+        ["آل عمران", 200],
+        ["النساء", 176],
+        ["المائدة", 120],
+        ["الأنعام", 165],
+        ["الأعراف", 206],
+        ["الأنفال", 75],
+        ["التوبة", 129],
+        ["يونس", 109],
+        ["هود", 123],
+        ["يوسف", 111],
+        ["الرعد", 43],
+        ["إبراهيم", 52],
+        ["الحجر", 99],
+        ["النحل", 128],
+        ["الإسراء", 111],
+        ["الكهف", 110],
+        ["مريم", 98],
+        ["طه", 135],
+        ["الأنبياء", 112],
+        ["الحج", 78],
+        ["المؤمنون", 118],
+        ["النور", 64],
+        ["الفرقان", 77],
+        ["الشعراء", 227],
+        ["النمل", 93],
+        ["القصص", 88],
+        ["العنكبوت", 69],
+        ["الروم", 60],
+        ["لقمان", 34],
+        ["السجدة", 30],
+        ["الأحزاب", 73],
+        ["سبإ", 54],
+        ["فاطر", 45],
+        ["يس", 83],
+        ["الصافات", 182],
+        ["ص", 88],
+        ["الزمر", 75],
+        ["غافر", 85],
+        ["فصلت", 54],
+        ["الشورى", 53],
+        ["الزخرف", 89],
+        ["الدخان", 59],
+        ["الجاثية", 37],
+        ["الأحقاف", 35],
+        ["محمد", 38],
+        ["الفتح", 29],
+        ["الحجرات", 18],
+        ["ق", 45],
+        ["الذاريات", 60],
+        ["الطور", 49],
+        ["النجم", 62],
+        ["القمر", 55],
+        ["الرحمن", 78],
+        ["الواقعة", 96],
+        ["الحديد", 29],
+        ["المجادلة", 22],
+        ["الحشر", 24],
+        ["الممتحنة", 13],
+        ["الصف", 14],
+        ["الجمعة", 11],
+        ["المنافقون", 11],
+        ["التغابن", 18],
+        ["الطلاق", 12],
+        ["التحريم", 12],
+        ["الملك", 30],
+        ["القلم", 52],
+        ["الحاقة", 52],
+        ["المعارج", 44],
+        ["نوح", 28],
+        ["الجن", 28],
+        ["المزمل", 20],
+        ["المدثر", 56],
+        ["القيامة", 40],
+        ["الإنسان", 31],
+        ["المرسلات", 50],
+        ["النبأ", 40],
+        ["النازعات", 46],
+        ["عبس", 42],
+        ["التكوير", 29],
+        ["الانفطار", 19],
+        ["المطففين", 36],
+        ["الانشقاق", 25],
+        ["البروج", 22],
+        ["الطارق", 17],
+        ["الأعلى", 19],
+        ["الغاشية", 26],
+        ["الفجر", 30],
+        ["البلد", 20],
+        ["الشمس", 15],
+        ["الليل", 21],
+        ["الضحى", 11],
+        ["الشرح", 8],
+        ["التين", 8],
+        ["العلق", 19],
+        ["القدر", 5],
+        ["البينة", 8],
+        ["الزلزلة", 8],
+        ["العاديات", 11],
+        ["القارعة", 11],
+        ["التكاثر", 8],
+        ["العصر", 3],
+        ["الهمزة", 9],
+        ["الفيل", 5],
+        ["قريش", 4],
+        ["الماعون", 7],
+        ["الكوثر", 3],
+        ["الكافرون", 6],
+        ["النصر", 3],
+        ["المسد", 5],
+        ["الإخلاص", 4],
+        ["الفلق", 5],
+        ["الناس", 6],
+      ];
+      // Juz start positions [surah, ayah] (standard Mushaf divisions)
+      const JUZ_START = [
+        [1, 1],
+        [2, 142],
+        [2, 253],
+        [3, 93],
+        [4, 24],
+        [4, 148],
+        [5, 82],
+        [6, 111],
+        [7, 88],
+        [8, 41],
+        [9, 93],
+        [11, 6],
+        [12, 53],
+        [15, 1],
+        [17, 1],
+        [18, 75],
+        [21, 1],
+        [23, 1],
+        [25, 21],
+        [27, 56],
+        [29, 46],
+        [33, 31],
+        [36, 28],
+        [39, 32],
+        [41, 47],
+        [46, 1],
+        [51, 31],
+        [58, 1],
+        [67, 1],
+        [78, 1],
+      ];
+      const TOTAL = 6236;
+      const ATT = {
+        present: "حاضر",
+        late: "متأخر",
+        absent: "غائب",
+        excuse: "عذر",
+      };
+      const ATT_COLOR = {
+        present: "#1f5f7a",
+        late: "#d8a23a",
+        absent: "#b4441d",
+        excuse: "#9aa7b0",
+      };
+      const GRADE = { strong: "متقن", good: "جيد", redo: "يحتاج إعادة" };
+      const GRADE_COLOR = {
+        strong: "#1f5f7a",
+        good: "#6fa8bf",
+        redo: "#d8a23a",
+      };
+
+      // Quran positions
+      const OFF = [0];
+      SURAHS.forEach((s) => OFF.push(OFF[OFF.length - 1] + s[1]));
+      function gi(s, a) {
+        return OFF[s - 1] + a - 1;
+      }
+      const JG = JUZ_START.map(([s, a]) => gi(s, a));
+      function juzOf(g) {
+        let j = 0;
+        for (let k = 0; k < 30; k++) if (JG[k] <= g) j = k;
+        return j + 1;
+      }
+      function refOf(g) {
+        let k = 0;
+        while (k < 113 && OFF[k + 1] <= g) k++;
+        return { s: k + 1, a: g - OFF[k] + 1 };
+      }
+      function sName(s) {
+        return SURAHS[s - 1][0];
+      }
+      function ayatOf(s) {
+        return SURAHS[s - 1][1];
+      }
+      function validRange(r) {
+        if (!r) return false;
+        const { fs, fa, ts, ta } = r;
+        if (![fs, fa, ts, ta].every(Number.isInteger)) return false;
+        if (fs < 1 || ts < 1 || fs > 114 || ts > 114) return false;
+        if (fa < 1 || fa > ayatOf(fs) || ta < 1 || ta > ayatOf(ts))
+          return false;
+        return gi(ts, ta) >= gi(fs, fa);
+      }
+      function rangeCount(r) {
+        return gi(r.ts, r.ta) - gi(r.fs, r.fa) + 1;
+      }
+      function rangeText(r, short) {
+        if (!r) return "—";
+        if (r.fs === r.ts)
+          return short
+            ? sName(r.fs) + " " + r.fa + "–" + r.ta
+            : "سورة " +
+                sName(r.fs) +
+                " من الآية " +
+                r.fa +
+                " إلى الآية " +
+                r.ta;
+        return short
+          ? sName(r.fs) + " " + r.fa + " – " + sName(r.ts) + " " + r.ta
+          : "من سورة " +
+              sName(r.fs) +
+              " الآية " +
+              r.fa +
+              " إلى سورة " +
+              sName(r.ts) +
+              " الآية " +
+              r.ta;
+      }
+
+      let data = { students: [], teacher: "" };
+      let me = null,
         ready = false;
-        render();
-        return;
-      }
-      unsubS = HDB.watchStudents(uid, (list) => {
-        data.students = list;
-        ready = true;
-        render();
-      });
-      unsubP = HDB.watchProfile(uid, (p) => {
-        data.teacher = p.teacher || "";
-        render();
-      });
-    });
-  }
-  function authMsg(code) {
-    const m = {
-      "auth/invalid-email": "البريد الإلكتروني غير صحيح",
-      "auth/missing-password": "اكتب كلمة المرور",
-      "auth/weak-password": "كلمة المرور يجب ألا تقل عن 6 أحرف",
-      "auth/email-already-in-use": "هذا البريد مسجل مسبقاً، جرّب تسجيل الدخول",
-      "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة",
-      "auth/wrong-password": "كلمة المرور غير صحيحة",
-      "auth/user-not-found": "لا يوجد حساب بهذا البريد",
-      "auth/too-many-requests": "محاولات كثيرة، انتظر قليلاً ثم حاول مرة أخرى",
-      "auth/network-request-failed": "تعذّر الاتصال، تأكد من الإنترنت",
-    };
-    return m[code] || "تعذّر تنفيذ الطلب، حاول مرة أخرى";
-  }
-  async function authDo(mode) {
-    const em = document.getElementById("a-email").value.trim();
-    const pw = document.getElementById("a-pass").value;
-    const msg = document.getElementById("auth-msg");
-    msg.textContent = "";
-    try {
-      mode === "up" ? await HDB.signUp(em, pw) : await HDB.signIn(em, pw);
-    } catch (e) {
-      msg.textContent = authMsg(e.code);
-    }
-  }
-  function signOutNow() {
-    HDB.signOut();
-    toast("تم تسجيل الخروج");
-  }
-  function setTeacher(v) {
-    data.teacher = v.trim();
-    if (me)
-      HDB.saveProfile(me, { teacher: data.teacher }).then(
-        () => toast("تم حفظ اسم المعلم"),
-        () => toast("تعذّر الحفظ"),
-      );
-  }
-  function go(v) {
-    view = v;
-    render();
-    window.scrollTo({ top: 0 });
-  }
-  function open(id) {
-    sel = id;
-    view = "student";
-    render();
-    window.scrollTo({ top: 0 });
-  }
+      let view = "home",
+        sel = null,
+        repSel = new Set(),
+        repType = "general",
+        editing = null;
 
-  /*REPORT-START*/
-  // Figures shared by both reports, computed from the sessions.
-  function summarize(s) {
-    const sess = s.sessions
-      .map((x, i) => ({ ...x, _i: i }))
-      .sort((a, b) => a.date.localeCompare(b.date) || a._i - b._i);
-    const mark = new Uint8Array(TOTAL);
-    const firstTouch = {};
-    let reviewTotal = 0;
-    for (const x of sess) {
-      if (validRange(x.mem)) {
-        const a = gi(x.mem.fs, x.mem.fa),
-          b = gi(x.mem.ts, x.mem.ta);
-        for (let g = a; g <= b; g++) mark[g] = 1;
-        for (let k = x.mem.fs; k <= x.mem.ts; k++)
-          if (!firstTouch[k]) firstTouch[k] = x.date;
+      function esc(s) {
+        return String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
       }
-      if (validRange(x.rev)) reviewTotal += rangeCount(x.rev);
-    }
-    let memorized = 0,
-      furthest = -1;
-    for (let g = 0; g < TOTAL; g++)
-      if (mark[g]) {
-        memorized++;
-        furthest = g;
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       }
-    const juz = [];
-    for (let j = 0; j < 30; j++) {
-      const st = JG[j],
-        en = j < 29 ? JG[j + 1] : TOTAL;
-      let got = 0;
-      for (let g = st; g < en; g++) got += mark[g];
-      juz.push({ got, size: en - st, pct: (got / (en - st)) * 100 });
-    }
-    const surahRows = Object.keys(firstTouch)
-      .map(Number)
-      .sort((a, b) => a - b)
-      .map((k) => {
-        const st = OFF[k - 1],
-          en = OFF[k];
-        let got = 0;
-        for (let g = st; g < en; g++) got += mark[g];
-        return {
-          s: k,
-          name: sName(k),
-          got,
-          total: ayatOf(k),
-          first: firstTouch[k],
-          juzFrom: juzOf(st),
-          juzTo: juzOf(en - 1),
+      function today() {
+        return new Date().toISOString().slice(0, 10);
+      }
+      function daysAgo(d) {
+        return (Date.now() - new Date(d).getTime()) / 86400000;
+      }
+      function cur() {
+        return data.students.find((x) => x.id === sel);
+      }
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._h);
+        t._h = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      // Storage lives in Firebase (see the module script at the bottom). One document per student under users/<uid>/students; the teacher's name in users/<uid>.
+      let started = false,
+        authChecked = false,
+        unsubS = null,
+        unsubP = null;
+      function saveStudent(st) {
+        if (!me) {
+          toast("سجّل الدخول أولاً");
+          return;
+        }
+        HDB.saveStudent(me, st).catch(() =>
+          toast("تعذّر الحفظ، تأكد من الاتصال"),
+        );
+      }
+      function start() {
+        if (started || !window.HDB) return;
+        started = true;
+        HDB.onUser((uid) => {
+          authChecked = true;
+          me = uid;
+          if (unsubS) {
+            unsubS();
+            unsubS = null;
+          }
+          if (unsubP) {
+            unsubP();
+            unsubP = null;
+          }
+          if (!uid) {
+            data = { students: [], teacher: "" };
+            ready = false;
+            render();
+            return;
+          }
+          unsubS = HDB.watchStudents(uid, (list) => {
+            data.students = list;
+            ready = true;
+            render();
+          });
+          unsubP = HDB.watchProfile(uid, (p) => {
+            data.teacher = p.teacher || "";
+            render();
+          });
+        });
+      }
+      function authMsg(code) {
+        const m = {
+          "auth/invalid-email": "البريد الإلكتروني غير صحيح",
+          "auth/missing-password": "اكتب كلمة المرور",
+          "auth/weak-password": "كلمة المرور يجب ألا تقل عن 6 أحرف",
+          "auth/email-already-in-use":
+            "هذا البريد مسجل مسبقاً، جرّب تسجيل الدخول",
+          "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة",
+          "auth/wrong-password": "كلمة المرور غير صحيحة",
+          "auth/user-not-found": "لا يوجد حساب بهذا البريد",
+          "auth/too-many-requests":
+            "محاولات كثيرة، انتظر قليلاً ثم حاول مرة أخرى",
+          "auth/network-request-failed": "تعذّر الاتصال، تأكد من الإنترنت",
         };
-      });
-    const n = sess.length;
-    const cnt = { present: 0, late: 0, absent: 0, excuse: 0 };
-    sess.forEach((x) => {
-      if (cnt[x.att] !== undefined) cnt[x.att]++;
-    });
-    const attPct = {};
-    Object.keys(cnt).forEach((k) => (attPct[k] = n ? (cnt[k] / n) * 100 : 0));
-    const attended = n ? ((cnt.present + cnt.late) / n) * 100 : 0;
-    const dist = (key) => {
-      const rows = sess.filter((x) => x[key]);
-      const out = {};
-      Object.keys(GRADE).forEach((g) => (out[g] = 0));
-      rows.forEach((x) => out[x[key]]++);
-      Object.keys(out).forEach(
-        (g) => (out[g] = rows.length ? (out[g] / rows.length) * 100 : 0),
-      );
-      return { rows: rows.length, pct: out };
-    };
-    const memDist = dist("memGrade"),
-      revDist = dist("revGrade");
-    const top = (d) => {
-      if (!d.rows) return "—";
-      return GRADE[Object.keys(d.pct).sort((a, b) => d.pct[b] - d.pct[a])[0]];
-    };
-    return {
-      sess,
-      n,
-      memorized,
-      pct: (memorized / TOTAL) * 100,
-      furthest,
-      juz,
-      surahRows,
-      reviewTotal,
-      cnt,
-      attPct,
-      attended,
-      memDist,
-      revDist,
-      memTop: top(memDist),
-      revTop: top(revDist),
-      ref: furthest >= 0 ? refOf(furthest) : null,
-      juzNow: furthest >= 0 ? juzOf(furthest) : null,
-    };
-  }
-
-  function juzCells(m, detailed) {
-    return (
-      '<div class="juzrow">' +
-      m.juz
-        .map((j, i) => {
-          const a = j.pct > 0 ? Math.max(0.18, j.pct / 100) : 0;
-          const bg = a
-            ? "background:rgba(31,95,122," +
-              a.toFixed(2) +
-              ");color:" +
-              (a > 0.55 ? "#fff" : "#1d2a33")
-            : "background:#eef3f7";
-          return (
-            '<div style="' +
-            bg +
-            '">' +
-            (i + 1) +
-            (detailed ? "<small>" + j.pct.toFixed(0) + "%</small>" : "") +
-            "</div>"
+        return m[code] || "تعذّر تنفيذ الطلب، حاول مرة أخرى";
+      }
+      async function authDo(mode) {
+        const em = document.getElementById("a-email").value.trim();
+        const pw = document.getElementById("a-pass").value;
+        const msg = document.getElementById("auth-msg");
+        msg.textContent = "";
+        try {
+          mode === "up" ? await HDB.signUp(em, pw) : await HDB.signIn(em, pw);
+        } catch (e) {
+          msg.textContent = authMsg(e.code);
+        }
+      }
+      function signOutNow() {
+        HDB.signOut();
+        toast("تم تسجيل الخروج");
+      }
+      function setTeacher(v) {
+        data.teacher = v.trim();
+        if (me)
+          HDB.saveProfile(me, { teacher: data.teacher }).then(
+            () => toast("تم حفظ اسم المعلم"),
+            () => toast("تعذّر الحفظ"),
           );
-        })
-        .join("") +
-      "</div>"
-    );
-  }
+      }
+      function go(v) {
+        view = v;
+        render();
+        window.scrollTo({ top: 0 });
+      }
+      function openStudent(id) {
+        sel = id;
+        view = "student";
+        render();
+        window.scrollTo({ top: 0 });
+      }
 
-  function reportGeneral(s, m, teacher) {
-    return (
-      '<article class="rep g">' +
-      '<div class="k">تقرير عام · ' +
-      esc(teacher || "المعلم") +
-      "</div>" +
-      "<h1>" +
-      esc(s.name) +
-      "</h1>" +
-      '<div class="meta">' +
-      [s.level, s.startDate ? "بدأ الحلقة " + s.startDate : ""]
-        .filter(Boolean)
-        .map(esc)
-        .join(" · ") +
-      "</div>" +
-      '<div class="hero-n">' +
-      '<div class="b"><div>حفظ القرآن</div><div class="n">' +
-      m.pct.toFixed(1) +
-      "%</div><div>" +
-      m.memorized +
-      " آية من " +
-      TOTAL +
-      "</div></div>" +
-      '<div class="s"><div class="muted">وصل إلى</div><div class="n">' +
-      (m.ref ? esc(sName(m.ref.s)) + " " + m.ref.a : "لم يبدأ بعد") +
-      '</div><div class="muted">' +
-      (m.juzNow ? "الجزء " + m.juzNow : "") +
-      "</div></div>" +
-      "</div>" +
-      '<div class="row3">' +
-      "<div><b>" +
-      m.attended.toFixed(0) +
-      "%</b><span>الحضور (" +
-      m.n +
-      " جلسة)</span></div>" +
-      "<div><b>" +
-      m.reviewTotal +
-      "</b><span>آيات مراجعة</span></div>" +
-      "<div><b>" +
-      esc(m.memTop) +
-      "</b><span>مستوى الحفظ" +
-      (m.memDist.rows ? "" : "") +
-      "</span></div>" +
-      "</div>" +
-      '<div class="meta" style="margin-top:16px">مستوى المراجعة: ' +
-      esc(m.revTop) +
-      "</div>" +
-      '<div class="meta" style="margin-top:6px">الأجزاء المحفوظة من أصل 30</div>' +
-      juzCells(m, false) +
-      '<div class="foot" style="margin-top:22px;font-size:11.5px;color:#6b7680;display:flex;justify-content:space-between"><span>' +
-      today() +
-      "</span><span>" +
-      esc(teacher || "") +
-      "</span></div>" +
-      "</article>"
-    );
-  }
-
-  function reportDetailed(s, m, teacher) {
-    const months = {};
-    m.sess.forEach((x) => {
-      const k = x.date.slice(0, 7);
-      months[k] = months[k] || { p: 0, t: 0 };
-      months[k].t++;
-      if (x.att === "present" || x.att === "late") months[k].p++;
-    });
-    const monthRows = Object.keys(months)
-      .map(
-        (k) =>
-          "<tr><td>" +
-          k +
-          "</td><td>" +
-          months[k].p +
-          " من " +
-          months[k].t +
-          "</td><td>" +
-          ((months[k].p / months[k].t) * 100).toFixed(0) +
-          "%</td></tr>",
-      )
-      .join("");
-    const surahRows = m.surahRows
-      .map(
-        (r) =>
-          "<tr><td>" +
-          esc(r.name) +
-          "</td><td>" +
-          r.got +
-          " من " +
-          r.total +
-          "</td><td>" +
-          (r.juzFrom === r.juzTo ? r.juzFrom : r.juzFrom + "–" + r.juzTo) +
-          "</td><td>" +
-          esc(r.first) +
-          "</td></tr>",
-      )
-      .join("");
-    const sessRows = [...m.sess]
-      .reverse()
-      .map(
-        (x) =>
-          "<tr><td>" +
-          esc(x.date) +
-          "</td><td>" +
-          ATT[x.att] +
-          "</td><td>" +
-          (validRange(x.mem)
-            ? esc(rangeText(x.mem, true)) +
-              '<br><span class="muted">' +
-              rangeCount(x.mem) +
-              " آية</span>"
-            : "—") +
-          "</td><td>" +
-          (x.memGrade ? GRADE[x.memGrade] : "—") +
-          "</td><td>" +
-          (validRange(x.rev)
-            ? esc(rangeText(x.rev, true)) +
-              '<br><span class="muted">' +
-              rangeCount(x.rev) +
-              " آية</span>"
-            : "—") +
-          "</td><td>" +
-          (x.revGrade ? GRADE[x.revGrade] : "—") +
-          "</td></tr>",
-      )
-      .join("");
-    const notes = m.sess
-      .filter((x) => x.note)
-      .reverse()
-      .map(
-        (x) =>
-          '<div class="note"><b>' +
-          esc(x.date) +
-          "</b> — " +
-          esc(x.note) +
-          "</div>",
-      )
-      .join("");
-    const memLine = Object.keys(GRADE)
-      .map((g) => GRADE[g] + " " + m.memDist.pct[g].toFixed(0) + "%")
-      .join(" · ");
-    const revLine = Object.keys(GRADE)
-      .map((g) => GRADE[g] + " " + m.revDist.pct[g].toFixed(0) + "%")
-      .join(" · ");
-    return (
-      '<article class="rep d">' +
-      '<header><div class="k">تقرير تفصيلي · ' +
-      esc(teacher || "المعلم") +
-      "</div><h1>" +
-      esc(s.name) +
-      '</h1><div class="meta">' +
-      [
-        s.level,
-        s.guardian ? "ولي الأمر: " + s.guardian : "",
-        s.startDate ? "تاريخ الالتحاق: " + s.startDate : "",
-      ]
-        .filter(Boolean)
-        .map(esc)
-        .join(" · ") +
-      "</div></header>" +
-      '<section><div class="sec"><i>١</i><b>الملخص</b></div><div class="kv">' +
-      "<div><b>" +
-      m.memorized +
-      "</b><span>آية محفوظة</span></div>" +
-      "<div><b>" +
-      m.pct.toFixed(1) +
-      "%</b><span>من القرآن</span></div>" +
-      "<div><b>" +
-      m.reviewTotal +
-      "</b><span>آيات مراجعة</span></div>" +
-      "<div><b>" +
-      m.attended.toFixed(0) +
-      "%</b><span>نسبة الحضور</span></div>" +
-      '</div><p style="margin:10px 0 0"><b>وصل إلى:</b> ' +
-      (m.ref
-        ? esc(sName(m.ref.s)) +
-          " الآية " +
-          m.ref.a +
-          " (الجزء " +
-          m.juzNow +
-          ")"
-        : "لم يُسجَّل بعد") +
-      "</p></section>" +
-      '<section><div class="sec"><i>٢</i><b>الأجزاء</b></div>' +
-      juzCells(m, true) +
-      "</section>" +
-      '<section><div class="sec"><i>٣</i><b>السور المحفوظة</b></div>' +
-      (surahRows
-        ? "<table><tr><th>السورة</th><th>المحفوظ</th><th>الجزء</th><th>أول مرة</th></tr>" +
-          surahRows +
-          "</table>"
-        : '<p class="muted">لا توجد سور مسجلة بعد</p>') +
-      "</section>" +
-      '<section><div class="sec"><i>٤</i><b>سجل الجلسات</b></div>' +
-      (sessRows
-        ? "<table><tr><th>التاريخ</th><th>الحضور</th><th>الحفظ</th><th>تقييم الحفظ</th><th>المراجعة</th><th>تقييم المراجعة</th></tr>" +
-          sessRows +
-          "</table>"
-        : '<p class="muted">لا توجد جلسات</p>') +
-      "</section>" +
-      '<section><div class="sec"><i>٥</i><b>الحضور والمستوى</b></div>' +
-      "<p>حاضر " +
-      m.attPct.present.toFixed(0) +
-      "% · متأخر " +
-      m.attPct.late.toFixed(0) +
-      "% · غائب " +
-      m.attPct.absent.toFixed(0) +
-      "% · عذر " +
-      m.attPct.excuse.toFixed(0) +
-      "%</p>" +
-      "<p><b>الحفظ:</b> " +
-      memLine +
-      "</p><p><b>المراجعة:</b> " +
-      revLine +
-      "</p>" +
-      (monthRows
-        ? "<table><tr><th>الشهر</th><th>الحضور</th><th>النسبة</th></tr>" +
-          monthRows +
-          "</table>"
-        : "") +
-      "</section>" +
-      (notes
-        ? '<section><div class="sec"><i>٦</i><b>ملاحظات المعلم</b></div>' +
-          notes +
-          "</section>"
-        : "") +
-      '<div class="foot"><span>تاريخ التقرير: ' +
-      today() +
-      "</span><span>" +
-      esc(teacher || "") +
-      "</span></div>" +
-      "</article>"
-    );
-  }
-
-  function renderReport(list, type, teacher) {
-    return list
-      .map((s) => {
-        const m = summarize(s);
-        return type === "detailed"
-          ? reportDetailed(s, m, teacher)
-          : reportGeneral(s, m, teacher);
-      })
-      .join("");
-  }
-  /*REPORT-END*/
-
-  function stu(s) {
-    const m = summarize(s);
-    const alerts = [];
-    const last3 = [...m.sess].reverse().slice(0, 3);
-    if (last3.length === 3 && last3.every((x) => x.att === "absent"))
-      alerts.push("غاب ثلاث مرات متتالية");
-    if (m.sess.length && daysAgo(m.sess[m.sess.length - 1].date) > 14)
-      alerts.push("لم يُسجَّل حفظ منذ أكثر من أسبوعين");
-    return { m, alerts };
-  }
-
-  function addStudent(e) {
-    e.preventDefault();
-    const f = e.target;
-    const name = f.name.value.trim();
-    if (!name) {
-      toast("اكتب اسم الطالب أولاً");
-      return;
-    }
-    const s = {
-      id: uid(),
-      name,
-      age: f.age.value,
-      level: f.level.value.trim(),
-      guardian: f.guardian.value.trim(),
-      startDate: f.startDate.value,
-      sessions: [],
-    };
-    data.students.push(s);
-    saveStudent(s);
-    open(s.id);
-    toast("تمت إضافة الطالب");
-  }
-
-  function surahOpts(sel) {
-    return (
-      '<option value="">—</option>' +
-      SURAHS.map(
-        (s, i) =>
-          '<option value="' +
-          (i + 1) +
-          '"' +
-          (sel == i + 1 ? " selected" : "") +
-          ">" +
-          (i + 1) +
-          ". " +
-          s[0] +
-          "</option>",
-      ).join("")
-    );
-  }
-  function gradeOpts() {
-    return (
-      '<option value="">—</option>' +
-      Object.keys(GRADE)
-        .map((k) => '<option value="' + k + '">' + GRADE[k] + "</option>")
-        .join("")
-    );
-  }
-
-  function addSession(e) {
-    e.preventDefault();
-    const s = cur();
-    if (!s) return;
-    const f = e.target;
-    const num = (n) => parseInt(n) || 0;
-    const mem = f.msS.value
-      ? {
-          fs: num(f.msS.value),
-          fa: num(f.maS.value),
-          ts: num(f.msE.value),
-          ta: num(f.maE.value),
+      /*REPORT-START*/
+      // Figures shared by both reports, computed from the sessions.
+      function summarize(s) {
+        const sess = s.sessions
+          .map((x, i) => ({ ...x, _i: i }))
+          .sort((a, b) => a.date.localeCompare(b.date) || a._i - b._i);
+        const mark = new Uint8Array(TOTAL);
+        const firstTouch = {};
+        let reviewTotal = 0;
+        for (const x of sess) {
+          if (validRange(x.mem)) {
+            const a = gi(x.mem.fs, x.mem.fa),
+              b = gi(x.mem.ts, x.mem.ta);
+            for (let g = a; g <= b; g++) mark[g] = 1;
+            for (let k = x.mem.fs; k <= x.mem.ts; k++)
+              if (!firstTouch[k]) firstTouch[k] = x.date;
+          }
+          if (validRange(x.rev)) reviewTotal += rangeCount(x.rev);
         }
-      : null;
-    const rev = f.rvS.value
-      ? {
-          fs: num(f.rvS.value),
-          fa: num(f.raS.value),
-          ts: num(f.rvE.value),
-          ta: num(f.raE.value),
+        let memorized = 0,
+          furthest = -1;
+        for (let g = 0; g < TOTAL; g++)
+          if (mark[g]) {
+            memorized++;
+            furthest = g;
+          }
+        const juz = [];
+        for (let j = 0; j < 30; j++) {
+          const st = JG[j],
+            en = j < 29 ? JG[j + 1] : TOTAL;
+          let got = 0;
+          for (let g = st; g < en; g++) got += mark[g];
+          juz.push({ got, size: en - st, pct: (got / (en - st)) * 100 });
         }
-      : null;
-    if (mem && !validRange(mem)) {
-      toast("راجع آيات الحفظ: الآية غير صحيحة أو النهاية قبل البداية");
-      return;
-    }
-    if (rev && !validRange(rev)) {
-      toast("راجع آيات المراجعة: الآية غير صحيحة أو النهاية قبل البداية");
-      return;
-    }
-    s.sessions.push({
-      id: uid(),
-      date: f.date.value || today(),
-      att: f.att.value,
-      mem,
-      memGrade: f.memGrade.value,
-      rev,
-      revGrade: f.revGrade.value,
-      note: f.note.value.trim(),
-    });
-    saveStudent(s);
-    render();
-    toast("تم حفظ الجلسة");
-  }
-
-  function delSession(id) {
-    const s = cur();
-    if (!s) return;
-    s.sessions = s.sessions.filter((x) => x.id !== id);
-    saveStudent(s);
-    render();
-  }
-  function delStudent(btn) {
-    if (btn.dataset.armed !== "1") {
-      btn.dataset.armed = "1";
-      btn.textContent = "اضغط مرة أخرى للتأكيد";
-      return;
-    }
-    const gone = sel;
-    data.students = data.students.filter((x) => x.id !== sel);
-    sel = null;
-    view = "home";
-    render();
-    toast("تم حذف الطالب");
-    if (me) HDB.deleteStudent(me, gone).catch(() => toast("تعذّر الحذف"));
-  }
-
-  function homeView() {
-    const tiles = data.students
-      .map((s) => {
-        const { m, alerts } = stu(s);
-        return (
-          '<button type="button" class="pcard" onclick="open(\'' +
-          s.id +
-          "')\"><b>" +
-          esc(s.name) +
-          '</b><span class="muted">' +
-          esc(s.level || "بدون مستوى") +
-          "</span>" +
-          '<span class="big">' +
-          m.pct.toFixed(1) +
-          '%</span><span class="muted">' +
-          m.memorized +
-          " آية محفوظة</span>" +
-          '<div class="bar"><i style="width:' +
-          Math.min(100, m.pct).toFixed(1) +
-          '%"></i></div>' +
-          (alerts.length
-            ? '<span style="color:var(--warn);font-weight:800;margin-top:6px">' +
-              alerts[0] +
-              "</span>"
-            : "") +
-          "</button>"
+        const surahRows = Object.keys(firstTouch)
+          .map(Number)
+          .sort((a, b) => a - b)
+          .map((k) => {
+            const st = OFF[k - 1],
+              en = OFF[k];
+            let got = 0;
+            for (let g = st; g < en; g++) got += mark[g];
+            return {
+              s: k,
+              name: sName(k),
+              got,
+              total: ayatOf(k),
+              first: firstTouch[k],
+              juzFrom: juzOf(st),
+              juzTo: juzOf(en - 1),
+            };
+          });
+        const n = sess.length;
+        const cnt = { present: 0, late: 0, absent: 0, excuse: 0 };
+        sess.forEach((x) => {
+          if (cnt[x.att] !== undefined) cnt[x.att]++;
+        });
+        const attPct = {};
+        Object.keys(cnt).forEach(
+          (k) => (attPct[k] = n ? (cnt[k] / n) * 100 : 0),
         );
-      })
-      .join("");
-    return (
-      '<div class="people">' +
-      tiles +
-      "</div>" +
-      '<div class="card" style="margin-top:14px"><details' +
-      (data.students.length ? "" : " open") +
-      "><summary>+ إضافة طالب</summary>" +
-      '<form onsubmit="addStudent(event)" style="margin-top:12px"><div class="grid">' +
-      '<div><label for="n-name">الاسم</label><input id="n-name" name="name" required></div>' +
-      '<div><label for="n-age">العمر</label><input id="n-age" name="age" type="number" inputmode="numeric"></div>' +
-      '<div><label for="n-level">المستوى</label><input id="n-level" name="level" placeholder="مثال: جزء عم"></div>' +
-      '<div><label for="n-start">تاريخ الالتحاق</label><input id="n-start" name="startDate" type="date" value="' +
-      today() +
-      '"></div>' +
-      '<div style="grid-column:1/-1"><label for="n-guardian">ولي الأمر (اختياري)</label><input id="n-guardian" name="guardian"></div>' +
-      '</div><div style="margin-top:12px"><button type="submit">إضافة</button></div></form></details></div>' +
-      (data.students.length
-        ? ""
-        : '<p class="muted" style="text-align:center">أضف أول طالب لتبدأ تسجيل الجلسات.</p>')
-    );
-  }
+        const attended = n ? ((cnt.present + cnt.late) / n) * 100 : 0;
+        const dist = (key) => {
+          const rows = sess.filter((x) => x[key]);
+          const out = {};
+          Object.keys(GRADE).forEach((g) => (out[g] = 0));
+          rows.forEach((x) => out[x[key]]++);
+          Object.keys(out).forEach(
+            (g) => (out[g] = rows.length ? (out[g] / rows.length) * 100 : 0),
+          );
+          return { rows: rows.length, pct: out };
+        };
+        const memDist = dist("memGrade"),
+          revDist = dist("revGrade");
+        const top = (d) => {
+          if (!d.rows) return "—";
+          return GRADE[
+            Object.keys(d.pct).sort((a, b) => d.pct[b] - d.pct[a])[0]
+          ];
+        };
+        return {
+          sess,
+          n,
+          memorized,
+          pct: (memorized / TOTAL) * 100,
+          furthest,
+          juz,
+          surahRows,
+          reviewTotal,
+          cnt,
+          attPct,
+          attended,
+          memDist,
+          revDist,
+          memTop: top(memDist),
+          revTop: top(revDist),
+          ref: furthest >= 0 ? refOf(furthest) : null,
+          juzNow: furthest >= 0 ? juzOf(furthest) : null,
+        };
+      }
 
-  function studentView(s) {
-    const { m, alerts } = stu(s);
-    const recent = [...m.sess]
-      .reverse()
-      .slice(0, 12)
-      .map((x) => {
-        const mtxt = validRange(x.mem) ? "حفظ: " + rangeText(x.mem, true) : "";
-        const rtxt = validRange(x.rev)
-          ? "مراجعة: " + rangeText(x.rev, true)
-          : "";
+      function juzCells(m, detailed) {
         return (
-          '<div class="sess"><div><b>' +
-          esc(x.date) +
-          '</b> <span class="tag' +
-          (x.att === "absent" ? " w" : "") +
-          '">' +
-          ATT[x.att] +
-          "</span>" +
-          (mtxt
-            ? '<div class="muted">' +
-              esc(mtxt) +
-              (x.memGrade ? " · " + GRADE[x.memGrade] : "") +
-              "</div>"
-            : "") +
-          (rtxt
-            ? '<div class="muted">' +
-              esc(rtxt) +
-              (x.revGrade ? " · " + GRADE[x.revGrade] : "") +
-              "</div>"
-            : "") +
-          (x.note ? '<div class="muted">' + esc(x.note) + "</div>" : "") +
-          '</div><button type="button" class="small danger" onclick="delSession(\'' +
-          x.id +
-          "')\">حذف</button></div>"
+          '<div class="juzrow">' +
+          m.juz
+            .map((j, i) => {
+              const a = j.pct > 0 ? Math.max(0.18, j.pct / 100) : 0;
+              const bg = a
+                ? "background:rgba(31,95,122," +
+                  a.toFixed(2) +
+                  ");color:" +
+                  (a > 0.55 ? "#fff" : "#1d2a33")
+                : "background:#eef3f7";
+              return (
+                '<div style="' +
+                bg +
+                '">' +
+                (i + 1) +
+                (detailed ? "<small>" + j.pct.toFixed(0) + "%</small>" : "") +
+                "</div>"
+              );
+            })
+            .join("") +
+          "</div>"
         );
-      })
-      .join("");
-    const attOpts = Object.keys(ATT)
-      .map((k) => '<option value="' + k + '">' + ATT[k] + "</option>")
-      .join("");
-    const stackHtml = m.n
-      ? '<div class="stack">' +
-        Object.keys(ATT)
-          .map(
-            (k) =>
-              '<i style="width:' +
-              m.attPct[k].toFixed(1) +
-              "%;background:" +
-              ATT_COLOR[k] +
-              '"></i>',
-          )
-          .join("") +
-        "</div>" +
-        '<div class="legend">' +
-        Object.keys(ATT)
-          .map(
-            (k) =>
-              '<span><i style="background:' +
-              ATT_COLOR[k] +
-              '"></i>' +
-              ATT[k] +
-              " " +
-              m.attPct[k].toFixed(0) +
-              "%</span>",
-          )
-          .join("") +
-        "</div>"
-      : '<p class="muted">لا توجد جلسات بعد</p>';
-    return (
-      '<div style="margin-bottom:12px"><button type="button" class="ghost small" onclick="go(\'home\')">← الطلاب</button> ' +
-      '<button type="button" class="ghost small" onclick="repSel=new Set([sel]);go(\'reports\')">تقرير لهذا الطالب</button></div>' +
-      '<section class="card"><div class="hero"><div class="ring" style="--p:' +
-      m.pct.toFixed(2) +
-      '"><span>' +
-      m.pct.toFixed(1) +
-      "%</span></div>" +
-      '<div class="txt"><h2>' +
-      esc(s.name) +
-      '</h2><div class="muted">' +
-      [s.level, s.startDate ? "منذ " + esc(s.startDate) : ""]
-        .filter(Boolean)
-        .map(esc)
-        .join(" · ") +
-      "</div>" +
-      "<div>وصل إلى: <b>" +
-      (m.ref
-        ? esc(sName(m.ref.s)) + " " + m.ref.a + " (الجزء " + m.juzNow + ")"
-        : "لم يُسجَّل بعد") +
-      "</b></div>" +
-      "<div>محفوظ: <b>" +
-      m.memorized +
-      "</b> آية · مراجعة: <b>" +
-      m.reviewTotal +
-      "</b> آية</div></div></div>" +
-      alerts.map((a) => '<div class="alert">' + a + "</div>").join("") +
-      stackHtml +
-      "</section>" +
-      '<section class="card"><h2>تسجيل جلسة</h2><form onsubmit="addSession(event)">' +
-      '<div class="grid"><div><label for="s-date">التاريخ</label><input id="s-date" name="date" type="date" value="' +
-      today() +
-      '"></div>' +
-      '<div><label for="s-att">الحضور</label><select id="s-att" name="att">' +
-      attOpts +
-      "</select></div></div>" +
-      '<h3 style="margin:14px 0 6px;font-size:16px">الحفظ الجديد <span class="muted" style="font-weight:500">(اتركه فارغاً إن لم يوجد)</span></h3>' +
-      '<div class="grid3"><div><label for="ms">من سورة</label><select id="ms" name="msS">' +
-      surahOpts() +
-      '</select></div><div><label for="ma">الآية</label><input id="ma" name="maS" type="number" min="1" inputmode="numeric"></div><div></div>' +
-      '<div><label for="me">إلى سورة</label><select id="me" name="msE">' +
-      surahOpts() +
-      '</select></div><div><label for="mb">الآية</label><input id="mb" name="maE" type="number" min="1" inputmode="numeric"></div>' +
-      '<div><label for="mg">تقييم الحفظ</label><select id="mg" name="memGrade">' +
-      gradeOpts() +
-      "</select></div></div>" +
-      '<h3 style="margin:14px 0 6px;font-size:16px">المراجعة <span class="muted" style="font-weight:500">(اتركه فارغاً إن لم توجد)</span></h3>' +
-      '<div class="grid3"><div><label for="rs">من سورة</label><select id="rs" name="rvS">' +
-      surahOpts() +
-      '</select></div><div><label for="ra">الآية</label><input id="ra" name="raS" type="number" min="1" inputmode="numeric"></div><div></div>' +
-      '<div><label for="re">إلى سورة</label><select id="re" name="rvE">' +
-      surahOpts() +
-      '</select></div><div><label for="rb">الآية</label><input id="rb" name="raE" type="number" min="1" inputmode="numeric"></div>' +
-      '<div><label for="rg">تقييم المراجعة</label><select id="rg" name="revGrade">' +
-      gradeOpts() +
-      "</select></div></div>" +
-      '<div style="margin-top:12px"><label for="note">ملاحظة (اختيارية)</label><textarea id="note" name="note"></textarea></div>' +
-      '<div style="margin-top:12px"><button type="submit">حفظ الجلسة</button></div></form></section>' +
-      '<section class="card"><h2>آخر الجلسات</h2>' +
-      (recent || '<p class="muted">لا توجد جلسات بعد.</p>') +
-      "</section>" +
-      '<section class="card"><details><summary>حذف الطالب</summary><p class="muted">يُحذف الطالب وكل جلساته من هذا المتصفح.</p><button type="button" class="danger" onclick="delStudent(this)">حذف الطالب</button></details></section>'
-    );
-  }
+      }
 
-  function reportsView() {
-    const list = data.students
-      .map(
-        (s) =>
-          '<label class="check"><input type="checkbox" value="' +
-          s.id +
-          '"' +
-          (repSel.has(s.id) ? " checked" : "") +
-          ' onchange="togglePick(this)"> ' +
-          esc(s.name) +
-          "</label>",
-      )
-      .join("");
-    return (
-      '<section class="card"><h2>التقارير</h2>' +
-      (data.students.length
-        ? '<p class="muted">اختر الطلاب ثم نوع التقرير.</p><div style="margin:10px 0">' +
-          list +
+      function reportGeneral(s, m, teacher) {
+        return (
+          '<article class="rep g">' +
+          '<div class="k">تقرير عام · ' +
+          esc(teacher || "المعلم") +
           "</div>" +
-          '<div class="seg"><label><input type="radio" name="rep-type" value="general"' +
-          (repType === "general" ? " checked" : "") +
-          ' onchange="setType(this.value)"><span>تقرير عام</span></label>' +
-          '<label><input type="radio" name="rep-type" value="detailed"' +
-          (repType === "detailed" ? " checked" : "") +
-          ' onchange="setType(this.value)"><span>تقرير تفصيلي</span></label></div>'
-        : '<p class="muted">لا يوجد طلاب بعد.</p>') +
-      '</section><div id="preview" class="preview"></div>'
-    );
-  }
-  function togglePick(el) {
-    el.checked ? repSel.add(el.value) : repSel.delete(el.value);
-    updatePreview();
-  }
-  function setType(v) {
-    repType = v;
-    updatePreview();
-  }
-  function updatePreview() {
-    const list = data.students.filter((s) => repSel.has(s.id));
-    document.getElementById("preview").innerHTML = list.length
-      ? renderReport(list, repType, data.teacher)
-      : '<p class="muted" style="padding:16px">اختر طالباً أو أكثر لعرض التقرير.</p>';
-  }
+          "<h1>" +
+          esc(s.name) +
+          "</h1>" +
+          '<div class="meta">' +
+          [s.level, s.startDate ? "بدأ الحلقة " + s.startDate : ""]
+            .filter(Boolean)
+            .map(esc)
+            .join(" · ") +
+          "</div>" +
+          '<div class="hero-n">' +
+          '<div class="b"><div>حفظ القرآن</div><div class="n">' +
+          m.pct.toFixed(1) +
+          "%</div><div>" +
+          m.memorized +
+          " آية من " +
+          TOTAL +
+          "</div></div>" +
+          '<div class="s"><div class="muted">وصل إلى</div><div class="n">' +
+          (m.ref ? esc(sName(m.ref.s)) + " " + m.ref.a : "لم يبدأ بعد") +
+          '</div><div class="muted">' +
+          (m.juzNow ? "الجزء " + m.juzNow : "") +
+          "</div></div>" +
+          "</div>" +
+          '<div class="row3">' +
+          "<div><b>" +
+          m.attended.toFixed(0) +
+          "%</b><span>الحضور (" +
+          m.n +
+          " جلسة)</span></div>" +
+          "<div><b>" +
+          m.reviewTotal +
+          "</b><span>آيات مراجعة</span></div>" +
+          "<div><b>" +
+          esc(m.memTop) +
+          "</b><span>مستوى الحفظ" +
+          (m.memDist.rows ? "" : "") +
+          "</span></div>" +
+          "</div>" +
+          '<div class="meta" style="margin-top:16px">مستوى المراجعة: ' +
+          esc(m.revTop) +
+          "</div>" +
+          '<div class="meta" style="margin-top:6px">الأجزاء المحفوظة من أصل 30</div>' +
+          juzCells(m, false) +
+          '<div class="foot" style="margin-top:22px;font-size:11.5px;color:#6b7680;display:flex;justify-content:space-between"><span>' +
+          today() +
+          "</span><span>" +
+          esc(teacher || "") +
+          "</span></div>" +
+          "</article>"
+        );
+      }
 
-  function loginView() {
-    return (
-      '<section class="card" style="max-width:420px;margin:24px auto"><h2>سجّل دخولك</h2><p class="muted">بياناتك محفوظة في حسابك وتظهر على كل أجهزتك.</p>' +
-      '<div style="display:grid;gap:10px;margin-top:10px"><div><label for="a-email">البريد الإلكتروني</label><input id="a-email" type="email" autocomplete="email"></div>' +
-      '<div><label for="a-pass">كلمة المرور</label><input id="a-pass" type="password" autocomplete="current-password"></div>' +
-      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="authDo(\'in\')">دخول</button><button type="button" class="ghost" onclick="authDo(\'up\')">إنشاء حساب جديد</button></div>' +
-      '<p id="auth-msg" style="color:var(--warn);font-weight:700;margin:0"></p></div></section>'
-    );
-  }
+      function reportDetailed(s, m, teacher) {
+        const months = {};
+        m.sess.forEach((x) => {
+          const k = x.date.slice(0, 7);
+          months[k] = months[k] || { p: 0, t: 0 };
+          months[k].t++;
+          if (x.att === "present" || x.att === "late") months[k].p++;
+        });
+        const monthRows = Object.keys(months)
+          .map(
+            (k) =>
+              "<tr><td>" +
+              k +
+              "</td><td>" +
+              months[k].p +
+              " من " +
+              months[k].t +
+              "</td><td>" +
+              ((months[k].p / months[k].t) * 100).toFixed(0) +
+              "%</td></tr>",
+          )
+          .join("");
+        const surahRows = m.surahRows
+          .map(
+            (r) =>
+              "<tr><td>" +
+              esc(r.name) +
+              "</td><td>" +
+              r.got +
+              " من " +
+              r.total +
+              "</td><td>" +
+              (r.juzFrom === r.juzTo ? r.juzFrom : r.juzFrom + "–" + r.juzTo) +
+              "</td><td>" +
+              esc(r.first) +
+              "</td></tr>",
+          )
+          .join("");
+        const sessRows = [...m.sess]
+          .reverse()
+          .map(
+            (x) =>
+              "<tr><td>" +
+              esc(x.date) +
+              "</td><td>" +
+              ATT[x.att] +
+              "</td><td>" +
+              (validRange(x.mem)
+                ? esc(rangeText(x.mem, true)) +
+                  '<br><span class="muted">' +
+                  rangeCount(x.mem) +
+                  " آية</span>"
+                : "—") +
+              "</td><td>" +
+              (x.memGrade ? GRADE[x.memGrade] : "—") +
+              "</td><td>" +
+              (validRange(x.rev)
+                ? esc(rangeText(x.rev, true)) +
+                  '<br><span class="muted">' +
+                  rangeCount(x.rev) +
+                  " آية</span>"
+                : "—") +
+              "</td><td>" +
+              (x.revGrade ? GRADE[x.revGrade] : "—") +
+              "</td></tr>",
+          )
+          .join("");
+        const notes = m.sess
+          .filter((x) => x.note)
+          .reverse()
+          .map(
+            (x) =>
+              '<div class="note"><b>' +
+              esc(x.date) +
+              "</b> — " +
+              esc(x.note) +
+              "</div>",
+          )
+          .join("");
+        const memLine = Object.keys(GRADE)
+          .map((g) => GRADE[g] + " " + m.memDist.pct[g].toFixed(0) + "%")
+          .join(" · ");
+        const revLine = Object.keys(GRADE)
+          .map((g) => GRADE[g] + " " + m.revDist.pct[g].toFixed(0) + "%")
+          .join(" · ");
+        return (
+          '<article class="rep d">' +
+          '<header><div class="k">تقرير تفصيلي · ' +
+          esc(teacher || "المعلم") +
+          "</div><h1>" +
+          esc(s.name) +
+          '</h1><div class="meta">' +
+          [
+            s.level,
+            s.guardian ? "ولي الأمر: " + s.guardian : "",
+            s.startDate ? "تاريخ الالتحاق: " + s.startDate : "",
+          ]
+            .filter(Boolean)
+            .map(esc)
+            .join(" · ") +
+          "</div></header>" +
+          '<section><div class="sec"><i>١</i><b>الملخص</b></div><div class="kv">' +
+          "<div><b>" +
+          m.memorized +
+          "</b><span>آية محفوظة</span></div>" +
+          "<div><b>" +
+          m.pct.toFixed(1) +
+          "%</b><span>من القرآن</span></div>" +
+          "<div><b>" +
+          m.reviewTotal +
+          "</b><span>آيات مراجعة</span></div>" +
+          "<div><b>" +
+          m.attended.toFixed(0) +
+          "%</b><span>نسبة الحضور</span></div>" +
+          '</div><p style="margin:10px 0 0"><b>وصل إلى:</b> ' +
+          (m.ref
+            ? esc(sName(m.ref.s)) +
+              " الآية " +
+              m.ref.a +
+              " (الجزء " +
+              m.juzNow +
+              ")"
+            : "لم يُسجَّل بعد") +
+          "</p></section>" +
+          '<section><div class="sec"><i>٢</i><b>الأجزاء</b></div>' +
+          juzCells(m, true) +
+          "</section>" +
+          '<section><div class="sec"><i>٣</i><b>السور المحفوظة</b></div>' +
+          (surahRows
+            ? "<table><tr><th>السورة</th><th>المحفوظ</th><th>الجزء</th><th>أول مرة</th></tr>" +
+              surahRows +
+              "</table>"
+            : '<p class="muted">لا توجد سور مسجلة بعد</p>') +
+          "</section>" +
+          '<section><div class="sec"><i>٤</i><b>سجل الجلسات</b></div>' +
+          (sessRows
+            ? "<table><tr><th>التاريخ</th><th>الحضور</th><th>الحفظ</th><th>تقييم الحفظ</th><th>المراجعة</th><th>تقييم المراجعة</th></tr>" +
+              sessRows +
+              "</table>"
+            : '<p class="muted">لا توجد جلسات</p>') +
+          "</section>" +
+          '<section><div class="sec"><i>٥</i><b>الحضور والمستوى</b></div>' +
+          "<p>حاضر " +
+          m.attPct.present.toFixed(0) +
+          "% · متأخر " +
+          m.attPct.late.toFixed(0) +
+          "% · غائب " +
+          m.attPct.absent.toFixed(0) +
+          "% · عذر " +
+          m.attPct.excuse.toFixed(0) +
+          "%</p>" +
+          "<p><b>الحفظ:</b> " +
+          memLine +
+          "</p><p><b>المراجعة:</b> " +
+          revLine +
+          "</p>" +
+          (monthRows
+            ? "<table><tr><th>الشهر</th><th>الحضور</th><th>النسبة</th></tr>" +
+              monthRows +
+              "</table>"
+            : "") +
+          "</section>" +
+          (notes
+            ? '<section><div class="sec"><i>٦</i><b>ملاحظات المعلم</b></div>' +
+              notes +
+              "</section>"
+            : "") +
+          '<div class="foot"><span>تاريخ التقرير: ' +
+          today() +
+          "</span><span>" +
+          esc(teacher || "") +
+          "</span></div>" +
+          "</article>"
+        );
+      }
 
-  function render() {
-    document.getElementById("teacher").value = data.teacher || "";
-    document.getElementById("t-home").className =
-      view === "reports" ? "" : "on";
-    document.getElementById("t-rep").className = view === "reports" ? "on" : "";
-    const app = document.getElementById("app");
-    if (!authChecked) {
-      app.innerHTML =
-        '<p class="muted" style="text-align:center">جاري التحميل…</p>';
-      return;
-    }
-    if (!me) {
-      app.innerHTML = loginView();
-      return;
-    }
-    if (!ready) {
-      app.innerHTML =
-        '<p class="muted" style="text-align:center">جاري تحميل البيانات…</p>';
-      return;
-    }
-    if (view === "reports") {
-      app.innerHTML = reportsView();
-      updatePreview();
-      return;
-    }
-    if (view === "student" && cur()) {
-      app.innerHTML = studentView(cur());
-      return;
-    }
-    view = "home";
-    app.innerHTML = homeView();
-  }
-  start();
-  window.addEventListener("hdb-ready", start);
-</script>
+      function renderReport(list, type, teacher) {
+        return list
+          .map((s) => {
+            const m = summarize(s);
+            return type === "detailed"
+              ? reportDetailed(s, m, teacher)
+              : reportGeneral(s, m, teacher);
+          })
+          .join("");
+      }
+      /*REPORT-END*/
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getAuth,
-    onAuthStateChanged,
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
-    signOut,
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import {
-    getFirestore,
-    collection,
-    doc,
-    setDoc,
-    deleteDoc,
-    onSnapshot,
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      function stu(s) {
+        const m = summarize(s);
+        const alerts = [];
+        const last3 = [...m.sess].reverse().slice(0, 3);
+        if (last3.length === 3 && last3.every((x) => x.att === "absent"))
+          alerts.push("غاب ثلاث مرات متتالية");
+        if (m.sess.length && daysAgo(m.sess[m.sess.length - 1].date) > 14)
+          alerts.push("لم يُسجَّل حفظ منذ أكثر من أسبوعين");
+        return { m, alerts };
+      }
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCo2bF3H_YIIYLfwc6sROdv72T8NKbHYSg",
-    authDomain: "halaqati-b0867.firebaseapp.com",
-    projectId: "halaqati-b0867",
-    storageBucket: "halaqati-b0867.firebasestorage.app",
-    messagingSenderId: "151400266484",
-    appId: "1:151400266484:web:b46f3ab34de5052d943ca1",
-  };
+      function addStudent(e) {
+        e.preventDefault();
+        const f = e.target;
+        const name = f.name.value.trim();
+        if (!name) {
+          toast("اكتب اسم الطالب أولاً");
+          return;
+        }
+        const s = {
+          id: uid(),
+          name,
+          age: f.age.value,
+          level: f.level.value.trim(),
+          guardian: f.guardian.value.trim(),
+          startDate: f.startDate.value,
+          sessions: [],
+        };
+        data.students.push(s);
+        saveStudent(s);
+        openStudent(s.id);
+        toast("تمت إضافة الطالب");
+      }
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const fs = getFirestore(app);
-  const onErr = (e) => console.error("Firestore:", e);
+      function surahOpts(sel) {
+        return (
+          '<option value="">—</option>' +
+          SURAHS.map(
+            (s, i) =>
+              '<option value="' +
+              (i + 1) +
+              '"' +
+              (sel == i + 1 ? " selected" : "") +
+              ">" +
+              (i + 1) +
+              ". " +
+              s[0] +
+              "</option>",
+          ).join("")
+        );
+      }
+      function gradeOpts() {
+        return (
+          '<option value="">—</option>' +
+          Object.keys(GRADE)
+            .map((k) => '<option value="' + k + '">' + GRADE[k] + "</option>")
+            .join("")
+        );
+      }
 
-  window.HDB = {
-    onUser: (cb) => onAuthStateChanged(auth, (u) => cb(u ? u.uid : null)),
-    signIn: (email, pw) => signInWithEmailAndPassword(auth, email, pw),
-    signUp: (email, pw) => createUserWithEmailAndPassword(auth, email, pw),
-    signOut: () => signOut(auth),
-    watchStudents: (uid, cb) =>
-      onSnapshot(
-        collection(fs, "users", uid, "students"),
-        (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
-        onErr,
-      ),
-    watchProfile: (uid, cb) =>
-      onSnapshot(
-        doc(fs, "users", uid),
-        (snap) => cb(snap.exists() ? snap.data() : {}),
-        onErr,
-      ),
-    saveStudent: (uid, st) => {
-      const { id, ...body } = st;
-      return setDoc(doc(fs, "users", uid, "students", id), body);
-    },
-    deleteStudent: (uid, id) =>
-      deleteDoc(doc(fs, "users", uid, "students", id)),
-    saveProfile: (uid, p) => setDoc(doc(fs, "users", uid), p, { merge: true }),
-  };
-  window.dispatchEvent(new Event("hdb-ready"));
-</script>
+      function addSession(e) {
+        e.preventDefault();
+        const s = cur();
+        if (!s) return;
+        const f = e.target;
+        const num = (n) => parseInt(n) || 0;
+        const mem = f.msS.value
+          ? {
+              fs: num(f.msS.value),
+              fa: num(f.maS.value),
+              ts: num(f.msE.value),
+              ta: num(f.maE.value),
+            }
+          : null;
+        const rev = f.rvS.value
+          ? {
+              fs: num(f.rvS.value),
+              fa: num(f.raS.value),
+              ts: num(f.rvE.value),
+              ta: num(f.raE.value),
+            }
+          : null;
+        if (mem && !validRange(mem)) {
+          toast("راجع آيات الحفظ: الآية غير صحيحة أو النهاية قبل البداية");
+          return;
+        }
+        if (rev && !validRange(rev)) {
+          toast("راجع آيات المراجعة: الآية غير صحيحة أو النهاية قبل البداية");
+          return;
+        }
+        const rec = {
+          date: f.date.value || today(),
+          att: f.att.value,
+          mem,
+          memGrade: f.memGrade.value,
+          rev,
+          revGrade: f.revGrade.value,
+          note: f.note.value.trim(),
+        };
+        if (editing) {
+          const i = s.sessions.findIndex((x) => x.id === editing);
+          if (i >= 0) s.sessions[i] = { id: editing, ...rec };
+          editing = null;
+          toast("تم تعديل الجلسة");
+        } else {
+          s.sessions.push({ id: uid(), ...rec });
+          toast("تم حفظ الجلسة");
+        }
+        saveStudent(s);
+        render();
+      }
+
+      function editSession(id) {
+        editing = id;
+        render();
+        const el = document.getElementById("s-date");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      function cancelEdit() {
+        editing = null;
+        render();
+      }
+      function editStudent(e) {
+        e.preventDefault();
+        const s = cur();
+        if (!s) return;
+        const f = e.target;
+        const name = f.name.value.trim();
+        if (!name) {
+          toast("الاسم مطلوب");
+          return;
+        }
+        Object.assign(s, {
+          name,
+          age: f.age.value,
+          level: f.level.value.trim(),
+          startDate: f.startDate.value,
+          guardian: f.guardian.value.trim(),
+        });
+        saveStudent(s);
+        render();
+        toast("تم حفظ بيانات الطالب");
+      }
+
+      function delSession(id) {
+        const s = cur();
+        if (!s) return;
+        if (editing === id) editing = null;
+        s.sessions = s.sessions.filter((x) => x.id !== id);
+        saveStudent(s);
+        render();
+      }
+      function delStudent(btn) {
+        if (btn.dataset.armed !== "1") {
+          btn.dataset.armed = "1";
+          btn.textContent = "اضغط مرة أخرى للتأكيد";
+          return;
+        }
+        const gone = sel;
+        data.students = data.students.filter((x) => x.id !== sel);
+        sel = null;
+        view = "home";
+        render();
+        toast("تم حذف الطالب");
+        if (me) HDB.deleteStudent(me, gone).catch(() => toast("تعذّر الحذف"));
+      }
+
+      function homeView() {
+        const tiles = data.students
+          .map((s) => {
+            const { m, alerts } = stu(s);
+            return (
+              '<button type="button" class="pcard" onclick="openStudent(\'' +
+              s.id +
+              "')\"><b>" +
+              esc(s.name) +
+              '</b><span class="muted">' +
+              esc(s.level || "بدون مستوى") +
+              "</span>" +
+              '<span class="big">' +
+              m.pct.toFixed(1) +
+              '%</span><span class="muted">' +
+              m.memorized +
+              " آية محفوظة</span>" +
+              '<div class="bar"><i style="width:' +
+              Math.min(100, m.pct).toFixed(1) +
+              '%"></i></div>' +
+              (alerts.length
+                ? '<span style="color:var(--warn);font-weight:800;margin-top:6px">' +
+                  alerts[0] +
+                  "</span>"
+                : "") +
+              "</button>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="people">' +
+          tiles +
+          "</div>" +
+          '<div class="card" style="margin-top:14px"><details' +
+          (data.students.length ? "" : " open") +
+          "><summary>+ إضافة طالب</summary>" +
+          '<form onsubmit="addStudent(event)" style="margin-top:12px"><div class="grid">' +
+          '<div><label for="n-name">الاسم</label><input id="n-name" name="name" required></div>' +
+          '<div><label for="n-age">العمر</label><input id="n-age" name="age" type="number" inputmode="numeric"></div>' +
+          '<div><label for="n-level">المستوى</label><input id="n-level" name="level" placeholder="مثال: جزء عم"></div>' +
+          '<div><label for="n-start">تاريخ الالتحاق</label><input id="n-start" name="startDate" type="date" value="' +
+          today() +
+          '"></div>' +
+          '<div style="grid-column:1/-1"><label for="n-guardian">ولي الأمر (اختياري)</label><input id="n-guardian" name="guardian"></div>' +
+          '</div><div style="margin-top:12px"><button type="submit">إضافة</button></div></form></details></div>' +
+          (data.students.length
+            ? ""
+            : '<p class="muted" style="text-align:center">أضف أول طالب لتبدأ تسجيل الجلسات.</p>')
+        );
+      }
+
+      function gradeSel(sel) {
+        return (
+          '<option value="">—</option>' +
+          Object.keys(GRADE)
+            .map(
+              (k) =>
+                '<option value="' +
+                k +
+                '"' +
+                (sel === k ? " selected" : "") +
+                ">" +
+                GRADE[k] +
+                "</option>",
+            )
+            .join("")
+        );
+      }
+      function attSel(sel) {
+        return Object.keys(ATT)
+          .map(
+            (k) =>
+              '<option value="' +
+              k +
+              '"' +
+              (sel === k ? " selected" : "") +
+              ">" +
+              ATT[k] +
+              "</option>",
+          )
+          .join("");
+      }
+
+      function studentView(s) {
+        const { m, alerts } = stu(s);
+        const ed = editing ? s.sessions.find((x) => x.id === editing) : null;
+        const mr = (ed && ed.mem) || {},
+          rr = (ed && ed.rev) || {};
+        const recent = [...m.sess]
+          .reverse()
+          .slice(0, 12)
+          .map((x) => {
+            const mtxt = validRange(x.mem)
+              ? "حفظ: " + rangeText(x.mem, true)
+              : "";
+            const rtxt = validRange(x.rev)
+              ? "مراجعة: " + rangeText(x.rev, true)
+              : "";
+            return (
+              '<div class="sess"><div><b>' +
+              esc(x.date) +
+              '</b> <span class="tag' +
+              (x.att === "absent" ? " w" : "") +
+              '">' +
+              ATT[x.att] +
+              "</span>" +
+              (mtxt
+                ? '<div class="muted">' +
+                  esc(mtxt) +
+                  (x.memGrade ? " · " + GRADE[x.memGrade] : "") +
+                  "</div>"
+                : "") +
+              (rtxt
+                ? '<div class="muted">' +
+                  esc(rtxt) +
+                  (x.revGrade ? " · " + GRADE[x.revGrade] : "") +
+                  "</div>"
+                : "") +
+              (x.note ? '<div class="muted">' + esc(x.note) + "</div>" : "") +
+              '</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="small ghost" onclick="editSession(\'' +
+              x.id +
+              '\')">تعديل</button><button type="button" class="small danger" onclick="delSession(\'' +
+              x.id +
+              "')\">حذف</button></div></div>"
+            );
+          })
+          .join("");
+        const stackHtml = m.n
+          ? '<div class="stack">' +
+            Object.keys(ATT)
+              .map(
+                (k) =>
+                  '<i style="width:' +
+                  m.attPct[k].toFixed(1) +
+                  "%;background:" +
+                  ATT_COLOR[k] +
+                  '"></i>',
+              )
+              .join("") +
+            "</div>" +
+            '<div class="legend">' +
+            Object.keys(ATT)
+              .map(
+                (k) =>
+                  '<span><i style="background:' +
+                  ATT_COLOR[k] +
+                  '"></i>' +
+                  ATT[k] +
+                  " " +
+                  m.attPct[k].toFixed(0) +
+                  "%</span>",
+              )
+              .join("") +
+            "</div>"
+          : '<p class="muted">لا توجد جلسات بعد</p>';
+        return (
+          '<div style="margin-bottom:12px"><button type="button" class="ghost small" onclick="go(\'home\')">← الطلاب</button> ' +
+          '<button type="button" class="ghost small" onclick="repSel=new Set([sel]);go(\'reports\')">تقرير لهذا الطالب</button></div>' +
+          '<section class="card"><div class="hero"><div class="ring" style="--p:' +
+          m.pct.toFixed(2) +
+          '"><span>' +
+          m.pct.toFixed(1) +
+          "%</span></div>" +
+          '<div class="txt"><h2>' +
+          esc(s.name) +
+          '</h2><div class="muted">' +
+          [s.level, s.startDate ? "منذ " + esc(s.startDate) : ""]
+            .filter(Boolean)
+            .map(esc)
+            .join(" · ") +
+          "</div>" +
+          "<div>وصل إلى: <b>" +
+          (m.ref
+            ? esc(sName(m.ref.s)) + " " + m.ref.a + " (الجزء " + m.juzNow + ")"
+            : "لم يُسجَّل بعد") +
+          "</b></div>" +
+          "<div>محفوظ: <b>" +
+          m.memorized +
+          "</b> آية · مراجعة: <b>" +
+          m.reviewTotal +
+          "</b> آية</div></div></div>" +
+          alerts.map((a) => '<div class="alert">' + a + "</div>").join("") +
+          stackHtml +
+          "</section>" +
+          '<section class="card"><h2>' +
+          (ed ? "تعديل جلسة" : "تسجيل جلسة") +
+          '</h2><form onsubmit="addSession(event)">' +
+          '<div class="grid"><div><label for="s-date">التاريخ</label><input id="s-date" name="date" type="date" value="' +
+          esc(ed ? ed.date : today()) +
+          '"></div>' +
+          '<div><label for="s-att">الحضور</label><select id="s-att" name="att">' +
+          attSel(ed ? ed.att : "present") +
+          "</select></div></div>" +
+          '<h3 style="margin:14px 0 6px;font-size:16px">الحفظ الجديد <span class="muted" style="font-weight:500">(اتركه فارغاً إن لم يوجد)</span></h3>' +
+          '<div class="grid3"><div><label for="ms">من سورة</label><select id="ms" name="msS">' +
+          surahOpts(mr.fs) +
+          '</select></div><div><label for="ma">الآية</label><input id="ma" name="maS" type="number" min="1" inputmode="numeric" value="' +
+          (mr.fa || "") +
+          '"></div><div></div>' +
+          '<div><label for="me">إلى سورة</label><select id="me" name="msE">' +
+          surahOpts(mr.ts) +
+          '</select></div><div><label for="mb">الآية</label><input id="mb" name="maE" type="number" min="1" inputmode="numeric" value="' +
+          (mr.ta || "") +
+          '"></div>' +
+          '<div><label for="mg">تقييم الحفظ</label><select id="mg" name="memGrade">' +
+          gradeSel(ed ? ed.memGrade : "") +
+          "</select></div></div>" +
+          '<h3 style="margin:14px 0 6px;font-size:16px">المراجعة <span class="muted" style="font-weight:500">(اتركه فارغاً إن لم توجد)</span></h3>' +
+          '<div class="grid3"><div><label for="rs">من سورة</label><select id="rs" name="rvS">' +
+          surahOpts(rr.fs) +
+          '</select></div><div><label for="ra">الآية</label><input id="ra" name="raS" type="number" min="1" inputmode="numeric" value="' +
+          (rr.fa || "") +
+          '"></div><div></div>' +
+          '<div><label for="re">إلى سورة</label><select id="re" name="rvE">' +
+          surahOpts(rr.ts) +
+          '</select></div><div><label for="rb">الآية</label><input id="rb" name="raE" type="number" min="1" inputmode="numeric" value="' +
+          (rr.ta || "") +
+          '"></div>' +
+          '<div><label for="rg">تقييم المراجعة</label><select id="rg" name="revGrade">' +
+          gradeSel(ed ? ed.revGrade : "") +
+          "</select></div></div>" +
+          '<div style="margin-top:12px"><label for="note">ملاحظة (اختيارية)</label><textarea id="note" name="note">' +
+          esc(ed ? ed.note || "" : "") +
+          "</textarea></div>" +
+          '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="submit">' +
+          (ed ? "حفظ التعديل" : "حفظ الجلسة") +
+          "</button>" +
+          (ed
+            ? '<button type="button" class="ghost" onclick="cancelEdit()">إلغاء</button>'
+            : "") +
+          "</div></form></section>" +
+          '<section class="card"><h2>آخر الجلسات</h2>' +
+          (recent || '<p class="muted">لا توجد جلسات بعد.</p>') +
+          "</section>" +
+          '<section class="card"><details><summary>تعديل بيانات الطالب</summary><form onsubmit="editStudent(event)" style="margin-top:12px"><div class="grid">' +
+          '<div><label for="e-name">الاسم</label><input id="e-name" name="name" required value="' +
+          esc(s.name) +
+          '"></div>' +
+          '<div><label for="e-age">العمر</label><input id="e-age" name="age" type="number" inputmode="numeric" value="' +
+          esc(s.age || "") +
+          '"></div>' +
+          '<div><label for="e-level">المستوى</label><input id="e-level" name="level" value="' +
+          esc(s.level || "") +
+          '"></div>' +
+          '<div><label for="e-start">تاريخ الالتحاق</label><input id="e-start" name="startDate" type="date" value="' +
+          esc(s.startDate || "") +
+          '"></div>' +
+          '<div style="grid-column:1/-1"><label for="e-guardian">ولي الأمر</label><input id="e-guardian" name="guardian" value="' +
+          esc(s.guardian || "") +
+          '"></div>' +
+          '</div><button type="submit" style="margin-top:12px">حفظ البيانات</button></form></details></section>' +
+          '<section class="card"><details><summary>حذف الطالب</summary><p class="muted">يُحذف الطالب وكل جلساته.</p><button type="button" class="danger" onclick="delStudent(this)">حذف الطالب</button></details></section>'
+        );
+      }
+
+      function reportsView() {
+        const list = data.students
+          .map(
+            (s) =>
+              '<label class="check"><input type="checkbox" value="' +
+              s.id +
+              '"' +
+              (repSel.has(s.id) ? " checked" : "") +
+              ' onchange="togglePick(this)"> ' +
+              esc(s.name) +
+              "</label>",
+          )
+          .join("");
+        return (
+          '<section class="card"><h2>التقارير</h2>' +
+          (data.students.length
+            ? '<p class="muted">اختر الطلاب ثم نوع التقرير.</p><div style="margin:10px 0">' +
+              list +
+              "</div>" +
+              '<div class="seg"><label><input type="radio" name="rep-type" value="general"' +
+              (repType === "general" ? " checked" : "") +
+              ' onchange="setType(this.value)"><span>تقرير عام</span></label>' +
+              '<label><input type="radio" name="rep-type" value="detailed"' +
+              (repType === "detailed" ? " checked" : "") +
+              ' onchange="setType(this.value)"><span>تقرير تفصيلي</span></label></div>'
+            : '<p class="muted">لا يوجد طلاب بعد.</p>') +
+          '</section><div id="preview" class="preview"></div>'
+        );
+      }
+      function togglePick(el) {
+        el.checked ? repSel.add(el.value) : repSel.delete(el.value);
+        updatePreview();
+      }
+      function setType(v) {
+        repType = v;
+        updatePreview();
+      }
+      function updatePreview() {
+        const list = data.students.filter((s) => repSel.has(s.id));
+        document.getElementById("preview").innerHTML = list.length
+          ? renderReport(list, repType, data.teacher)
+          : '<p class="muted" style="padding:16px">اختر طالباً أو أكثر لعرض التقرير.</p>';
+      }
+
+      function loginView() {
+        return (
+          '<section class="card" style="max-width:420px;margin:24px auto"><h2>سجّل دخولك</h2><p class="muted">بياناتك محفوظة في حسابك وتظهر على كل أجهزتك.</p>' +
+          '<div style="display:grid;gap:10px;margin-top:10px"><div><label for="a-email">البريد الإلكتروني</label><input id="a-email" type="email" autocomplete="email"></div>' +
+          '<div><label for="a-pass">كلمة المرور</label><input id="a-pass" type="password" autocomplete="current-password"></div>' +
+          '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="authDo(\'in\')">دخول</button><button type="button" class="ghost" onclick="authDo(\'up\')">إنشاء حساب جديد</button></div>' +
+          '<p id="auth-msg" style="color:var(--warn);font-weight:700;margin:0"></p></div></section>'
+        );
+      }
+
+      function render() {
+        document.getElementById("teacher").value = data.teacher || "";
+        document.getElementById("t-home").className =
+          view === "reports" ? "" : "on";
+        document.getElementById("t-rep").className =
+          view === "reports" ? "on" : "";
+        const app = document.getElementById("app");
+        if (!authChecked) {
+          app.innerHTML =
+            '<p class="muted" style="text-align:center">جاري التحميل…</p>';
+          return;
+        }
+        if (!me) {
+          app.innerHTML = loginView();
+          return;
+        }
+        if (!ready) {
+          app.innerHTML =
+            '<p class="muted" style="text-align:center">جاري تحميل البيانات…</p>';
+          return;
+        }
+        if (view === "reports") {
+          app.innerHTML = reportsView();
+          updatePreview();
+          return;
+        }
+        if (view === "student" && cur()) {
+          app.innerHTML = studentView(cur());
+          return;
+        }
+        view = "home";
+        app.innerHTML = homeView();
+      }
+      start();
+      window.addEventListener("hdb-ready", start);
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.register("sw.js");
+      setTimeout(() => {
+        if (!window.HDB || !authChecked) {
+          const a = document.getElementById("app");
+          if (a && !a.querySelector(".card"))
+            a.innerHTML =
+              '<p class="muted" style="text-align:center">تعذّر الاتصال بالخدمة، تأكد من الإنترنت ثم أعد تحميل الصفحة.</p>';
+        }
+      }, 8000);
+    </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        deleteDoc,
+        onSnapshot,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCo2bF3H_YIIYLfwc6sROdv72T8NKbHYSg",
+        authDomain: "halaqati-b0867.firebaseapp.com",
+        projectId: "halaqati-b0867",
+        storageBucket: "halaqati-b0867.firebasestorage.app",
+        messagingSenderId: "151400266484",
+        appId: "1:151400266484:web:b46f3ab34de5052d943ca1",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const fs = getFirestore(app);
+      const onErr = (e) => console.error("Firestore:", e);
+
+      window.HDB = {
+        onUser: (cb) => onAuthStateChanged(auth, (u) => cb(u ? u.uid : null)),
+        signIn: (email, pw) => signInWithEmailAndPassword(auth, email, pw),
+        signUp: (email, pw) => createUserWithEmailAndPassword(auth, email, pw),
+        signOut: () => signOut(auth),
+        watchStudents: (uid, cb) =>
+          onSnapshot(
+            collection(fs, "users", uid, "students"),
+            (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+            onErr,
+          ),
+        watchProfile: (uid, cb) =>
+          onSnapshot(
+            doc(fs, "users", uid),
+            (snap) => cb(snap.exists() ? snap.data() : {}),
+            onErr,
+          ),
+        saveStudent: (uid, st) => {
+          const { id, ...body } = st;
+          return setDoc(doc(fs, "users", uid, "students", id), body);
+        },
+        deleteStudent: (uid, id) =>
+          deleteDoc(doc(fs, "users", uid, "students", id)),
+        saveProfile: (uid, p) =>
+          setDoc(doc(fs, "users", uid), p, { merge: true }),
+      };
+      window.dispatchEvent(new Event("hdb-ready"));
+    </script>
+  </body>
+</html>
