@@ -1621,11 +1621,24 @@
         };
         return m[code] || "تعذّر تنفيذ الطلب، حاول مرة أخرى";
       }
+      // Firebase Auth signs in with an email, so a username is stored as a hidden address on our own domain.
+      // Accounts created with a real email still work: anything containing "@" is used as it is.
+      const USER_DOMAIN = "halaqati.app";
+      function toEmail(v) {
+        if (v.includes("@")) return v;
+        const u = v.toLowerCase().replace(/[^a-z0-9._-]/g, "");
+        return u ? u + "@" + USER_DOMAIN : "";
+      }
       async function authDo(mode) {
-        const em = document.getElementById("a-email").value.trim();
+        const raw = document.getElementById("a-email").value.trim();
         const pw = document.getElementById("a-pass").value;
         const msg = document.getElementById("auth-msg");
         msg.textContent = "";
+        const em = toEmail(raw);
+        if (!em) {
+          msg.textContent = "اكتب اسم مستخدم بالأحرف الإنجليزية أو الأرقام";
+          return;
+        }
         try {
           mode === "up" ? await HDB.signUp(em, pw) : await HDB.signIn(em, pw);
         } catch (e) {
@@ -2473,6 +2486,32 @@
         if (me) HDB.deleteStudent(me, gone).catch(() => toast("تعذّر الحذف"));
       }
 
+      // Copies the teacher's students and sessions into a new account that signs in with a username.
+      // The current account is only read, never changed or deleted.
+      async function moveToUsername() {
+        const em = toEmail(document.getElementById("mv-user").value.trim());
+        const pw = document.getElementById("mv-pass").value;
+        if (!em) {
+          toast("اكتب اسم المستخدم الجديد");
+          return;
+        }
+        if (pw.length < 6) {
+          toast("كلمة المرور 6 أحرف على الأقل");
+          return;
+        }
+        const students = JSON.parse(JSON.stringify(data.students));
+        const teacher = data.teacher || "";
+        try {
+          const cred = await HDB.signUp(em, pw);
+          const uid = cred.user.uid;
+          await Promise.all(students.map((s) => HDB.saveStudent(uid, s)));
+          if (teacher) await HDB.saveProfile(uid, { teacher });
+          toast("تم نسخ " + students.length + " طالب إلى الحساب الجديد");
+        } catch (e) {
+          toast(e && e.code ? authMsg(e.code) : "تعذّر النسخ، حاول مرة أخرى");
+        }
+      }
+
       function homeView() {
         const tiles = data.students
           .map((s) => {
@@ -2521,6 +2560,13 @@
           '"></div>' +
           '<div style="grid-column:1/-1"><label for="n-guardian">ولي الأمر (اختياري)</label><input id="n-guardian" name="guardian"></div>' +
           '</div><div style="margin-top:12px"><button type="submit">إضافة</button></div></form></details></div>' +
+          (data.students.length
+            ? '<div class="card" style="margin-top:14px"><details><summary>نقل البيانات إلى اسم مستخدم</summary>' +
+              '<p class="muted">تُنسخ الطلاب والجلسات إلى حساب جديد يدخل باسم المستخدم. حسابك الحالي يبقى كما هو ولا يُحذف منه شيء.</p>' +
+              '<div class="grid"><div><label for="mv-user">اسم المستخدم الجديد</label><input id="mv-user" dir="ltr" autocomplete="off"></div>' +
+              '<div><label for="mv-pass">كلمة مرور الحساب الجديد</label><input id="mv-pass" type="password" autocomplete="new-password"></div></div>' +
+              '<button type="button" style="margin-top:12px" onclick="moveToUsername()">نسخ البيانات</button></details></div>'
+            : "") +
           (data.students.length
             ? ""
             : '<p class="muted" style="text-align:center">أضف أول طالب لتبدأ تسجيل الجلسات.</p>')
@@ -2809,7 +2855,7 @@
       function loginView() {
         return (
           '<section class="card" style="max-width:420px;margin:24px auto"><h2>سجّل دخولك</h2><p class="muted">بياناتك محفوظة في حسابك وتظهر على كل أجهزتك.</p>' +
-          '<div style="display:grid;gap:10px;margin-top:10px"><div><label for="a-email">البريد الإلكتروني</label><input id="a-email" type="email" autocomplete="email"></div>' +
+          '<div style="display:grid;gap:10px;margin-top:10px"><div><label for="a-email">اسم المستخدم أو البريد</label><input id="a-email" type="text" autocomplete="username" dir="ltr" placeholder="مثال: teacher1 أو name@mail.com"></div>' +
           '<div><label for="a-pass">كلمة المرور</label><input id="a-pass" type="password" autocomplete="current-password"></div>' +
           '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="authDo(\'in\')">دخول</button><button type="button" class="ghost" onclick="authDo(\'up\')">إنشاء حساب جديد</button></div>' +
           '<p id="auth-msg" style="color:var(--warn);font-weight:700;margin:0"></p></div></section>'
