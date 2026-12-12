@@ -20,55 +20,77 @@
       href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
     />
     <style>
+      @property --p {
+        syntax: "<number>";
+        inherits: false;
+        initial-value: 0;
+      }
       :root {
-        --bg: #f6f5f1;
+        --bg: #eef3f1;
         --surface: #ffffff;
-        --ink: #1d2a33;
-        --muted: #6b7680;
+        --ink: #14232b;
+        --muted: #5f7079;
         --brand: #1f5f7a;
-        --brand-2: #3d8ba6;
-        --soft: #e4edf1;
-        --amber: #d8a23a;
+        --brand-2: #2a8068;
+        --brand-3: #7fc4dc;
+        --soft: #e3edf0;
+        --amber: #e0a63a;
         --warn: #b4441d;
         --warn-soft: #fbe8df;
-        --line: #dfe6ea;
+        --line: #dce6ea;
+        --shadow: 0 10px 30px -12px rgba(20, 60, 75, 0.25);
+        --grad: linear-gradient(135deg, #0f3d4f 0%, #1f5f7a 55%, #2a8068 100%);
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #0e1519;
-          --surface: #162027;
-          --ink: #e8eef2;
-          --muted: #97a6b0;
+          --bg: #0b1316;
+          --surface: #132026;
+          --ink: #e9f1f4;
+          --muted: #94a7b0;
           --brand: #7fc4dc;
-          --brand-2: #9fd7e8;
-          --soft: #1c2d37;
-          --amber: #e5b653;
+          --brand-2: #8fd6bd;
+          --brand-3: #2c6f8a;
+          --soft: #1a2c34;
+          --amber: #e9b553;
           --warn: #f0a07c;
           --warn-soft: #3a251d;
-          --line: #263640;
+          --line: #22353e;
+          --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+          --grad: linear-gradient(
+            135deg,
+            #0b2a36 0%,
+            #17485c 55%,
+            #1d5f4f 100%
+          );
           color-scheme: dark;
         }
       }
       :root[data-theme="dark"] {
-        --bg: #0e1519;
-        --surface: #162027;
-        --ink: #e8eef2;
-        --muted: #97a6b0;
+        --bg: #0b1316;
+        --surface: #132026;
+        --ink: #e9f1f4;
+        --muted: #94a7b0;
         --brand: #7fc4dc;
-        --brand-2: #9fd7e8;
-        --soft: #1c2d37;
-        --amber: #e5b653;
+        --brand-2: #8fd6bd;
+        --brand-3: #2c6f8a;
+        --soft: #1a2c34;
+        --amber: #e9b553;
         --warn: #f0a07c;
         --warn-soft: #3a251d;
-        --line: #263640;
+        --line: #22353e;
+        --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+        --grad: linear-gradient(135deg, #0b2a36 0%, #17485c 55%, #1d5f4f 100%);
         color-scheme: dark;
       }
       * {
         box-sizing: border-box;
       }
+      html {
+        background: var(--bg);
+      }
       body {
         margin: 0;
-        background: var(--bg);
+        min-height: 100vh;
         color: var(--ink);
         font:
           500 15px/1.75 Tajawal,
@@ -77,71 +99,271 @@
           sans-serif;
         padding-left: max(16px, env(safe-area-inset-left, 0px));
         padding-right: max(16px, env(safe-area-inset-right, 0px));
-        padding-block: 18px 60px;
+        padding-bottom: 70px;
+        overflow-x: hidden;
+        position: relative;
       }
-      .top {
+      /* animated background blobs */
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.35;
+        pointer-events: none;
+        animation: drift 18s ease-in-out infinite alternate;
+      }
+      body::before {
+        background: #7fc4dc;
+        top: -180px;
+        inset-inline-end: -200px;
+      }
+      body::after {
+        background: #e0a63a;
+        opacity: 0.18;
+        bottom: -220px;
+        inset-inline-start: -220px;
+        animation-duration: 24s;
+      }
+      @keyframes drift {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(40px, 30px) scale(1.12);
+        }
+      }
+      /* hero header */
+      .hero-head {
+        position: relative;
+        background: var(--grad);
+        color: #fff;
+        border-radius: 0 0 32px 32px;
+        padding: 22px 20px 62px;
+        margin: -16px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;
+        overflow: hidden;
+        animation: fadeDown 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .hero-head::before,
+      .hero-head::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        pointer-events: none;
+      }
+      .hero-head::before {
+        width: 340px;
+        height: 340px;
+        top: -160px;
+        inset-inline-end: -120px;
+        animation: spin 60s linear infinite;
+      }
+      .hero-head::after {
+        width: 200px;
+        height: 200px;
+        bottom: -110px;
+        inset-inline-start: -60px;
+        border-color: rgba(224, 166, 58, 0.35);
+        animation: spin 40s linear infinite reverse;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .hh-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
-        margin-bottom: 16px;
+        position: relative;
+        z-index: 1;
       }
       .brand {
-        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 52px;
+        height: 52px;
+        flex: none;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.14);
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+        animation: pop 0.8s 0.15s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+      }
+      .logo svg {
+        width: 30px;
+        height: 30px;
+      }
+      .brand h1 {
+        margin: 0;
         font-size: 30px;
-        color: var(--brand);
+        font-weight: 800;
         line-height: 1;
       }
-      .brand small {
-        display: block;
+      .brand p {
+        margin: 4px 0 0;
         font-size: 13px;
-        font-weight: 500;
-        color: var(--muted);
-        margin-top: 4px;
+        opacity: 0.85;
       }
-      .teacher {
+      .teacher-chip {
         display: flex;
-        gap: 8px;
         align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 99px;
+        padding: 4px 6px 4px 14px;
+        backdrop-filter: blur(6px);
       }
-      .teacher span {
-        font-size: 13px;
-        color: var(--muted);
+      .teacher-chip {
+        margin: 0;
+        color: #fff;
+        font-weight: 500;
+      }
+      .teacher-chip span {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.9);
         white-space: nowrap;
       }
+      .teacher-chip {
+        min-width: 0;
+        flex: 1 1 220px;
+        max-width: 340px;
+      }
+      .teacher-chip input {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        background: rgba(255, 255, 255, 0.14);
+        border: 0;
+        color: #fff;
+        border-radius: 99px;
+        padding: 6px 12px;
+      }
+      .teacher-chip input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .teacher-chip button {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 6px 12px;
+        font-size: 12px;
+        border-radius: 99px;
+      }
       .tabs {
-        display: flex;
-        gap: 6px;
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
         background: var(--surface);
-        border: 1px solid var(--line);
-        padding: 4px;
-        border-radius: 14px;
-        margin-bottom: 16px;
+        border-radius: 20px;
+        padding: 5px;
+        margin: -36px 6px 22px;
+        box-shadow: var(--shadow);
+        animation: rise 0.6s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
       }
       .tabs button {
-        flex: 1;
         background: transparent;
         color: var(--muted);
-        border: 0;
-        border-radius: 10px;
-        padding: 9px;
-        font-weight: 700;
+        border-radius: 15px;
+        padding: 11px;
+        font-weight: 800;
+        transition:
+          background 0.35s,
+          color 0.35s,
+          transform 0.2s;
+      }
+      .tabs button:hover {
+        transform: translateY(-1px);
       }
       .tabs button.on {
-        background: var(--brand);
+        background: var(--grad);
         color: #fff;
+        box-shadow: 0 6px 16px -6px rgba(31, 95, 122, 0.7);
+      }
+      /* app area */
+      .app {
+        position: relative;
+        min-height: 60vh;
+        margin-top: 8px;
+      }
+      .app.enter {
+        animation: viewIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes viewIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.6) rotate(-8deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .enter .card,
+      .enter .pcard,
+      .enter .sess {
+        animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation-delay: calc(var(--i, 0) * 70ms);
       }
       .card {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 18px;
+        border-radius: 24px;
+        padding: 20px;
         margin-bottom: 14px;
         min-width: 0;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .card:hover {
+        box-shadow: 0 18px 40px -16px rgba(20, 60, 75, 0.35);
       }
       .card h2 {
-        font-size: 20px;
+        font-size: 21px;
         font-weight: 800;
         margin: 0 0 8px;
       }
@@ -166,14 +388,14 @@
       }
       .people {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 14px;
       }
       label {
         display: block;
         font-size: 13px;
         color: var(--muted);
-        margin-bottom: 4px;
+        margin-bottom: 5px;
         font-weight: 700;
       }
       input,
@@ -183,13 +405,23 @@
         font: inherit;
         color: var(--ink);
         background: var(--bg);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 9px 12px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 13px;
         min-width: 0;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 4px rgba(31, 95, 122, 0.15);
       }
       textarea {
-        min-height: 80px;
+        min-height: 84px;
         resize: vertical;
       }
       input[type="checkbox"],
@@ -204,23 +436,41 @@
         font: inherit;
         cursor: pointer;
         border: 0;
-        border-radius: 12px;
-        padding: 10px 16px;
-        background: var(--brand);
+        border-radius: 14px;
+        padding: 11px 18px;
+        background: var(--grad);
         color: #fff;
-        font-weight: 700;
+        font-weight: 800;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          opacity 0.2s;
+        box-shadow: 0 8px 18px -10px rgba(31, 95, 122, 0.8);
+      }
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 22px -10px rgba(31, 95, 122, 0.9);
+      }
+      button:active {
+        transform: scale(0.97);
       }
       button.ghost {
         background: var(--soft);
         color: var(--brand);
+        box-shadow: none;
+      }
+      button.ghost:hover {
+        box-shadow: none;
       }
       button.danger {
         background: var(--warn-soft);
         color: var(--warn);
+        box-shadow: none;
       }
       button.small {
-        padding: 6px 12px;
+        padding: 7px 13px;
         font-size: 13px;
+        border-radius: 12px;
       }
       .pcard {
         display: flex;
@@ -231,52 +481,76 @@
         color: var(--ink);
         border: 1px solid var(--line);
         font-weight: 500;
-        padding: 16px;
-        border-radius: 18px;
+        padding: 18px;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .pcard::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 5px;
+        background: var(--grad);
+      }
+      .pcard:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 40px -18px rgba(20, 60, 75, 0.45);
       }
       .pcard b {
-        font-size: 19px;
+        font-size: 20px;
         font-weight: 800;
       }
       .pcard .big {
-        font-size: 26px;
+        font-size: 34px;
         font-weight: 800;
         color: var(--brand);
         margin-top: 6px;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
       }
       .pcard .bar {
-        height: 6px;
-        border-radius: 9px;
+        height: 8px;
+        border-radius: 99px;
         background: var(--soft);
         overflow: hidden;
-        margin-top: 8px;
+        margin-top: 10px;
       }
       .pcard .bar i {
         display: block;
         height: 100%;
-        background: var(--brand-2);
+        width: 0;
+        background: linear-gradient(90deg, var(--brand-3), var(--brand-2));
+        border-radius: 99px;
+        transition: width 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
       .ring {
-        width: 96px;
-        height: 96px;
+        --p: 0;
+        width: 104px;
+        height: 104px;
         border-radius: 50%;
         background: conic-gradient(
-          var(--brand) calc(var(--p) * 1%),
-          var(--soft) 0
+          #fff calc(var(--p) * 1%),
+          rgba(255, 255, 255, 0.18) 0
         );
         display: grid;
         place-items: center;
         flex: none;
+        transition: --p 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08);
       }
       .ring span {
-        width: 74px;
-        height: 74px;
+        width: 84px;
+        height: 84px;
         border-radius: 50%;
-        background: var(--surface);
+        background: var(--grad);
         display: grid;
         place-items: center;
         font-weight: 800;
-        font-size: 17px;
+        font-size: 18px;
+        font-variant-numeric: tabular-nums;
       }
       .hero {
         display: flex;
@@ -288,24 +562,56 @@
         flex: 1;
         min-width: 200px;
       }
+      .hero-card {
+        background: var(--grad);
+        color: #fff;
+        border: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-card .muted {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(224, 166, 58, 0.35),
+          transparent 70%
+        );
+        top: -120px;
+        inset-inline-start: -90px;
+        animation: drift 14s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      .hero-card > * {
+        position: relative;
+        z-index: 1;
+      }
       .stack {
         display: flex;
-        height: 12px;
-        border-radius: 9px;
+        height: 14px;
+        border-radius: 99px;
         overflow: hidden;
-        background: var(--soft);
-        margin: 10px 0 6px;
+        background: rgba(255, 255, 255, 0.2);
+        margin: 14px 0 8px;
       }
       .stack i {
         display: block;
         height: 100%;
+        width: 0;
+        transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
       .legend {
         display: flex;
         gap: 12px;
         flex-wrap: wrap;
         font-size: 13px;
-        color: var(--muted);
+        color: rgba(255, 255, 255, 0.9);
       }
       .legend i {
         display: inline-block;
@@ -320,41 +626,48 @@
         gap: 5px;
         margin-top: 10px;
       }
-      .juz div {
-        aspect-ratio: 1;
-        border-radius: 7px;
-        display: grid;
-        place-items: center;
-        font-size: 12px;
-        font-weight: 700;
-        background: var(--soft);
-        color: var(--ink);
-        min-width: 0;
-      }
       .alert {
         background: var(--warn-soft);
         color: var(--warn);
-        padding: 8px 12px;
-        border-radius: 12px;
-        margin: 8px 0;
-        font-weight: 700;
+        padding: 9px 14px;
+        border-radius: 14px;
+        margin: 10px 0;
+        font-weight: 800;
+        animation: pop 0.5s both;
       }
+      /* session timeline */
       .sess {
+        position: relative;
         display: flex;
         justify-content: space-between;
         gap: 10px;
-        padding: 10px 0;
-        border-top: 1px solid var(--line);
+        padding: 12px 0 12px 16px;
+        margin-inline-start: 6px;
+        border-inline-start: 2px dashed var(--line);
+      }
+      .sess::before {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--brand);
+        top: 18px;
+        inset-inline-start: -7px;
+        box-shadow: 0 0 0 4px var(--surface);
+      }
+      .sess:nth-child(even)::before {
+        background: var(--amber);
       }
       .tag {
         display: inline-block;
         font-size: 12px;
-        padding: 1px 9px;
+        padding: 2px 10px;
         border-radius: 99px;
         background: var(--soft);
         color: var(--brand);
         margin-inline-end: 4px;
-        font-weight: 700;
+        font-weight: 800;
       }
       .tag.w {
         background: var(--warn-soft);
@@ -364,16 +677,23 @@
         display: flex;
         gap: 8px;
         align-items: center;
-        padding: 9px 12px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        margin: 0 0 6px;
+        padding: 10px 14px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        margin: 0 0 8px;
         cursor: pointer;
         background: var(--surface);
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .check:has(input:checked) {
+        border-color: var(--brand);
+        background: var(--soft);
       }
       .seg {
         display: flex;
-        gap: 6px;
+        gap: 8px;
         margin-bottom: 12px;
         flex-wrap: wrap;
       }
@@ -382,9 +702,12 @@
         cursor: pointer;
         background: var(--soft);
         color: var(--brand);
-        padding: 8px 14px;
+        padding: 9px 16px;
         border-radius: 99px;
-        font-weight: 700;
+        font-weight: 800;
+        transition:
+          background 0.3s,
+          color 0.3s;
       }
       .seg input {
         position: absolute;
@@ -392,42 +715,83 @@
         width: 1px;
         height: 1px;
       }
-      .seg input:checked + span {
-        color: #fff;
-      }
       .seg label:has(input:checked) {
-        background: var(--brand);
+        background: var(--grad);
         color: #fff;
       }
       .toast {
         position: fixed;
-        bottom: max(20px, env(safe-area-inset-bottom, 0px));
+        bottom: max(22px, env(safe-area-inset-bottom, 0px));
         left: 50%;
-        transform: translateX(-50%);
+        transform: translate(-50%, 20px) scale(0.96);
         background: var(--ink);
         color: var(--bg);
-        padding: 9px 18px;
+        padding: 11px 22px;
         border-radius: 99px;
         opacity: 0;
-        transition: opacity 0.25s;
+        transition:
+          opacity 0.3s,
+          transform 0.4s cubic-bezier(0.2, 1.2, 0.4, 1);
         pointer-events: none;
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 800;
+        box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.5);
+        z-index: 9;
       }
       .toast.show {
         opacity: 1;
+        transform: translate(-50%, 0) scale(1);
       }
       details summary {
         cursor: pointer;
         color: var(--brand);
         font-weight: 800;
+        list-style: none;
+      }
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+      details summary::after {
+        content: " +";
+      }
+      details[open] summary::after {
+        content: " −";
       }
       .preview {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 18px;
+        border-radius: 24px;
         padding: 12px;
         overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .skeleton {
+        height: 120px;
+        border-radius: 24px;
+        background: linear-gradient(
+          90deg,
+          var(--soft) 25%,
+          var(--surface) 37%,
+          var(--soft) 63%
+        );
+        background-size: 400% 100%;
+        animation: shimmer 1.4s infinite;
+      }
+      @keyframes shimmer {
+        from {
+          background-position: 100% 0;
+        }
+        to {
+          background-position: -100% 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
     </style>
 
@@ -440,201 +804,445 @@
         line-height: 1.7;
         position: relative;
         overflow: hidden;
+        border-radius: 14px;
       }
       .rep h1 {
         margin: 0;
         font-weight: 800;
-        line-height: 1.15;
+        line-height: 1.2;
       }
-      .rep .k {
+      .rep h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 800;
+        color: #1d2a33;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .rep h2 i {
+        font-style: normal;
         font-size: 12px;
+        font-weight: 800;
+        color: #fff;
+        background: #1f5f7a;
+        border-radius: 6px;
+        min-width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .rep h3 {
+        font-size: 14px;
+        font-weight: 800;
         color: #1f5f7a;
-        font-weight: 700;
-        letter-spacing: 0.02em;
+        margin: 14px 0 6px;
+      }
+      .rep p {
+        margin: 8px 0 0;
       }
       .rep .meta {
         color: #6b7680;
         font-size: 13px;
       }
-      /* general: short, one page, big numbers */
+      .rep .muted {
+        color: #6b7680;
+      }
+      .rep .k {
+        font-size: 12px;
+        color: #1f5f7a;
+        font-weight: 700;
+      }
+      .rep small {
+        color: #6b7680;
+      }
+
+      /* ---------- general: one page of figures ---------- */
       .rep.g {
-        padding: 30px 32px;
-        min-height: 520px;
+        padding: 26px 24px 20px;
+        border: 1px solid #dfe6ea;
       }
       .rep.g::before {
         content: "";
         position: absolute;
         inset: 0 0 auto;
-        height: 8px;
+        height: 6px;
         background: #1f5f7a;
+      }
+      .rep.g .g-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        margin-top: 4px;
       }
       .rep.g h1 {
-        font-size: 40px;
-        margin-top: 10px;
-      }
-      .rep.g .hero-n {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 14px;
-        margin: 22px 0 18px;
-      }
-      .rep.g .hero-n .b {
-        background: #1f5f7a;
-        color: #fff;
-        border-radius: 18px;
-        padding: 22px;
-      }
-      .rep.g .hero-n .b .n {
-        font-size: 58px;
-        font-weight: 800;
-        line-height: 1;
-      }
-      .rep.g .hero-n .s {
-        background: #eaf2f6;
-        border-radius: 18px;
-        padding: 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .rep.g .hero-n .s .n {
         font-size: 30px;
-        font-weight: 800;
-        color: #1f5f7a;
-        line-height: 1.1;
+        margin-top: 12px;
       }
-      .rep.g .row3 {
+      .rep.g .meta {
+        margin-top: 2px;
+      }
+      .rep.g .kpis {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr 1fr;
         gap: 10px;
+        margin: 20px 0 12px;
       }
-      .rep.g .row3 div {
-        border-top: 3px solid #d8a23a;
-        padding-top: 8px;
+      .rep.g .kpi {
+        background: #f3f7f9;
+        border-radius: 14px;
+        padding: 14px 14px 12px;
+        min-width: 0;
       }
-      .rep.g .row3 b {
+      .rep.g .kpi span {
         display: block;
-        font-size: 22px;
-        font-weight: 800;
-      }
-      .rep.g .row3 span {
         font-size: 12.5px;
         color: #6b7680;
       }
-      /* detailed: sectioned document, different structure */
-      .rep.d {
-        padding: 30px 34px;
+      .rep.g .kpi b {
+        display: block;
+        font-size: 26px;
+        font-weight: 800;
+        color: #1f5f7a;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
       }
-      .rep.d header {
-        border-bottom: 3px solid #1f5f7a;
-        padding-bottom: 14px;
-        margin-bottom: 6px;
+      .rep.g .kpi b em {
+        font-style: normal;
+        font-size: 14px;
+        color: #6b7680;
+        font-weight: 600;
       }
-      .rep.d header h1 {
-        font-size: 34px;
-        margin-top: 6px;
+      .rep.g .kpi small {
+        display: block;
+        font-size: 12px;
       }
-      .rep.d section {
-        margin-top: 22px;
-        break-inside: avoid;
+      .rep.g .kpi.main {
+        grid-column: 1/-1;
+        background: #1f5f7a;
+        color: #fff;
       }
-      .rep.d .sec {
+      .rep.g .kpi.main span,
+      .rep.g .kpi.main small {
+        color: #cfe6ee;
+      }
+      .rep.g .kpi.main b {
+        color: #fff;
+        font-size: 40px;
+      }
+      .rep.g .reach {
         display: flex;
         align-items: baseline;
-        gap: 10px;
-        border-bottom: 1px solid #dfe6ea;
-        padding-bottom: 6px;
-        margin-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        border-inline-start: 3px solid #d8a23a;
+        padding: 6px 12px;
+        margin: 14px 0;
       }
-      .rep.d .sec i {
-        font-style: normal;
+      .rep.g .reach span {
+        font-size: 12.5px;
+        color: #6b7680;
+      }
+      .rep.g .reach b {
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .rep.g .dists {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .rep.g .dist h4 {
+        margin: 0 0 8px;
         font-size: 13px;
         font-weight: 800;
-        color: #fff;
-        background: #1f5f7a;
-        border-radius: 8px;
-        padding: 2px 9px;
+        color: #1d2a33;
       }
-      .rep.d .sec b {
-        font-size: 18px;
-        font-weight: 800;
-      }
-      .rep.d table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12.5px;
-      }
-      .rep.d th {
-        background: #eaf2f6;
-        color: #1f5f7a;
-        font-weight: 800;
-        text-align: start;
-        padding: 6px 8px;
-      }
-      .rep.d td {
-        border-bottom: 1px solid #e3eaee;
-        padding: 6px 8px;
-        vertical-align: top;
-      }
-      .rep.d .kv {
+      .rep.g .drow {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: 60px 1fr 36px;
         gap: 8px;
+        align-items: center;
+        font-size: 12.5px;
+        margin-bottom: 6px;
       }
-      .rep.d .kv div {
-        background: #f3f7f9;
-        border-radius: 12px;
-        padding: 10px;
+      .rep.g .drow b {
+        font-weight: 700;
+        text-align: start;
+        font-variant-numeric: tabular-nums;
       }
-      .rep.d .kv b {
+      .rep.g .track {
+        height: 8px;
+        background: #eef3f7;
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .rep.g .track i {
         display: block;
-        font-size: 20px;
-        font-weight: 800;
-        color: #1f5f7a;
+        height: 100%;
+        border-radius: 99px;
       }
-      .rep.d .kv span {
-        font-size: 12px;
-        color: #6b7680;
+      .rep.g .juz-h {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .rep.g .juz-h h4 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .rep.g .juz-h small {
+        font-size: 11.5px;
       }
       .rep .juzrow {
         display: grid;
         grid-template-columns: repeat(10, 1fr);
         gap: 4px;
+        margin-top: 8px;
       }
       .rep .juzrow div {
         border-radius: 6px;
         text-align: center;
-        font-size: 11px;
+        font-size: 11.5px;
         font-weight: 700;
         padding: 6px 0;
+        font-variant-numeric: tabular-nums;
       }
       .rep .juzrow small {
         display: block;
         font-weight: 500;
         font-size: 10px;
-        color: #1d2a33;
-        opacity: 0.8;
+        color: inherit;
+        opacity: 0.85;
       }
-      .rep.d .note {
-        border-inline-start: 3px solid #d8a23a;
-        padding: 4px 12px;
-        margin: 6px 0;
-        background: #fbf8f1;
-        border-radius: 0 10px 10px 0;
+      .rep.g .qbar {
+        margin-top: 18px;
       }
-      .rep.d .foot {
-        margin-top: 24px;
-        font-size: 11.5px;
-        color: #6b7680;
+      .rep.g .qlab {
         display: flex;
         justify-content: space-between;
+        align-items: baseline;
+        font-size: 12.5px;
+        color: #6b7680;
+        margin-bottom: 6px;
+      }
+      .rep.g .qlab b {
+        font-size: 15px;
+        color: #1f5f7a;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .rep.g .qbar .track {
+        height: 12px;
+      }
+      .rep.g .qbar .track i {
+        background: linear-gradient(90deg, #1f5f7a, #2a8068);
+      }
+      .rep.g .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .rep.g .facts div {
+        border-top: 3px solid #d8a23a;
+        padding-top: 8px;
+        min-width: 0;
+      }
+      .rep.g .facts span {
+        display: block;
+        font-size: 11.5px;
+        color: #6b7680;
+        line-height: 1.4;
+      }
+      .rep.g .facts b {
+        display: block;
+        font-size: 14px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
+      .rep.g .facts b.st {
+        color: #1f5f7a;
+      }
+      .endchk {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-top: 6px;
+        cursor: pointer;
+      }
+      .rep.g .gfoot {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 11.5px;
+        color: #6b7680;
+        margin-top: 18px;
+        border-top: 1px solid #e3eaee;
+        padding-top: 8px;
+      }
+
+      /* ---------- detailed: formal, sectioned, numbered ---------- */
+      .rep.d {
+        padding: 26px 22px 20px;
+        border: 1px solid #dfe6ea;
+        font-size: 13.5px;
+      }
+      .rep.d .d-head {
+        border-bottom: 2px solid #1f5f7a;
+        padding-bottom: 14px;
+      }
+      .rep.d .d-brand {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #1f5f7a;
+        font-weight: 700;
+      }
+      .rep.d .d-brand em {
+        font-style: normal;
+        background: #eaf2f6;
+        border-radius: 6px;
+        padding: 2px 8px;
+      }
+      .rep.d .d-head h1 {
+        font-size: 24px;
+        margin-top: 10px;
+      }
+      .rep.d .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0;
+        margin-top: 12px;
+        border: 1px solid #dfe6ea;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .rep.d .meta-grid div {
+        padding: 7px 10px;
+        border-bottom: 1px solid #e9eff2;
+        border-inline-end: 1px solid #e9eff2;
+        min-width: 0;
+      }
+      .rep.d .meta-grid span {
+        display: block;
+        font-size: 11px;
+        color: #6b7680;
+      }
+      .rep.d .meta-grid b {
+        font-weight: 700;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .rep.d section {
+        margin-top: 20px;
+        break-inside: avoid;
+      }
+      .rep.d section h2 {
+        border-bottom: 1px solid #dfe6ea;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .rep.d section > p {
+        text-align: justify;
+      }
+      .rep.d .fine {
+        font-size: 12px;
+        color: #6b7680;
+        margin-top: 6px;
+      }
+      .rep .tw {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .rep table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+        min-width: 100%;
+      }
+      .rep th {
+        background: #eaf2f6;
+        color: #1f5f7a;
+        font-weight: 800;
+        text-align: start;
+        padding: 6px 8px;
+        white-space: nowrap;
+      }
+      .rep td {
+        border-bottom: 1px solid #e3eaee;
+        padding: 6px 8px;
+        vertical-align: top;
+      }
+      .rep tr.tot td {
+        font-weight: 800;
+        background: #f7fafb;
+      }
+      .rep td b {
+        font-variant-numeric: tabular-nums;
+      }
+      .rep ul {
+        margin: 8px 0 0;
+        padding-inline-start: 20px;
+      }
+      .rep li {
+        margin-bottom: 6px;
+      }
+      .rep.d .notes li {
+        border-inline-start: 3px solid #d8a23a;
+        padding-inline-start: 8px;
+        list-style: none;
+        margin-inline-start: -20px;
+        margin-bottom: 8px;
+      }
+      .rep.d .recs {
+        padding-inline-start: 20px;
+      }
+      .rep.d .sign {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 26px;
+        break-inside: avoid;
+      }
+      .rep.d .sign span {
+        font-size: 12px;
+        color: #6b7680;
+      }
+      .rep.d .sign .line {
+        height: 36px;
+        border-bottom: 1px solid #1d2a33;
+        margin: 4px 0;
+      }
+      .rep.d .sign b {
+        font-size: 12.5px;
+      }
+      .rep.d .d-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+        font-size: 11.5px;
+        color: #6b7680;
         border-top: 1px solid #dfe6ea;
         padding-top: 8px;
       }
       @media print {
-        .rep.d section {
-          break-inside: avoid;
-        }
         .rep.d {
           break-after: page;
         }
@@ -642,29 +1250,43 @@
     </style>
   </head>
   <body>
-    <div class="top">
-      <div class="brand">حلقتي<small>سجل الحفظ والمراجعة والحضور</small></div>
-      <div class="teacher">
-        <span>المعلم</span
-        ><input
-          id="teacher"
-          style="width: 200px"
-          placeholder="اسم المعلم"
-          onchange="setTeacher(this.value)"
-        /><button type="button" class="ghost small" onclick="signOutNow()">
-          خروج
-        </button>
+    <header class="hero-head">
+      <div class="hh-top">
+        <div class="brand">
+          <div class="logo">
+            <svg viewBox="0 0 512 512" aria-hidden="true">
+              <path
+                d="M256 196 C214 170 158 166 118 180 L118 336 C158 322 214 326 256 352 Z"
+                fill="#fff"
+              />
+              <path
+                d="M256 196 C298 170 354 166 394 180 L394 336 C354 322 298 326 256 352 Z"
+                fill="#fff"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1>حلقتي</h1>
+            <p>الحفظ · المراجعة · الحضور</p>
+          </div>
+        </div>
+        <label class="teacher-chip"
+          ><span>المعلم</span
+          ><input
+            id="teacher"
+            placeholder="اسم المعلم"
+            onchange="setTeacher(this.value)"
+          /><button type="button" onclick="signOutNow()">خروج</button></label
+        >
       </div>
-    </div>
-    <nav class="tabs">
+    </header>
+    <nav class="tabs" id="tabs">
       <button type="button" id="t-home" onclick="go('home')">الطلاب</button
       ><button type="button" id="t-rep" onclick="go('reports')">
         التقارير
       </button>
     </nav>
-    <main id="app">
-      <p class="muted" style="text-align: center">جاري التحميل…</p>
-    </main>
+    <main id="app" class="app"><div class="skeleton"></div></main>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -1036,41 +1658,64 @@
 
       /*REPORT-START*/
       // Figures shared by both reports, computed from the sessions.
+      // s.order: 'asc' = from Al-Fatiha to An-Nas (default), 'desc' = from An-Nas to Al-Fatiha.
+      // Students saved before this option existed have no order field and are treated as 'asc'.
+      const DIR_LABEL = {
+        asc: "من الفاتحة إلى الناس",
+        desc: "من الناس إلى الفاتحة",
+      };
+      function dirOf(s) {
+        return s.order === "desc" ? "desc" : "asc";
+      }
+
       function summarize(s) {
+        const dir = dirOf(s);
         const sess = s.sessions
           .map((x, i) => ({ ...x, _i: i }))
           .sort((a, b) => a.date.localeCompare(b.date) || a._i - b._i);
         const mark = new Uint8Array(TOTAL);
         const firstTouch = {};
-        let reviewTotal = 0;
+        let reviewTotal = 0,
+          memTotal = 0;
         for (const x of sess) {
           if (validRange(x.mem)) {
             const a = gi(x.mem.fs, x.mem.fa),
               b = gi(x.mem.ts, x.mem.ta);
+            memTotal += b - a + 1;
             for (let g = a; g <= b; g++) mark[g] = 1;
             for (let k = x.mem.fs; k <= x.mem.ts; k++)
               if (!firstTouch[k]) firstTouch[k] = x.date;
           }
           if (validRange(x.rev)) reviewTotal += rangeCount(x.rev);
         }
+        // Where the student has reached, measured in the chosen direction.
         let memorized = 0,
-          furthest = -1;
+          lo = -1,
+          hi = -1;
         for (let g = 0; g < TOTAL; g++)
           if (mark[g]) {
             memorized++;
-            furthest = g;
+            if (lo < 0) lo = g;
+            hi = g;
           }
+        const frontier = dir === "desc" ? lo : hi;
+
         const juz = [];
         for (let j = 0; j < 30; j++) {
           const st = JG[j],
             en = j < 29 ? JG[j + 1] : TOTAL;
           let got = 0;
           for (let g = st; g < en; g++) got += mark[g];
-          juz.push({ got, size: en - st, pct: (got / (en - st)) * 100 });
+          juz.push({
+            n: j + 1,
+            got,
+            size: en - st,
+            pct: (got / (en - st)) * 100,
+          });
         }
-        const surahRows = Object.keys(firstTouch)
+
+        let surahRows = Object.keys(firstTouch)
           .map(Number)
-          .sort((a, b) => a - b)
           .map((k) => {
             const st = OFF[k - 1],
               en = OFF[k];
@@ -1086,25 +1731,30 @@
               juzTo: juzOf(en - 1),
             };
           });
+        surahRows.sort((a, b) => (dir === "desc" ? b.s - a.s : a.s - b.s));
+
         const n = sess.length;
         const cnt = { present: 0, late: 0, absent: 0, excuse: 0 };
         sess.forEach((x) => {
           if (cnt[x.att] !== undefined) cnt[x.att]++;
         });
+        const attendedCount = cnt.present + cnt.late;
         const attPct = {};
         Object.keys(cnt).forEach(
           (k) => (attPct[k] = n ? (cnt[k] / n) * 100 : 0),
         );
-        const attended = n ? ((cnt.present + cnt.late) / n) * 100 : 0;
+        const attended = n ? (attendedCount / n) * 100 : 0;
+
         const dist = (key) => {
-          const rows = sess.filter((x) => x[key]);
-          const out = {};
-          Object.keys(GRADE).forEach((g) => (out[g] = 0));
-          rows.forEach((x) => out[x[key]]++);
-          Object.keys(out).forEach(
-            (g) => (out[g] = rows.length ? (out[g] / rows.length) * 100 : 0),
+          const rows = sess.filter((x) => GRADE[x[key]]);
+          const c = {};
+          Object.keys(GRADE).forEach((g) => (c[g] = 0));
+          rows.forEach((x) => c[x[key]]++);
+          const pct = {};
+          Object.keys(c).forEach(
+            (g) => (pct[g] = rows.length ? (c[g] / rows.length) * 100 : 0),
           );
-          return { rows: rows.length, pct: out };
+          return { rows: rows.length, cnt: c, pct };
         };
         const memDist = dist("memGrade"),
           revDist = dist("revGrade");
@@ -1114,32 +1764,40 @@
             Object.keys(d.pct).sort((a, b) => d.pct[b] - d.pct[a])[0]
           ];
         };
+
         return {
           sess,
           n,
+          dir,
           memorized,
           pct: (memorized / TOTAL) * 100,
-          furthest,
+          frontier,
+          furthest: frontier,
           juz,
           surahRows,
           reviewTotal,
+          memTotal,
           cnt,
+          attendedCount,
           attPct,
           attended,
           memDist,
           revDist,
           memTop: top(memDist),
           revTop: top(revDist),
-          ref: furthest >= 0 ? refOf(furthest) : null,
-          juzNow: furthest >= 0 ? juzOf(furthest) : null,
+          ref: frontier >= 0 ? refOf(frontier) : null,
+          juzNow: frontier >= 0 ? juzOf(frontier) : null,
+          juzDone: juz.filter((j) => j.got === j.size).length,
+          juzPart: juz.filter((j) => j.got > 0 && j.got < j.size).length,
         };
       }
 
+      // Juz strip: mushaf order, 1..30. Darker cells mean more of the juz is memorized.
       function juzCells(m, detailed) {
         return (
           '<div class="juzrow">' +
           m.juz
-            .map((j, i) => {
+            .map((j) => {
               const a = j.pct > 0 ? Math.max(0.18, j.pct / 100) : 0;
               const bg = a
                 ? "background:rgba(31,95,122," +
@@ -1151,7 +1809,7 @@
                 '<div style="' +
                 bg +
                 '">' +
-                (i + 1) +
+                j.n +
                 (detailed ? "<small>" + j.pct.toFixed(0) + "%</small>" : "") +
                 "</div>"
               );
@@ -1161,95 +1819,248 @@
         );
       }
 
+      function reportNo(s) {
+        const code =
+          String(s.id || "")
+            .replace(/[^a-z0-9]/gi, "")
+            .slice(-6)
+            .toUpperCase() || "000000";
+        return "HQ-" + code + "-" + today().replace(/-/g, "");
+      }
+      function execSummary(m) {
+        if (!m.n)
+          return "لم تُسجَّل جلسات لهذا الطالب حتى تاريخ إعداد التقرير، ولذلك لا تتوفر مؤشرات أداء.";
+        let t =
+          "سُجّلت " +
+          m.n +
+          " جلسة بنسبة حضور بلغت " +
+          m.attended.toFixed(0) +
+          "%. ";
+        t += m.memorized
+          ? "بلغ مجموع الآيات المحفوظة " +
+            m.memorized +
+            " آية، أي " +
+            m.pct.toFixed(2) +
+            "% من القرآن الكريم، وتتوزع على " +
+            m.juz.filter((j) => j.got > 0).length +
+            " جزءاً من أجزاء القرآن الثلاثين، منها " +
+            m.juzDone +
+            " جزءاً مكتملاً. "
+          : "لم تُسجَّل آيات محفوظة بعد. ";
+        t += m.ref
+          ? "ويقف التقدم عند سورة " +
+            sName(m.ref.s) +
+            " الآية " +
+            m.ref.a +
+            " (الجزء " +
+            m.juzNow +
+            ") وفق اتجاه الحفظ المعتمد: " +
+            DIR_LABEL[m.dir] +
+            ". "
+          : "";
+        t += "وبلغ مجموع آيات المراجعة " + m.reviewTotal + " آية.";
+        return t;
+      }
+      function recommendations(m) {
+        const r = [];
+        if (!m.n) return ["يُبدأ بتسجيل الجلسات لتتوفر مؤشرات الأداء."];
+        if (m.attended < 80)
+          r.push(
+            "نسبة الحضور أقل من 80%: يُنصح بمتابعة الحضور بالتنسيق مع ولي الأمر.",
+          );
+        if (m.memDist.rows && m.memDist.pct.redo > 30)
+          r.push(
+            "نسبة الحفظ التي تحتاج إعادة تتجاوز 30%: يُنصح بتقليل كمية الحفظ الجديد وتكثيف الإعادة.",
+          );
+        if (m.memTotal && m.reviewTotal < m.memorized * 0.5)
+          r.push(
+            "مجموع آيات المراجعة أقل من نصف المحفوظ: يُنصح بزيادة المراجعة لتثبيت المحفوظ.",
+          );
+        if (!r.length)
+          r.push(
+            "الأداء ضمن المستوى المتوقع، ويُستمر على الخطة الحالية مع المتابعة الدورية.",
+          );
+        return r;
+      }
+
+      // One-word standing for the general report, from the same rules as the recommendations.
+      function statusOf(m) {
+        if (!m.n) return "لم تبدأ";
+        if (m.attended < 80) return "يحتاج متابعة الحضور";
+        if (m.memDist.rows && m.memDist.pct.redo > 30) return "يحتاج تثبيت";
+        return "على المسار";
+      }
+
       function reportGeneral(s, m, teacher) {
+        const dist = (d, label) =>
+          '<div class="dist"><h4>' +
+          label +
+          "</h4>" +
+          Object.keys(GRADE)
+            .map(
+              (g) =>
+                '<div class="drow"><span>' +
+                GRADE[g] +
+                '</span><div class="track"><i style="width:' +
+                d.pct[g].toFixed(1) +
+                "%;background:" +
+                GRADE_COLOR[g] +
+                '"></i></div><b>' +
+                d.pct[g].toFixed(0) +
+                "%</b></div>",
+            )
+            .join("") +
+          (d.rows ? "" : '<p class="muted">لا توجد تقييمات بعد</p>') +
+          "</div>";
         return (
           '<article class="rep g">' +
-          '<div class="k">تقرير عام · ' +
+          '<div class="g-top"><span class="k">تقرير عام · ' +
           esc(teacher || "المعلم") +
-          "</div>" +
+          '</span><span class="meta">' +
+          esc(today()) +
+          "</span></div>" +
           "<h1>" +
           esc(s.name) +
           "</h1>" +
           '<div class="meta">' +
-          [s.level, s.startDate ? "بدأ الحلقة " + s.startDate : ""]
-            .filter(Boolean)
-            .map(esc)
-            .join(" · ") +
+          [s.level, DIR_LABEL[m.dir]].filter(Boolean).map(esc).join(" · ") +
           "</div>" +
-          '<div class="hero-n">' +
-          '<div class="b"><div>حفظ القرآن</div><div class="n">' +
+          '<div class="qbar"><div class="qlab"><span>تقدم الحفظ في القرآن</span><b>' +
           m.pct.toFixed(1) +
-          "%</div><div>" +
+          '%</b></div><div class="track"><i style="width:' +
+          Math.min(100, m.pct).toFixed(2) +
+          '%"></i></div></div>' +
+          '<div class="kpis">' +
+          '<div class="kpi main"><span>نسبة الحفظ من القرآن</span><b>' +
+          m.pct.toFixed(1) +
+          "%</b><small>" +
           m.memorized +
           " آية من " +
           TOTAL +
-          "</div></div>" +
-          '<div class="s"><div class="muted">وصل إلى</div><div class="n">' +
-          (m.ref ? esc(sName(m.ref.s)) + " " + m.ref.a : "لم يبدأ بعد") +
-          '</div><div class="muted">' +
-          (m.juzNow ? "الجزء " + m.juzNow : "") +
-          "</div></div>" +
-          "</div>" +
-          '<div class="row3">' +
-          "<div><b>" +
+          "</small></div>" +
+          '<div class="kpi"><span>الحضور</span><b>' +
           m.attended.toFixed(0) +
-          "%</b><span>الحضور (" +
+          "%</b><small>" +
           m.n +
-          " جلسة)</span></div>" +
-          "<div><b>" +
+          " جلسة</small></div>" +
+          '<div class="kpi"><span>آيات المراجعة</span><b>' +
           m.reviewTotal +
-          "</b><span>آيات مراجعة</span></div>" +
-          "<div><b>" +
-          esc(m.memTop) +
-          "</b><span>مستوى الحفظ" +
-          (m.memDist.rows ? "" : "") +
-          "</span></div>" +
+          "</b><small>مجموع المراجعات</small></div>" +
+          '<div class="kpi"><span>الأجزاء المكتملة</span><b>' +
+          m.juzDone +
+          " <em>/ 30</em></b><small>جزئي: " +
+          m.juzPart +
+          "</small></div>" +
           "</div>" +
-          '<div class="meta" style="margin-top:16px">مستوى المراجعة: ' +
-          esc(m.revTop) +
+          '<div class="reach"><span>وصل إلى</span><b>' +
+          (m.ref
+            ? esc(sName(m.ref.s)) + " · الآية " + m.ref.a
+            : "لم يبدأ بعد") +
+          "</b>" +
+          (m.juzNow ? "<small>الجزء " + m.juzNow + "</small>" : "") +
           "</div>" +
-          '<div class="meta" style="margin-top:6px">الأجزاء المحفوظة من أصل 30</div>' +
+          '<div class="facts">' +
+          "<div><span>آخر جلسة</span><b>" +
+          (m.sess.length ? esc(m.sess[m.sess.length - 1].date) : "—") +
+          "</b></div>" +
+          "<div><span>متوسط الحفظ للجلسة الحاضرة</span><b>" +
+          (m.attendedCount
+            ? (m.memTotal / m.attendedCount).toFixed(1) + " آية"
+            : "—") +
+          "</b></div>" +
+          '<div><span>الحالة</span><b class="st">' +
+          esc(statusOf(m)) +
+          "</b></div>" +
+          "</div>" +
+          '<div class="dists">' +
+          dist(m.memDist, "توزيع تقديرات الحفظ") +
+          dist(m.revDist, "توزيع تقديرات المراجعة") +
+          "</div>" +
+          '<div class="juz-h"><h4>الأجزاء</h4><small>كلما زاد اللون زادت نسبة الحفظ</small></div>' +
           juzCells(m, false) +
-          '<div class="foot" style="margin-top:22px;font-size:11.5px;color:#6b7680;display:flex;justify-content:space-between"><span>' +
-          today() +
+          '<footer class="gfoot"><span>' +
+          esc(s.guardian ? "ولي الأمر: " + s.guardian : "") +
           "</span><span>" +
           esc(teacher || "") +
-          "</span></div>" +
+          "</span></footer>" +
           "</article>"
         );
       }
 
       function reportDetailed(s, m, teacher) {
-        const months = {};
-        m.sess.forEach((x) => {
-          const k = x.date.slice(0, 7);
-          months[k] = months[k] || { p: 0, t: 0 };
-          months[k].t++;
-          if (x.att === "present" || x.att === "late") months[k].p++;
-        });
-        const monthRows = Object.keys(months)
+        const t = esc(teacher || "—");
+        const period = m.sess.length
+          ? m.sess[0].date + " — " + m.sess[m.sess.length - 1].date
+          : "—";
+        const meta = [
+          ["اسم الطالب", esc(s.name)],
+          ["ولي الأمر", esc(s.guardian || "—")],
+          ["المستوى", esc(s.level || "—")],
+          ["تاريخ الالتحاق", esc(s.startDate || "—")],
+          ["اتجاه الحفظ", DIR_LABEL[m.dir]],
+          ["فترة التقرير", esc(period)],
+          ["المعلم", t],
+          ["رقم التقرير", reportNo(s)],
+        ]
+          .map(([k, v]) => "<div><span>" + k + "</span><b>" + v + "</b></div>")
+          .join("");
+
+        const sessedAtt = m.attendedCount;
+        const indicators = [
+          ["عدد الجلسات المسجلة", m.n],
+          ["الجلسات المحضورة (حاضر ومتأخر)", sessedAtt],
+          ["نسبة الحضور", m.attended.toFixed(1) + "%"],
+          ["الآيات المحفوظة (دون تكرار)", m.memorized],
+          ["نسبة الإنجاز من القرآن الكريم", m.pct.toFixed(2) + "%"],
+          ["الأجزاء المكتملة / الجزئية", m.juzDone + " / " + m.juzPart],
+          [
+            "متوسط الحفظ الجديد للجلسة الحاضرة",
+            sessedAtt ? (m.memTotal / sessedAtt).toFixed(1) + " آية" : "—",
+          ],
+          ["إجمالي آيات المراجعة", m.reviewTotal],
+          [
+            "متوسط المراجعة للجلسة الحاضرة",
+            sessedAtt ? (m.reviewTotal / sessedAtt).toFixed(1) + " آية" : "—",
+          ],
+        ]
           .map(
-            (k) =>
-              "<tr><td>" +
-              k +
-              "</td><td>" +
-              months[k].p +
-              " من " +
-              months[k].t +
-              "</td><td>" +
-              ((months[k].p / months[k].t) * 100).toFixed(0) +
-              "%</td></tr>",
+            ([k, v]) => "<tr><td>" + k + "</td><td><b>" + v + "</b></td></tr>",
           )
           .join("");
+
+        const juzRows = m.juz
+          .map((j) => {
+            const st =
+              j.got === 0 ? "لم يبدأ" : j.got === j.size ? "مكتمل" : "جزئي";
+            return (
+              "<tr><td>" +
+              j.n +
+              "</td><td>" +
+              j.got +
+              " من " +
+              j.size +
+              "</td><td>" +
+              j.pct.toFixed(0) +
+              "%</td><td>" +
+              st +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
         const surahRows = m.surahRows
           .map(
             (r) =>
               "<tr><td>" +
+              r.s +
+              "</td><td>" +
               esc(r.name) +
               "</td><td>" +
               r.got +
               " من " +
               r.total +
+              "</td><td>" +
+              (r.got === r.total ? "مكتملة" : "جزئية") +
               "</td><td>" +
               (r.juzFrom === r.juzTo ? r.juzFrom : r.juzFrom + "–" + r.juzTo) +
               "</td><td>" +
@@ -1257,111 +2068,157 @@
               "</td></tr>",
           )
           .join("");
-        const sessRows = [...m.sess]
-          .reverse()
+
+        const gradeRows =
+          Object.keys(GRADE)
+            .map(
+              (g) =>
+                "<tr><td>" +
+                GRADE[g] +
+                "</td><td>" +
+                m.memDist.cnt[g] +
+                "</td><td>" +
+                m.memDist.pct[g].toFixed(0) +
+                "%</td><td>" +
+                m.revDist.cnt[g] +
+                "</td><td>" +
+                m.revDist.pct[g].toFixed(0) +
+                "%</td></tr>",
+            )
+            .join("") +
+          '<tr class="tot"><td>المجموع</td><td>' +
+          m.memDist.rows +
+          "</td><td>100%</td><td>" +
+          m.revDist.rows +
+          "</td><td>" +
+          (m.revDist.rows ? "100%" : "—") +
+          "</td></tr>";
+
+        const att = {};
+        m.sess.forEach((x) => {
+          const k = x.date.slice(0, 7);
+          att[k] = att[k] || { t: 0, p: 0, a: 0, e: 0 };
+          att[k].t++;
+          if (x.att === "present" || x.att === "late") att[k].p++;
+          if (x.att === "absent") att[k].a++;
+          if (x.att === "excuse") att[k].e++;
+        });
+        const monthRows = Object.keys(att)
           .map(
-            (x) =>
+            (k) =>
               "<tr><td>" +
+              k +
+              "</td><td>" +
+              att[k].t +
+              "</td><td>" +
+              att[k].p +
+              "</td><td>" +
+              att[k].a +
+              "</td><td>" +
+              att[k].e +
+              "</td><td>" +
+              ((att[k].p / att[k].t) * 100).toFixed(0) +
+              "%</td></tr>",
+          )
+          .join("");
+
+        const sessRows = m.sess
+          .map(
+            (x, i) =>
+              "<tr><td>" +
+              (i + 1) +
+              "</td><td>" +
               esc(x.date) +
               "</td><td>" +
               ATT[x.att] +
+              "</td>" +
+              "<td>" +
+              (validRange(x.mem) ? esc(rangeText(x.mem, true)) : "—") +
               "</td><td>" +
-              (validRange(x.mem)
-                ? esc(rangeText(x.mem, true)) +
-                  '<br><span class="muted">' +
-                  rangeCount(x.mem) +
-                  " آية</span>"
-                : "—") +
+              (validRange(x.mem) ? rangeCount(x.mem) : "—") +
               "</td><td>" +
               (x.memGrade ? GRADE[x.memGrade] : "—") +
+              "</td>" +
+              "<td>" +
+              (validRange(x.rev) ? esc(rangeText(x.rev, true)) : "—") +
               "</td><td>" +
-              (validRange(x.rev)
-                ? esc(rangeText(x.rev, true)) +
-                  '<br><span class="muted">' +
-                  rangeCount(x.rev) +
-                  " آية</span>"
-                : "—") +
+              (validRange(x.rev) ? rangeCount(x.rev) : "—") +
               "</td><td>" +
               (x.revGrade ? GRADE[x.revGrade] : "—") +
               "</td></tr>",
           )
           .join("");
+
         const notes = m.sess
           .filter((x) => x.note)
-          .reverse()
           .map(
-            (x) =>
-              '<div class="note"><b>' +
-              esc(x.date) +
-              "</b> — " +
-              esc(x.note) +
-              "</div>",
+            (x) => "<li><b>" + esc(x.date) + ":</b> " + esc(x.note) + "</li>",
           )
           .join("");
-        const memLine = Object.keys(GRADE)
-          .map((g) => GRADE[g] + " " + m.memDist.pct[g].toFixed(0) + "%")
-          .join(" · ");
-        const revLine = Object.keys(GRADE)
-          .map((g) => GRADE[g] + " " + m.revDist.pct[g].toFixed(0) + "%")
-          .join(" · ");
+        const recs = recommendations(m)
+          .map((r) => "<li>" + esc(r) + "</li>")
+          .join("");
+        const table = (head, rows) =>
+          '<div class="tw"><table><thead><tr>' +
+          head.map((h) => "<th>" + h + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows +
+          "</tbody></table></div>";
+
         return (
           '<article class="rep d">' +
-          '<header><div class="k">تقرير تفصيلي · ' +
-          esc(teacher || "المعلم") +
-          "</div><h1>" +
+          '<header class="d-head"><div class="d-brand"><span>تقرير متابعة حفظ القرآن الكريم</span><em>تقرير تفصيلي</em></div>' +
+          "<h1>" +
           esc(s.name) +
-          '</h1><div class="meta">' +
-          [
-            s.level,
-            s.guardian ? "ولي الأمر: " + s.guardian : "",
-            s.startDate ? "تاريخ الالتحاق: " + s.startDate : "",
-          ]
-            .filter(Boolean)
-            .map(esc)
-            .join(" · ") +
+          "</h1>" +
+          '<div class="meta-grid">' +
+          meta +
           "</div></header>" +
-          '<section><div class="sec"><i>١</i><b>الملخص</b></div><div class="kv">' +
-          "<div><b>" +
-          m.memorized +
-          "</b><span>آية محفوظة</span></div>" +
-          "<div><b>" +
-          m.pct.toFixed(1) +
-          "%</b><span>من القرآن</span></div>" +
-          "<div><b>" +
-          m.reviewTotal +
-          "</b><span>آيات مراجعة</span></div>" +
-          "<div><b>" +
-          m.attended.toFixed(0) +
-          "%</b><span>نسبة الحضور</span></div>" +
-          '</div><p style="margin:10px 0 0"><b>وصل إلى:</b> ' +
-          (m.ref
-            ? esc(sName(m.ref.s)) +
-              " الآية " +
-              m.ref.a +
-              " (الجزء " +
-              m.juzNow +
-              ")"
-            : "لم يُسجَّل بعد") +
+          "<section><h2><i>1</i>الملخص التنفيذي</h2><p>" +
+          esc(execSummary(m)) +
           "</p></section>" +
-          '<section><div class="sec"><i>٢</i><b>الأجزاء</b></div>' +
-          juzCells(m, true) +
+          "<section><h2><i>2</i>مؤشرات الأداء</h2>" +
+          table(["المؤشر", "القيمة"], indicators) +
           "</section>" +
-          '<section><div class="sec"><i>٣</i><b>السور المحفوظة</b></div>' +
-          (surahRows
-            ? "<table><tr><th>السورة</th><th>المحفوظ</th><th>الجزء</th><th>أول مرة</th></tr>" +
-              surahRows +
-              "</table>"
-            : '<p class="muted">لا توجد سور مسجلة بعد</p>') +
+          "<section><h2><i>3</i>تقدم الأجزاء</h2>" +
+          table(["الجزء", "الآيات المحفوظة", "النسبة", "الحالة"], juzRows) +
           "</section>" +
-          '<section><div class="sec"><i>٤</i><b>سجل الجلسات</b></div>' +
-          (sessRows
-            ? "<table><tr><th>التاريخ</th><th>الحضور</th><th>الحفظ</th><th>تقييم الحفظ</th><th>المراجعة</th><th>تقييم المراجعة</th></tr>" +
-              sessRows +
-              "</table>"
-            : '<p class="muted">لا توجد جلسات</p>') +
-          "</section>" +
-          '<section><div class="sec"><i>٥</i><b>الحضور والمستوى</b></div>' +
-          "<p>حاضر " +
+          "<section><h2><i>4</i>السور المحفوظة</h2>" +
+          (m.surahRows.length
+            ? table(
+                ["#", "السورة", "المحفوظ", "الحالة", "الجزء", "أول تسجيل"],
+                surahRows,
+              )
+            : '<p class="muted">لا توجد سور مسجلة بعد.</p>') +
+          '<p class="fine">مرتبة وفق اتجاه الحفظ: ' +
+          DIR_LABEL[m.dir] +
+          ".</p></section>" +
+          "<section><h2><i>5</i>توزيع التقديرات والحضور</h2>" +
+          table(
+            [
+              "التقدير",
+              "عدد الحفظ",
+              "نسبة الحفظ",
+              "عدد المراجعة",
+              "نسبة المراجعة",
+            ],
+            gradeRows,
+          ) +
+          (monthRows
+            ? "<h3>الحضور الشهري</h3>" +
+              table(
+                [
+                  "الشهر",
+                  "الجلسات",
+                  "حاضر/متأخر",
+                  "غائب",
+                  "عذر",
+                  "نسبة الحضور",
+                ],
+                monthRows,
+              )
+            : "") +
+          '<p class="fine">توزيع الحضور الكلي: حاضر ' +
           m.attPct.present.toFixed(0) +
           "% · متأخر " +
           m.attPct.late.toFixed(0) +
@@ -1369,28 +2226,45 @@
           m.attPct.absent.toFixed(0) +
           "% · عذر " +
           m.attPct.excuse.toFixed(0) +
-          "%</p>" +
-          "<p><b>الحفظ:</b> " +
-          memLine +
-          "</p><p><b>المراجعة:</b> " +
-          revLine +
-          "</p>" +
-          (monthRows
-            ? "<table><tr><th>الشهر</th><th>الحضور</th><th>النسبة</th></tr>" +
-              monthRows +
-              "</table>"
-            : "") +
+          "%.</p></section>" +
+          "<section><h2><i>6</i>سجل الجلسات</h2>" +
+          (sessRows
+            ? table(
+                [
+                  "#",
+                  "التاريخ",
+                  "الحضور",
+                  "نطاق الحفظ",
+                  "عدد",
+                  "التقدير",
+                  "نطاق المراجعة",
+                  "عدد",
+                  "التقدير",
+                ],
+                sessRows,
+              )
+            : '<p class="muted">لا توجد جلسات.</p>') +
           "</section>" +
           (notes
-            ? '<section><div class="sec"><i>٦</i><b>ملاحظات المعلم</b></div>' +
+            ? '<section><h2><i>7</i>ملاحظات المعلم</h2><ul class="notes">' +
               notes +
-              "</section>"
+              "</ul></section>"
             : "") +
-          '<div class="foot"><span>تاريخ التقرير: ' +
-          today() +
+          "<section><h2><i>" +
+          (notes ? "8" : "7") +
+          '</i>التوصيات</h2><ul class="recs">' +
+          recs +
+          "</ul></section>" +
+          '<div class="sign"><div><span>توقيع المعلم</span><div class="line"></div><b>' +
+          t +
+          '</b></div><div><span>توقيع ولي الأمر</span><div class="line"></div><b>' +
+          esc(s.guardian || "") +
+          "</b></div></div>" +
+          '<footer class="d-foot"><span>تاريخ الإصدار: ' +
+          esc(today()) +
           "</span><span>" +
-          esc(teacher || "") +
-          "</span></div>" +
+          esc(reportNo(s)) +
+          "</span></footer>" +
           "</article>"
         );
       }
@@ -1431,6 +2305,7 @@
           name,
           age: f.age.value,
           level: f.level.value.trim(),
+          order: f.order.value === "desc" ? "desc" : "asc",
           guardian: f.guardian.value.trim(),
           startDate: f.startDate.value,
           sessions: [],
@@ -1467,6 +2342,29 @@
         );
       }
 
+      // Last ayah of the end surah when "إلى نهاية السورة" is ticked, otherwise the typed ayah.
+      function endAyah(f, sn, an, cn) {
+        const ts = parseInt(f[sn].value) || 0;
+        return f[cn] && f[cn].checked && ts
+          ? ayatOf(ts)
+          : parseInt(f[an].value) || 0;
+      }
+      function endToggle(cb) {
+        const inp = cb.closest("div").querySelector("input[type=number]");
+        inp.disabled = cb.checked;
+        inp.placeholder = cb.checked ? "آخر السورة" : "";
+        if (cb.checked) inp.value = "";
+      }
+      function endChk(name, on) {
+        return (
+          '<label class="endchk"><input type="checkbox" name="' +
+          name +
+          '" onchange="endToggle(this)"' +
+          (on ? " checked" : "") +
+          "> إلى نهاية السورة</label>"
+        );
+      }
+
       function addSession(e) {
         e.preventDefault();
         const s = cur();
@@ -1478,7 +2376,7 @@
               fs: num(f.msS.value),
               fa: num(f.maS.value),
               ts: num(f.msE.value),
-              ta: num(f.maE.value),
+              ta: endAyah(f, "msE", "maE", "mEnd"),
             }
           : null;
         const rev = f.rvS.value
@@ -1486,7 +2384,7 @@
               fs: num(f.rvS.value),
               fa: num(f.raS.value),
               ts: num(f.rvE.value),
-              ta: num(f.raE.value),
+              ta: endAyah(f, "rvE", "raE", "rEnd"),
             }
           : null;
         if (mem && !validRange(mem)) {
@@ -1543,6 +2441,7 @@
           name,
           age: f.age.value,
           level: f.level.value.trim(),
+          order: f.order.value === "desc" ? "desc" : "asc",
           startDate: f.startDate.value,
           guardian: f.guardian.value.trim(),
         });
@@ -1586,14 +2485,14 @@
               '</b><span class="muted">' +
               esc(s.level || "بدون مستوى") +
               "</span>" +
-              '<span class="big">' +
+              '<span class="big" data-count="' +
               m.pct.toFixed(1) +
-              '%</span><span class="muted">' +
+              '" data-dec="1" data-suffix="%">0%</span><span class="muted">' +
               m.memorized +
               " آية محفوظة</span>" +
-              '<div class="bar"><i style="width:' +
+              '<div class="bar"><i data-w="' +
               Math.min(100, m.pct).toFixed(1) +
-              '%"></i></div>' +
+              '"></i></div>' +
               (alerts.length
                 ? '<span style="color:var(--warn);font-weight:800;margin-top:6px">' +
                   alerts[0] +
@@ -1614,6 +2513,9 @@
           '<div><label for="n-name">الاسم</label><input id="n-name" name="name" required></div>' +
           '<div><label for="n-age">العمر</label><input id="n-age" name="age" type="number" inputmode="numeric"></div>' +
           '<div><label for="n-level">المستوى</label><input id="n-level" name="level" placeholder="مثال: جزء عم"></div>' +
+          '<div><label for="n-order">اتجاه الحفظ</label><select id="n-order" name="order">' +
+          orderOpts("asc") +
+          "</select></div>" +
           '<div><label for="n-start">تاريخ الالتحاق</label><input id="n-start" name="startDate" type="date" value="' +
           today() +
           '"></div>' +
@@ -1625,6 +2527,20 @@
         );
       }
 
+      function orderOpts(sel) {
+        return Object.keys(DIR_LABEL)
+          .map(
+            (k) =>
+              '<option value="' +
+              k +
+              '"' +
+              (sel === k ? " selected" : "") +
+              ">" +
+              DIR_LABEL[k] +
+              "</option>",
+          )
+          .join("");
+      }
       function gradeSel(sel) {
         return (
           '<option value="">—</option>' +
@@ -1662,6 +2578,8 @@
         const ed = editing ? s.sessions.find((x) => x.id === editing) : null;
         const mr = (ed && ed.mem) || {},
           rr = (ed && ed.rev) || {};
+        const mEndOn = !!(mr.ts && mr.ta === ayatOf(mr.ts)),
+          rEndOn = !!(rr.ts && rr.ta === ayatOf(rr.ts));
         const recent = [...m.sess]
           .reverse()
           .slice(0, 12)
@@ -1706,9 +2624,9 @@
             Object.keys(ATT)
               .map(
                 (k) =>
-                  '<i style="width:' +
+                  '<i data-w="' +
                   m.attPct[k].toFixed(1) +
-                  "%;background:" +
+                  '" style="background:' +
                   ATT_COLOR[k] +
                   '"></i>',
               )
@@ -1732,7 +2650,7 @@
         return (
           '<div style="margin-bottom:12px"><button type="button" class="ghost small" onclick="go(\'home\')">← الطلاب</button> ' +
           '<button type="button" class="ghost small" onclick="repSel=new Set([sel]);go(\'reports\')">تقرير لهذا الطالب</button></div>' +
-          '<section class="card"><div class="hero"><div class="ring" style="--p:' +
+          '<section class="card hero-card"><div class="hero"><div class="ring" data-p="' +
           m.pct.toFixed(2) +
           '"><span>' +
           m.pct.toFixed(1) +
@@ -1740,7 +2658,11 @@
           '<div class="txt"><h2>' +
           esc(s.name) +
           '</h2><div class="muted">' +
-          [s.level, s.startDate ? "منذ " + esc(s.startDate) : ""]
+          [
+            s.level,
+            DIR_LABEL[m.dir],
+            s.startDate ? "منذ " + esc(s.startDate) : "",
+          ]
             .filter(Boolean)
             .map(esc)
             .join(" · ") +
@@ -1776,8 +2698,12 @@
           '<div><label for="me">إلى سورة</label><select id="me" name="msE">' +
           surahOpts(mr.ts) +
           '</select></div><div><label for="mb">الآية</label><input id="mb" name="maE" type="number" min="1" inputmode="numeric" value="' +
-          (mr.ta || "") +
-          '"></div>' +
+          (mEndOn ? "" : mr.ta || "") +
+          '"' +
+          (mEndOn ? ' disabled placeholder="آخر السورة"' : "") +
+          ">" +
+          endChk("mEnd", mEndOn) +
+          "</div>" +
           '<div><label for="mg">تقييم الحفظ</label><select id="mg" name="memGrade">' +
           gradeSel(ed ? ed.memGrade : "") +
           "</select></div></div>" +
@@ -1790,8 +2716,12 @@
           '<div><label for="re">إلى سورة</label><select id="re" name="rvE">' +
           surahOpts(rr.ts) +
           '</select></div><div><label for="rb">الآية</label><input id="rb" name="raE" type="number" min="1" inputmode="numeric" value="' +
-          (rr.ta || "") +
-          '"></div>' +
+          (rEndOn ? "" : rr.ta || "") +
+          '"' +
+          (rEndOn ? ' disabled placeholder="آخر السورة"' : "") +
+          ">" +
+          endChk("rEnd", rEndOn) +
+          "</div>" +
           '<div><label for="rg">تقييم المراجعة</label><select id="rg" name="revGrade">' +
           gradeSel(ed ? ed.revGrade : "") +
           "</select></div></div>" +
@@ -1818,6 +2748,9 @@
           '<div><label for="e-level">المستوى</label><input id="e-level" name="level" value="' +
           esc(s.level || "") +
           '"></div>' +
+          '<div><label for="e-order">اتجاه الحفظ</label><select id="e-order" name="order">' +
+          orderOpts(dirOf(s)) +
+          "</select></div>" +
           '<div><label for="e-start">تاريخ الالتحاق</label><input id="e-start" name="startDate" type="date" value="' +
           esc(s.startDate || "") +
           '"></div>' +
@@ -1883,7 +2816,52 @@
         );
       }
 
+      let lastKey = null;
       function render() {
+        renderRaw();
+        afterRender();
+      }
+      function afterRender() {
+        const app = document.getElementById("app");
+        const key = view + "|" + (sel || "") + "|" + (ready ? 1 : 0);
+        app.classList.toggle("enter", key !== lastKey);
+        lastKey = key;
+        app
+          .querySelectorAll(".card,.pcard,.sess")
+          .forEach((el, i) => el.style.setProperty("--i", i % 12));
+        app
+          .querySelectorAll("[data-p]")
+          .forEach((el) => el.style.setProperty("--p", 0));
+        app
+          .querySelectorAll("[data-w]")
+          .forEach((el) => (el.style.width = "0%"));
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            app
+              .querySelectorAll("[data-p]")
+              .forEach((el) => el.style.setProperty("--p", el.dataset.p));
+            app
+              .querySelectorAll("[data-w]")
+              .forEach((el) => (el.style.width = el.dataset.w + "%"));
+            app.querySelectorAll("[data-count]").forEach(countUp);
+          }),
+        );
+      }
+      function countUp(el) {
+        const to = parseFloat(el.dataset.count) || 0,
+          dec = parseInt(el.dataset.dec || "0", 10),
+          suf = el.dataset.suffix || "";
+        const t0 = performance.now(),
+          dur = 1000;
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / dur),
+            e = 1 - Math.pow(1 - k, 3);
+          el.textContent = (to * e).toFixed(dec) + suf;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+      function renderRaw() {
         document.getElementById("teacher").value = data.teacher || "";
         document.getElementById("t-home").className =
           view === "reports" ? "" : "on";
