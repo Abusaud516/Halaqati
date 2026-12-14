@@ -142,8 +142,8 @@
         position: relative;
         background: var(--grad);
         color: #fff;
-        border-radius: 0 0 32px 32px;
-        padding: 22px 20px 62px;
+        border-radius: 0 0 28px 28px;
+        padding: 30px 16px 40px;
         margin: -16px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0;
         overflow: hidden;
         animation: fadeDown 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -793,284 +793,72 @@
           transition: none !important;
         }
       }
-    </style>
-
-    <style id="report-css">
-      .rep {
-        background: #fff;
-        color: #1d2a33;
-        font-family: Tajawal, "Noto Sans Arabic", Tahoma, sans-serif;
-        font-size: 14px;
-        line-height: 1.7;
-        position: relative;
-        overflow: hidden;
-        border-radius: 14px;
-      }
-      .rep h1 {
-        margin: 0;
-        font-weight: 800;
-        line-height: 1.2;
-      }
-      .rep h2 {
-        margin: 0;
-        font-size: 16px;
-        font-weight: 800;
-        color: #1d2a33;
-        display: flex;
-        align-items: center;
+      .tools {
+        display: grid;
         gap: 10px;
+        margin: 14px 0 4px;
       }
-      .rep h2 i {
-        font-style: normal;
-        font-size: 12px;
-        font-weight: 800;
-        color: #fff;
-        background: #1f5f7a;
-        border-radius: 6px;
-        min-width: 24px;
-        height: 24px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      .tools input[type="search"] {
+        margin: 0;
       }
-      .rep h3 {
-        font-size: 14px;
-        font-weight: 800;
-        color: #1f5f7a;
-        margin: 14px 0 6px;
-      }
-      .rep p {
-        margin: 8px 0 0;
-      }
-      .rep .meta {
-        color: #6b7680;
-        font-size: 13px;
-      }
-      .rep .muted {
-        color: #6b7680;
-      }
-      .rep .k {
-        font-size: 12px;
-        color: #1f5f7a;
-        font-weight: 700;
-      }
-      .rep small {
-        color: #6b7680;
-      }
-
-      /* ---------- general: one page of figures ---------- */
-      .rep.g {
-        padding: 26px 24px 20px;
-        border: 1px solid #dfe6ea;
-      }
-      .rep.g::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 auto;
-        height: 6px;
-        background: #1f5f7a;
-      }
-      .rep.g .g-top {
+      .chips {
         display: flex;
-        justify-content: space-between;
-        gap: 8px;
+        gap: 6px;
         flex-wrap: wrap;
-        font-size: 12px;
+      }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 38px;
+        width: auto;
+      }
+      .chip.on {
+        background: var(--brand);
+        color: #fff;
+        border-color: var(--brand);
+      }
+      .wk {
+        font-size: 13px;
         margin-top: 4px;
       }
-      .rep.g h1 {
-        font-size: 30px;
-        margin-top: 12px;
-      }
-      .rep.g .meta {
-        margin-top: 2px;
-      }
-      .rep.g .kpis {
+      .qa {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin: 20px 0 12px;
-      }
-      .rep.g .kpi {
-        background: #f3f7f9;
-        border-radius: 14px;
-        padding: 14px 14px 12px;
-        min-width: 0;
-      }
-      .rep.g .kpi span {
-        display: block;
-        font-size: 12.5px;
-        color: #6b7680;
-      }
-      .rep.g .kpi b {
-        display: block;
-        font-size: 26px;
-        font-weight: 800;
-        color: #1f5f7a;
-        line-height: 1.2;
-        font-variant-numeric: tabular-nums;
-      }
-      .rep.g .kpi b em {
-        font-style: normal;
-        font-size: 14px;
-        color: #6b7680;
-        font-weight: 600;
-      }
-      .rep.g .kpi small {
-        display: block;
-        font-size: 12px;
-      }
-      .rep.g .kpi.main {
-        grid-column: 1/-1;
-        background: #1f5f7a;
-        color: #fff;
-      }
-      .rep.g .kpi.main span,
-      .rep.g .kpi.main small {
-        color: #cfe6ee;
-      }
-      .rep.g .kpi.main b {
-        color: #fff;
-        font-size: 40px;
-      }
-      .rep.g .reach {
-        display: flex;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 4px 10px;
-        border-inline-start: 3px solid #d8a23a;
-        padding: 6px 12px;
-        margin: 14px 0;
-      }
-      .rep.g .reach span {
-        font-size: 12.5px;
-        color: #6b7680;
-      }
-      .rep.g .reach b {
-        font-size: 17px;
-        font-weight: 800;
-      }
-      .rep.g .dists {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-top: 14px;
-      }
-      .rep.g .dist h4 {
-        margin: 0 0 8px;
-        font-size: 13px;
-        font-weight: 800;
-        color: #1d2a33;
-      }
-      .rep.g .drow {
-        display: grid;
-        grid-template-columns: 60px 1fr 36px;
+        grid-template-columns: repeat(4, 1fr);
         gap: 8px;
-        align-items: center;
-        font-size: 12.5px;
-        margin-bottom: 6px;
+        margin-top: 10px;
       }
-      .rep.g .drow b {
-        font-weight: 700;
-        text-align: start;
-        font-variant-numeric: tabular-nums;
-      }
-      .rep.g .track {
-        height: 8px;
-        background: #eef3f7;
-        border-radius: 99px;
-        overflow: hidden;
-      }
-      .rep.g .track i {
-        display: block;
-        height: 100%;
-        border-radius: 99px;
-      }
-      .rep.g .juz-h {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px;
-        margin-top: 18px;
-        flex-wrap: wrap;
-      }
-      .rep.g .juz-h h4 {
-        margin: 0;
+      .qa button {
+        min-height: 46px;
+        padding: 8px 4px;
         font-size: 13px;
-        font-weight: 800;
       }
-      .rep.g .juz-h small {
-        font-size: 11.5px;
-      }
-      .rep .juzrow {
+      .smap {
         display: grid;
-        grid-template-columns: repeat(10, 1fr);
-        gap: 4px;
+        grid-template-columns: repeat(19, 1fr);
+        gap: 3px;
+        margin-top: 10px;
+      }
+      .smap i {
+        display: block;
+        aspect-ratio: 1;
+        border-radius: 4px;
+      }
+      .due-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
         margin-top: 8px;
       }
-      .rep .juzrow div {
-        border-radius: 6px;
-        text-align: center;
-        font-size: 11.5px;
-        font-weight: 700;
-        padding: 6px 0;
-        font-variant-numeric: tabular-nums;
-      }
-      .rep .juzrow small {
-        display: block;
-        font-weight: 500;
-        font-size: 10px;
-        color: inherit;
-        opacity: 0.85;
-      }
-      .rep.g .qbar {
-        margin-top: 18px;
-      }
-      .rep.g .qlab {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
+      .due-chips span {
+        background: var(--soft);
+        border-radius: 99px;
+        padding: 3px 10px;
         font-size: 12.5px;
-        color: #6b7680;
-        margin-bottom: 6px;
-      }
-      .rep.g .qlab b {
-        font-size: 15px;
-        color: #1f5f7a;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-      }
-      .rep.g .qbar .track {
-        height: 12px;
-      }
-      .rep.g .qbar .track i {
-        background: linear-gradient(90deg, #1f5f7a, #2a8068);
-      }
-      .rep.g .facts {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-top: 14px;
-      }
-      .rep.g .facts div {
-        border-top: 3px solid #d8a23a;
-        padding-top: 8px;
-        min-width: 0;
-      }
-      .rep.g .facts span {
-        display: block;
-        font-size: 11.5px;
-        color: #6b7680;
-        line-height: 1.4;
-      }
-      .rep.g .facts b {
-        display: block;
-        font-size: 14px;
-        font-weight: 800;
-        overflow-wrap: anywhere;
-      }
-      .rep.g .facts b.st {
-        color: #1f5f7a;
       }
       .endchk {
         display: flex;
@@ -1081,170 +869,658 @@
         margin-top: 6px;
         cursor: pointer;
       }
-      .rep.g .gfoot {
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-        font-size: 11.5px;
-        color: #6b7680;
-        margin-top: 18px;
-        border-top: 1px solid #e3eaee;
-        padding-top: 8px;
+      .closeday {
+        width: 100%;
+        margin-bottom: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px dashed var(--line);
+        min-height: 46px;
       }
-
-      /* ---------- detailed: formal, sectioned, numbered ---------- */
-      .rep.d {
-        padding: 26px 22px 20px;
-        border: 1px solid #dfe6ea;
+      .sugbox {
+        background: var(--soft);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin: 10px 0;
+      }
+      .sugbox p {
+        margin: 2px 0;
         font-size: 13.5px;
       }
-      .rep.d .d-head {
-        border-bottom: 2px solid #1f5f7a;
-        padding-bottom: 14px;
+      .sugtxt {
+        font-size: 17px;
+        font-weight: 800;
+        margin: 10px 0 4px;
+        line-height: 1.7;
       }
-      .rep.d .d-brand {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        font-size: 12px;
-        color: #1f5f7a;
+      .plan {
+        background: var(--soft);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 13px;
         font-weight: 700;
-      }
-      .rep.d .d-brand em {
-        font-style: normal;
-        background: #eaf2f6;
-        border-radius: 6px;
-        padding: 2px 8px;
-      }
-      .rep.d .d-head h1 {
-        font-size: 24px;
         margin-top: 10px;
+        color: var(--brand);
       }
-      .rep.d .meta-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0;
-        margin-top: 12px;
-        border: 1px solid #dfe6ea;
+    </style>
+
+    <style id="report-css">
+      /* Printed-document look: plain paper, one accent colour, tables with rules, no big numbers. */
+      .rep {
+        background: #fff;
+        color: #1b2730;
+        font-family: Tajawal, "Noto Sans Arabic", Tahoma, sans-serif;
+        font-size: 13px;
+        line-height: 1.75;
+        border: 1px solid #dde4e8;
         border-radius: 10px;
+        padding: 22px 24px 18px;
+        position: relative;
         overflow: hidden;
       }
-      .rep.d .meta-grid div {
-        padding: 7px 10px;
-        border-bottom: 1px solid #e9eff2;
-        border-inline-end: 1px solid #e9eff2;
-        min-width: 0;
+      .rep h1 {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 800;
+        color: #1f5f7a;
+        line-height: 1.3;
       }
-      .rep.d .meta-grid span {
-        display: block;
-        font-size: 11px;
+      .rep h2 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        font-weight: 800;
+        color: #1b2730;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 1px solid #dde4e8;
+        padding-bottom: 5px;
+      }
+      .rep h2 span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        background: #1f5f7a;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .rep h3 {
+        font-size: 13px;
+        font-weight: 800;
+        color: #1f5f7a;
+        margin: 12px 0 6px;
+      }
+      .rep p {
+        margin: 0;
+      }
+      .rep .muted {
         color: #6b7680;
       }
-      .rep.d .meta-grid b {
-        font-weight: 700;
-        font-size: 13px;
-        overflow-wrap: anywhere;
-      }
-      .rep.d section {
-        margin-top: 20px;
-        break-inside: avoid;
-      }
-      .rep.d section h2 {
-        border-bottom: 1px solid #dfe6ea;
-        padding-bottom: 6px;
-        margin-bottom: 10px;
-      }
-      .rep.d section > p {
-        text-align: justify;
-      }
-      .rep.d .fine {
+      .rep .fine {
         font-size: 12px;
         color: #6b7680;
         margin-top: 6px;
+      }
+      .rep .cmp {
+        margin-top: 8px;
+        color: #2a8068;
+        font-weight: 700;
+      }
+
+      /* letterhead */
+      .rp-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 2px solid #1f5f7a;
+        padding-bottom: 10px;
+      }
+      .rp-date {
+        font-size: 12px;
+        color: #6b7680;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .brand-h {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-h img {
+        height: 46px;
+        width: auto;
+        max-width: 120px;
+        object-fit: contain;
+      }
+      .brand-h span {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #1f5f7a;
+        line-height: 1.5;
+      }
+      /* title row: report name on one side, teacher on the other */
+      .rp-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 14px 0 12px;
+      }
+      .rp-teacher {
+        font-size: 13px;
+        color: #1b2730;
+      }
+      .rp-teacher b {
+        font-weight: 800;
+      }
+
+      /* tables */
+      .rep table.rt {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      .rep table.rt th {
+        background: #f1f6f8;
+        color: #1b2730;
+        font-weight: 700;
+        text-align: start;
+        padding: 6px 8px;
+        border: 1px solid #dde4e8;
+        white-space: nowrap;
+      }
+      .rep table.rt td {
+        padding: 6px 8px;
+        border: 1px solid #dde4e8;
+        vertical-align: top;
+      }
+      .rep table.rt tr.tot td {
+        font-weight: 800;
+        background: #f7fafb;
+      }
+      .rep table.rp-info th {
+        white-space: normal;
+        background: #f1f6f8;
+      }
+      .rep table.kv th {
+        width: 36%;
+        white-space: normal;
+        line-height: 1.6;
+      }
+      .rep table.kv td {
+        width: 64%;
+        overflow-wrap: anywhere;
+      }
+      .rep .gtext {
+        font-weight: 800;
+      }
+      .rep table.rp-info th:nth-child(odd),
+      .rep table.rp-info td:nth-child(odd) {
+        width: 17%;
+      }
+      .rep table.rp-info td:nth-child(even) {
+        width: 33%;
+      }
+      .rep table.rp-info th:nth-child(1) {
+        width: 17%;
       }
       .rep .tw {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
       }
-      .rep table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12.5px;
-        min-width: 100%;
-      }
-      .rep th {
-        background: #eaf2f6;
-        color: #1f5f7a;
-        font-weight: 800;
-        text-align: start;
-        padding: 6px 8px;
-        white-space: nowrap;
-      }
-      .rep td {
-        border-bottom: 1px solid #e3eaee;
-        padding: 6px 8px;
-        vertical-align: top;
-      }
-      .rep tr.tot td {
-        font-weight: 800;
-        background: #f7fafb;
-      }
-      .rep td b {
-        font-variant-numeric: tabular-nums;
-      }
       .rep ul {
-        margin: 8px 0 0;
+        margin: 6px 0 0;
         padding-inline-start: 20px;
       }
       .rep li {
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
-      .rep.d .notes li {
-        border-inline-start: 3px solid #d8a23a;
-        padding-inline-start: 8px;
+      .rep .notes li {
         list-style: none;
         margin-inline-start: -20px;
-        margin-bottom: 8px;
+        border-inline-start: 3px solid #d8a23a;
+        padding-inline-start: 8px;
       }
-      .rep.d .recs {
-        padding-inline-start: 20px;
+      .rep .recs li {
+        list-style: disc;
       }
-      .rep.d .sign {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-        margin-top: 26px;
+      .rep .rp-sec {
+        margin-top: 16px;
         break-inside: avoid;
       }
-      .rep.d .sign span {
+      .rep .rp-sec > p {
+        text-align: justify;
+        line-height: 1.9;
+      }
+      .rep .due {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .rep .due span {
+        border: 1px solid #dde4e8;
+        border-radius: 4px;
+        padding: 1px 8px;
+        font-size: 12px;
+        background: #f7fafb;
+      }
+
+      /* juz grid */
+      .rep .juzrow {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 4px;
+      }
+      .rep .juzrow div {
+        border-radius: 4px;
+        text-align: center;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 6px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .rep .legend-r {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 11.5px;
+        color: #6b7680;
+        margin-top: 8px;
+      }
+      .rep .legend-r i {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        margin-inline-end: 4px;
+        vertical-align: middle;
+        border: 1px solid #c5d2d9;
+      }
+
+      /* weekly goal: one quiet colour per state, used by the card, the bar and the pills */
+      .rep .st-done {
+        --sc: #1f8a63;
+        --sb: #e3f4ec;
+        --stx: #17684a;
+      }
+      .rep .st-prog {
+        --sc: #4a7c99;
+        --sb: #e8f0f5;
+        --stx: #2f5d75;
+      }
+      .rep .st-late {
+        --sc: #c98a2b;
+        --sb: #fbf1de;
+        --stx: #8a5a0b;
+      }
+      .rep .st-closed {
+        --sc: #c5d2d9;
+        --sb: #f1f4f6;
+        --stx: #6b7680;
+      }
+      .rep .goal {
+        border: 1px solid #dde4e8;
+        border-inline-start: 4px solid var(--sc, #dde4e8);
+        border-radius: 8px;
+        padding: 8px 10px;
+        background: #fff;
+      }
+      .rep .goal table.kv {
+        margin-top: 0;
+      }
+      .rep .goal-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .rep .gweek {
         font-size: 12px;
         color: #6b7680;
       }
-      .rep.d .sign .line {
-        height: 36px;
-        border-bottom: 1px solid #1d2a33;
+      .rep .gpill {
+        display: inline-block;
+        background: var(--sb, #f1f4f6);
+        color: var(--stx, #1b2730);
+        border: 1px solid var(--sc, #dde4e8);
+        border-radius: 999px;
+        padding: 1px 10px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .rep .gbar {
+        direction: rtl;
+        height: 10px;
+        border-radius: 999px;
+        background: #e6edf1;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .rep .gbar i {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: var(--sc, #c5d2d9);
+        margin-inline-start: 0;
+      }
+      .rep .gstats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .rep .gstats div {
+        border: 1px solid #e3eaee;
+        border-radius: 6px;
+        padding: 6px 8px;
+        background: #fbfdfe;
+      }
+      .rep .gstats span {
+        display: block;
+        font-size: 11px;
+        color: #6b7680;
+      }
+      .rep .gstats b {
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .rep .goal .fine {
+        margin-top: 8px;
+      }
+      .rep table.gt {
+        font-size: 11.5px;
+      }
+      .rep table.gt th,
+      .rep table.gt td {
+        padding: 5px 5px;
+      }
+      @media (max-width: 520px) {
+        .rep .gstats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* summary card: where the student is, the period's span, attendance and the weekly goal */
+      .rep .sumcard {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .rep .sc-t {
+        border: 1px solid #dde4e8;
+        border-inline-start: 3px solid #1f5f7a;
+        border-radius: 8px;
+        padding: 9px 11px;
+        background: #f7fafb;
+        min-width: 0;
+      }
+      .rep .sc-t span {
+        display: block;
+        font-size: 11px;
+        color: #6b7680;
+        font-weight: 700;
+      }
+      .rep .sc-t b {
+        display: block;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+      .rep .sc-t small {
+        display: block;
+        font-size: 11.5px;
+        color: #6b7680;
+        margin-top: 2px;
+      }
+      .rep .sc-goal {
+        border-inline-start-color: var(--sc, #1f5f7a);
+      }
+      .rep .sc-goal .gbar {
+        height: 8px;
+        margin: 6px 0 2px;
+      }
+      .rep table.rt td {
+        overflow-wrap: break-word;
+      }
+      @media (max-width: 520px) {
+        .rep .sumcard {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* app additions: theme button, undo bar, form groups, single signature */
+      .theme-btn {
+        font: inherit;
+        font-size: 12px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 4px 10px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .undo-bar {
+        position: fixed;
+        bottom: 16px;
+        inset-inline: 16px;
+        max-width: 460px;
+        margin-inline: auto;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--ink);
+        color: var(--surface);
+        border-radius: 12px;
+        padding: 10px 14px;
+        z-index: 50;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+      .undo-bar.show {
+        display: flex;
+      }
+      .undo-bar button {
+        font: inherit;
+        font-weight: 800;
+        background: transparent;
+        color: var(--brand-3);
+        border: 0;
+        cursor: pointer;
+        padding: 4px 6px;
+      }
+      .fgroup {
+        font-size: 14px;
+        margin: 12px 0 2px;
+        color: var(--brand);
+      }
+      .rep .sign.one {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+        margin-inline-start: auto;
+      }
+      @media (max-width: 520px) {
+        .theme-btn {
+          font-size: 11px;
+          padding: 3px 8px;
+        }
+      }
+
+      /* tiles, sync, folding, empty state, sticky name column in group table */
+      .pcard .tpos {
+        font-size: 13px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .pcard .gpill {
+        align-self: flex-start;
+        display: inline-block;
+        background: var(--sb, var(--soft));
+        color: var(--stx, var(--ink));
+        border: 1px solid var(--sc, var(--line));
+        border-radius: 999px;
+        padding: 1px 10px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .pcard .twarn {
+        color: var(--warn);
+        font-weight: 800;
+        font-size: 12.5px;
+        margin-top: 4px;
+      }
+      .pcard .bar i {
+        background: linear-gradient(90deg, var(--brand-3), var(--brand-2));
+      }
+      .sync {
+        font-size: 11.5px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 3px 10px;
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+      }
+      .sync.ok::before {
+        content: "● ";
+        color: #8fd6bd;
+      }
+      .sync.wait::before {
+        content: "● ";
+        color: #f3d27a;
+      }
+      .sync.off::before {
+        content: "● ";
+        color: #f0a07c;
+      }
+      .fhead {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .fhead::after {
+        content: "−";
+        font-weight: 800;
+        color: var(--muted);
+      }
+      section.card.folded .fhead::after {
+        content: "+";
+      }
+      section.card.folded .fbody {
+        display: none;
+      }
+      .empty {
+        text-align: center;
+        padding: 26px 12px;
+        border: 1px dashed var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+      }
+      .empty p {
+        margin: 0 0 8px;
+      }
+      .empty button {
+        margin-top: 8px;
+      }
+      .rep table.gt td:nth-child(2),
+      .rep table.gt th:nth-child(2) {
+        position: sticky;
+        inset-inline-start: 0;
+        background: #fff;
+        z-index: 1;
+      }
+      .rep table.gt th:nth-child(2) {
+        background: #f1f6f8;
+      }
+
+      /* signatures and footer */
+      .rep .sign {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 24px;
+        break-inside: avoid;
+      }
+      .rep .sign span {
+        font-size: 12px;
+        color: #6b7680;
+      }
+      .rep .sign .line {
+        height: 34px;
+        border-bottom: 1px solid #1b2730;
         margin: 4px 0;
       }
-      .rep.d .sign b {
+      .rep .sign b {
         font-size: 12.5px;
       }
-      .rep.d .d-foot {
+      .rep .ft {
         display: flex;
         justify-content: space-between;
         gap: 8px;
         flex-wrap: wrap;
-        margin-top: 22px;
-        font-size: 11.5px;
+        font-size: 11px;
         color: #6b7680;
-        border-top: 1px solid #dfe6ea;
-        padding-top: 8px;
+        margin-top: 18px;
+        border-top: 1px solid #dde4e8;
+        padding-top: 7px;
       }
+
+      /* group: same tables, slightly wider */
+      .rep.rp .rp-sec table.rt td:nth-child(n + 2) {
+        white-space: normal;
+      }
+
       @media print {
-        .rep.d {
-          break-after: page;
+        @page {
+          size: A4;
+          margin: 12mm;
+        }
+        body * {
+          visibility: hidden;
+        }
+        #preview,
+        #preview * {
+          visibility: visible;
+        }
+        #preview {
+          position: absolute;
+          inset: 0 auto auto 0;
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          box-shadow: none;
+          background: #fff;
+        }
+        .rep {
+          border: 0;
+          border-radius: 0;
+          padding: 0;
+        }
+        .rep * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .rep + .rep {
+          break-before: page;
+        }
+        .rep .rp-sec {
+          break-inside: avoid;
         }
       }
     </style>
@@ -1270,6 +1546,16 @@
             <p>الحفظ · المراجعة · الحضور</p>
           </div>
         </div>
+        <span class="sync wait" id="syncDot">…</span>
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeBtn"
+          onclick="cycleTheme()"
+          aria-label="تبديل المظهر"
+        >
+          المظهر: تلقائي
+        </button>
         <label class="teacher-chip"
           ><span>المعلم</span
           ><input
@@ -1291,6 +1577,37 @@
 
     <script>
       const KEY = "halaqati.v3";
+      // Theme: auto (follows the system), light or dark. The choice stays on this device.
+      const THEME_KEY = "halaqati.theme";
+      function applyTheme(t) {
+        const root = document.documentElement;
+        if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+        else root.removeAttribute("data-theme");
+        const b = document.getElementById("themeBtn");
+        if (b)
+          b.textContent =
+            "المظهر: " +
+            { auto: "تلقائي", light: "فاتح", dark: "داكن" }[t || "auto"];
+      }
+      function cycleTheme() {
+        let c = "auto";
+        try {
+          c = localStorage.getItem(THEME_KEY) || "auto";
+        } catch (e) {}
+        const next =
+          { auto: "light", light: "dark", dark: "auto" }[c] || "auto";
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {}
+        applyTheme(next);
+      }
+      (function () {
+        let t = "auto";
+        try {
+          t = localStorage.getItem(THEME_KEY) || "auto";
+        } catch (e) {}
+        applyTheme(t);
+      })();
       const SURAHS = [
         ["الفاتحة", 7],
         ["البقرة", 286],
@@ -1446,12 +1763,14 @@
         late: "متأخر",
         absent: "غائب",
         excuse: "عذر",
+        closed: "لم تُعقد الحلقة",
       };
       const ATT_COLOR = {
         present: "#1f5f7a",
         late: "#d8a23a",
         absent: "#b4441d",
         excuse: "#9aa7b0",
+        closed: "#c9d3d9",
       };
       const GRADE = { strong: "متقن", good: "جيد", redo: "يحتاج إعادة" };
       const GRADE_COLOR = {
@@ -1488,12 +1807,11 @@
         const { fs, fa, ts, ta } = r;
         if (![fs, fa, ts, ta].every(Number.isInteger)) return false;
         if (fs < 1 || ts < 1 || fs > 114 || ts > 114) return false;
-        if (fa < 1 || fa > ayatOf(fs) || ta < 1 || ta > ayatOf(ts))
-          return false;
-        return gi(ts, ta) >= gi(fs, fa);
+        return fa >= 1 && fa <= ayatOf(fs) && ta >= 1 && ta <= ayatOf(ts);
       }
+      // Counts ayat in either direction, so a range read from An-Nas toward Al-Fatiha works too.
       function rangeCount(r) {
-        return gi(r.ts, r.ta) - gi(r.fs, r.fa) + 1;
+        return Math.abs(gi(r.ts, r.ta) - gi(r.fs, r.fa)) + 1;
       }
       function rangeText(r, short) {
         if (!r) return "—";
@@ -1544,7 +1862,12 @@
         return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       }
       function today() {
-        return new Date().toISOString().slice(0, 10);
+        const d = new Date();
+        return [
+          d.getFullYear(),
+          String(d.getMonth() + 1).padStart(2, "0"),
+          String(d.getDate()).padStart(2, "0"),
+        ].join("-");
       }
       function daysAgo(d) {
         return (Date.now() - new Date(d).getTime()) / 86400000;
@@ -1594,9 +1917,10 @@
             render();
             return;
           }
-          unsubS = HDB.watchStudents(uid, (list) => {
+          unsubS = HDB.watchStudents(uid, (list, meta) => {
             data.students = list;
             ready = true;
+            syncMeta = meta || {};
             render();
           });
           unsubP = HDB.watchProfile(uid, (p) => {
@@ -1670,36 +1994,279 @@
       }
 
       /*REPORT-START*/
-      // Figures shared by both reports, computed from the sessions.
-      // s.order: 'asc' = from Al-Fatiha to An-Nas (default), 'desc' = from An-Nas to Al-Fatiha.
-      // Students saved before this option existed have no order field and are treated as 'asc'.
+      // Figures shared by all reports, computed from the sessions. Reports show counts and units, not percentages.
+      // Ranges are stored as the student reads them (a student going from An-Nas to Al-Fatiha stores the range reversed).
       const DIR_LABEL = {
         asc: "من الفاتحة إلى الناس",
         desc: "من الناس إلى الفاتحة",
       };
+      const INST = "مؤسسة غراس المجد لرعاية وتأهيل الشباب";
+      const DUE_DAYS = 14;
+      const UNITS = {
+        juz: { k: 1, label: "جزء" },
+        half: { k: 2, label: "نصف جزء" },
+        quarter: { k: 4, label: "ربع جزء" },
+      };
+
       function dirOf(s) {
         return s.order === "desc" ? "desc" : "asc";
       }
+      function ymd(t) {
+        return [
+          t.getFullYear(),
+          String(t.getMonth() + 1).padStart(2, "0"),
+          String(t.getDate()).padStart(2, "0"),
+        ].join("-");
+      }
+      function dayShift(d, n) {
+        const t = new Date(d + "T00:00:00");
+        t.setDate(t.getDate() + n);
+        return ymd(t);
+      }
+      function brandHtml() {
+        return (
+          '<div class="brand-h"><img src="logo.png" alt="" onerror="this.remove()"><span>' +
+          esc(INST) +
+          "</span></div>"
+        );
+      }
+      function delta(d, word) {
+        if (!d) return "بدون تغيير";
+        return (d > 0 ? "زاد " : "نقص ") + Math.abs(d) + " " + word;
+      }
+      // Ayat covered by a range, as a [low, high] pair of global indexes.
+      function rspan(r) {
+        const a = gi(r.fs, r.fa),
+          b = gi(r.ts, r.ta);
+        return [Math.min(a, b), Math.max(a, b)];
+      }
+      function rsurahs(r) {
+        return [Math.min(r.fs, r.ts), Math.max(r.fs, r.ts)];
+      }
 
-      function summarize(s) {
+      // Where each unit starts (global ayah index, ascending). Halves and quarters split every juz evenly.
+      function unitStarts(unit) {
+        const k = UNITS[unit].k,
+          out = [];
+        for (let j = 0; j < 30; j++) {
+          const st = JG[j],
+            en = j < 29 ? JG[j + 1] : TOTAL;
+          for (let i = 0; i < k; i++)
+            out.push(st + Math.round(((en - st) * i) / k));
+        }
+        return out;
+      }
+      // A readable name for where an ayah sits: "النصف الثاني من الجزء 30".
+      function unitLabel(g, unit) {
+        const j = juzOf(g) - 1,
+          st = JG[j],
+          en = j < 29 ? JG[j + 1] : TOTAL;
+        const k = UNITS[unit].k;
+        const i = Math.min(k - 1, Math.floor(((g - st) * k) / (en - st)));
+        if (unit === "juz") return "الجزء " + (j + 1);
+        if (unit === "half")
+          return (i ? "النصف الثاني" : "النصف الأول") + " من الجزء " + (j + 1);
+        return "الربع " + (i + 1) + " من الجزء " + (j + 1);
+      }
+      // Units are not all the same size, so this is an estimate.
+      function unitsBetween(a, b, unit) {
+        return Math.abs(b - a) / (TOTAL / (30 * UNITS[unit].k));
+      }
+      // Unit counts in Arabic: جزء واحد، جزءان، 3 أجزاء، 6 أجزاء …
+      function unitWords(n, unit) {
+        n = Math.round(n);
+        if (n <= 0) return "—";
+        if (unit === "juz")
+          return n === 1
+            ? "جزء واحد"
+            : n === 2
+              ? "جزءان"
+              : n <= 10
+                ? n + " أجزاء"
+                : n + " جزءاً";
+        if (unit === "half")
+          return n === 1
+            ? "نصف جزء"
+            : n === 2
+              ? "جزء كامل"
+              : n + " أنصاف أجزاء";
+        return n === 1 ? "ربع جزء" : n === 2 ? "نصف جزء" : n + " أرباع جزء";
+      }
+      function fmtN(x) {
+        return (Math.round(x * 10) / 10).toString();
+      }
+      // The week is the seven days that end on `end` (default: today).
+      function weekEnd(end) {
+        return end || today();
+      }
+      function inWeek(date, end) {
+        const d =
+          (new Date(end + "T00:00:00") - new Date(date + "T00:00:00")) /
+          86400000;
+        return d >= 0 && d < 7;
+      }
+      function closedDaysWeek(s, end) {
+        const e = weekEnd(end);
+        return new Set(
+          s.sessions
+            .filter((x) => x.att === "closed" && inWeek(x.date, e))
+            .map((x) => x.date),
+        ).size;
+      }
+      // Ayat memorized in the week, each ayah counted once.
+      function weekMemorized(s, end) {
+        const e = weekEnd(end),
+          mark = new Uint8Array(TOTAL);
+        s.sessions.forEach((x) => {
+          if (validRange(x.mem) && inWeek(x.date, e)) {
+            const [a, b] = rspan(x.mem);
+            for (let g = a; g <= b; g++) mark[g] = 1;
+          }
+        });
+        return mark.reduce((t, v) => t + v, 0);
+      }
+      // Where the week started and ended, and how far the student moved forward in it (ayat, in his direction).
+      function weekProgress(s, end) {
+        const e = weekEnd(end),
+          desc = dirOf(s) === "desc";
+        const startF = summarize(s, "", dayShift(e, -7)).frontier;
+        const endF = summarize(s, "", e).frontier;
+        const origin = startF >= 0 ? startF : desc ? TOTAL : -1;
+        const achieved =
+          endF < 0
+            ? 0
+            : desc
+              ? Math.max(0, origin - endF)
+              : Math.max(0, endF - origin);
+        return { startF, endF, origin, achieved };
+      }
+      function planUnitsDone(s, unit, end) {
+        return weekProgress(s, end).achieved / (TOTAL / (30 * UNITS[unit].k));
+      }
+      // The weekly goal is lowered by the days the halaqa was not held in that week.
+      function planWeekTarget(s, end) {
+        const p = s.plan;
+        if (!p || !p.count) return 0;
+        return (p.count * (7 - closedDaysWeek(s, end))) / 7;
+      }
+      // Weekly goal for the week that ends on `end`. Progress is the distance moved forward from the week's start,
+      // so the verdict, the positions and the remaining part always agree.
+      function weekGoal(s, end) {
+        const p = s.plan;
+        if (!p || !p.count) return null;
+        const e = weekEnd(end),
+          k = UNITS[p.unit].k,
+          per = TOTAL / (30 * k);
+        const desc = dirOf(s) === "desc",
+          d = desc ? -1 : 1;
+        const target = planWeekTarget(s, e);
+        const w = weekProgress(s, e);
+        const achievedUnits = w.achieved / per;
+        const remaining = Math.max(0, target - achievedUnits);
+        const pct =
+          target > 0 ? Math.round((achievedUnits / target) * 100) : null;
+        const targetAyat = Math.round(target * per);
+        const from0 = Math.max(0, Math.min(TOTAL - 1, w.origin + d));
+        const tgt = Math.max(0, Math.min(TOTAL - 1, w.origin + d * targetAyat));
+        const endAt = w.endF >= 0 ? w.endF : w.origin;
+        let state, verdict;
+        if (target <= 0) {
+          state = "closed";
+          verdict = "لا هدف هذا الأسبوع: الحلقة لم تُعقد";
+        } else if (remaining < 0.05) {
+          state = "done";
+          verdict = "مكتمل: أتم الطالب الهدف الأسبوعي";
+        } else if (pct >= 50) {
+          state = "prog";
+          verdict = "قيد الإنجاز";
+        } else {
+          state = "late";
+          verdict = "متأخر عن الهدف الأسبوعي";
+        }
+        const reached = state === "done";
+        return {
+          unit: p.unit,
+          L: UNITS[p.unit].label,
+          target,
+          achievedUnits,
+          remaining,
+          pct,
+          state,
+          verdict,
+          closed: closedDaysWeek(s, e),
+          week: [dayShift(e, -6), e],
+          startF: w.startF,
+          endF: w.endF,
+          from0,
+          tgt,
+          reached,
+          targetWords: unitWords(target, p.unit),
+          targetSpan:
+            target > 0
+              ? spanText([Math.min(from0, tgt), Math.max(from0, tgt)], desc)
+              : null,
+          achievedSpan:
+            w.achieved > 0
+              ? spanText(
+                  [
+                    Math.min(w.origin + d, w.endF),
+                    Math.max(w.origin + d, w.endF),
+                  ],
+                  desc,
+                )
+              : null,
+          leftSpan:
+            target > 0 && !reached
+              ? spanText(
+                  [Math.min(endAt + d, tgt), Math.max(endAt + d, tgt)],
+                  desc,
+                )
+              : null,
+        };
+      }
+      // Long-term goal: where the student should reach, measured from the furthest point memorized.
+      function finalGoal(s, m) {
+        const p = s.plan;
+        if (!p || !p.ts) return null;
+        const goal = gi(p.ts, p.ta),
+          desc = dirOf(s) === "desc";
+        const reached =
+          m.frontier >= 0 && (desc ? m.frontier <= goal : m.frontier >= goal);
+        const from = m.frontier >= 0 ? m.frontier : desc ? TOTAL - 1 : 0;
+        return {
+          text: "حتى سورة " + sName(p.ts) + " الآية " + p.ta,
+          reached,
+          left: unitWords(
+            Math.max(1, Math.round(unitsBetween(from, goal, p.unit))),
+            p.unit,
+          ),
+          L: UNITS[p.unit].label,
+        };
+      }
+      function summarize(s, from, to) {
         const dir = dirOf(s);
         const sess = s.sessions
           .map((x, i) => ({ ...x, _i: i }))
+          .filter((x) => (!from || x.date >= from) && (!to || x.date <= to))
           .sort((a, b) => a.date.localeCompare(b.date) || a._i - b._i);
         const mark = new Uint8Array(TOTAL);
         const firstTouch = {};
         let reviewTotal = 0,
-          memTotal = 0;
+          memTotal = 0,
+          reviewSess = 0;
         for (const x of sess) {
           if (validRange(x.mem)) {
-            const a = gi(x.mem.fs, x.mem.fa),
-              b = gi(x.mem.ts, x.mem.ta);
+            const [a, b] = rspan(x.mem);
             memTotal += b - a + 1;
             for (let g = a; g <= b; g++) mark[g] = 1;
-            for (let k = x.mem.fs; k <= x.mem.ts; k++)
+            const [k1, k2] = rsurahs(x.mem);
+            for (let k = k1; k <= k2; k++)
               if (!firstTouch[k]) firstTouch[k] = x.date;
           }
-          if (validRange(x.rev)) reviewTotal += rangeCount(x.rev);
+          if (validRange(x.rev)) {
+            reviewTotal += rangeCount(x.rev);
+            reviewSess++;
+          }
         }
         // Where the student has reached, measured in the chosen direction.
         let memorized = 0,
@@ -1723,11 +2290,17 @@
             n: j + 1,
             got,
             size: en - st,
-            pct: (got / (en - st)) * 100,
+            status: got === 0 ? "none" : got === en - st ? "done" : "part",
           });
         }
+        const surahCov = [];
+        for (let k = 1; k <= 114; k++) {
+          let got = 0;
+          for (let g = OFF[k - 1]; g < OFF[k]; g++) got += mark[g];
+          surahCov.push(got / ayatOf(k));
+        }
 
-        let surahRows = Object.keys(firstTouch)
+        const surahRows = Object.keys(firstTouch)
           .map(Number)
           .map((k) => {
             const st = OFF[k - 1],
@@ -1743,40 +2316,26 @@
               juzFrom: juzOf(st),
               juzTo: juzOf(en - 1),
             };
-          });
-        surahRows.sort((a, b) => (dir === "desc" ? b.s - a.s : a.s - b.s));
+          })
+          .sort((a, b) => (dir === "desc" ? b.s - a.s : a.s - b.s));
 
-        const n = sess.length;
-        const cnt = { present: 0, late: 0, absent: 0, excuse: 0 };
+        // Closed days (the halaqa was not held) are left out of attendance.
+        const n = sess.filter((x) => x.att !== "closed").length;
+        const cnt = { present: 0, late: 0, absent: 0, excuse: 0, closed: 0 };
         sess.forEach((x) => {
           if (cnt[x.att] !== undefined) cnt[x.att]++;
         });
         const attendedCount = cnt.present + cnt.late;
-        const attPct = {};
-        Object.keys(cnt).forEach(
-          (k) => (attPct[k] = n ? (cnt[k] / n) * 100 : 0),
-        );
-        const attended = n ? (attendedCount / n) * 100 : 0;
 
         const dist = (key) => {
           const rows = sess.filter((x) => GRADE[x[key]]);
           const c = {};
           Object.keys(GRADE).forEach((g) => (c[g] = 0));
           rows.forEach((x) => c[x[key]]++);
-          const pct = {};
-          Object.keys(c).forEach(
-            (g) => (pct[g] = rows.length ? (c[g] / rows.length) * 100 : 0),
-          );
-          return { rows: rows.length, cnt: c, pct };
+          return { rows: rows.length, cnt: c };
         };
         const memDist = dist("memGrade"),
           revDist = dist("revGrade");
-        const top = (d) => {
-          if (!d.rows) return "—";
-          return GRADE[
-            Object.keys(d.pct).sort((a, b) => d.pct[b] - d.pct[a])[0]
-          ];
-        };
 
         return {
           sess,
@@ -1785,53 +2344,380 @@
           memorized,
           pct: (memorized / TOTAL) * 100,
           frontier,
-          furthest: frontier,
           juz,
           surahRows,
+          surahCov,
           reviewTotal,
+          reviewSess,
           memTotal,
           cnt,
           attendedCount,
-          attPct,
-          attended,
+          attended: n ? (attendedCount / n) * 100 : 0,
           memDist,
           revDist,
-          memTop: top(memDist),
-          revTop: top(revDist),
           ref: frontier >= 0 ? refOf(frontier) : null,
           juzNow: frontier >= 0 ? juzOf(frontier) : null,
-          juzDone: juz.filter((j) => j.got === j.size).length,
-          juzPart: juz.filter((j) => j.got > 0 && j.got < j.size).length,
+          juzDone: juz.filter((j) => j.status === "done").length,
+          juzPart: juz.filter((j) => j.status === "part").length,
+          surahsDone: surahRows.filter((r) => r.got === r.total).length,
         };
       }
 
-      // Juz strip: mushaf order, 1..30. Darker cells mean more of the juz is memorized.
-      function juzCells(m, detailed) {
+      function dueReviews(s) {
+        const last = {};
+        s.sessions.forEach((x) =>
+          [x.mem, x.rev].forEach((r) => {
+            if (!validRange(r)) return;
+            const [k1, k2] = rsurahs(r);
+            for (let k = k1; k <= k2; k++)
+              if (!last[k] || x.date > last[k]) last[k] = x.date;
+          }),
+        );
+        return Object.keys(last)
+          .map(Number)
+          .filter((k) => daysAgo(last[k]) > DUE_DAYS)
+          .sort((a, b) => a - b)
+          .map((k) => ({ s: k, name: sName(k), date: last[k] }));
+      }
+
+      // Positions and ranges. A range is read in the student's direction: from where the student starts to where he stops.
+      function posText(g) {
+        const r = refOf(g);
+        return "سورة " + sName(r.s) + " الآية " + r.a;
+      }
+      function spanText(iv, desc) {
+        const a = desc ? iv[1] : iv[0],
+          b = desc ? iv[0] : iv[1];
+        const A = refOf(a),
+          B = refOf(b);
+        if (A.s === B.s)
+          return (
+            "سورة " + sName(A.s) + " من الآية " + A.a + " إلى الآية " + B.a
+          );
         return (
-          '<div class="juzrow">' +
-          m.juz
-            .map((j) => {
-              const a = j.pct > 0 ? Math.max(0.18, j.pct / 100) : 0;
-              const bg = a
-                ? "background:rgba(31,95,122," +
-                  a.toFixed(2) +
-                  ");color:" +
-                  (a > 0.55 ? "#fff" : "#1d2a33")
-                : "background:#eef3f7";
-              return (
-                '<div style="' +
-                bg +
-                '">' +
-                j.n +
-                (detailed ? "<small>" + j.pct.toFixed(0) + "%</small>" : "") +
-                "</div>"
-              );
-            })
-            .join("") +
+          "من سورة " +
+          sName(A.s) +
+          " الآية " +
+          A.a +
+          " إلى سورة " +
+          sName(B.s) +
+          " الآية " +
+          B.a
+        );
+      }
+      // Joined, merged ranges ('mem' or 'rev') of the sessions in a period, as [low, high] global indexes.
+      function spansIn(s, field, from, to) {
+        const iv = [];
+        s.sessions.forEach((x) => {
+          if (x.att === "closed") return;
+          if (from && x.date < from) return;
+          if (to && x.date > to) return;
+          if (validRange(x[field])) iv.push(rspan(x[field]));
+        });
+        iv.sort((a, b) => a[0] - b[0]);
+        const out = [];
+        for (const [a, b] of iv) {
+          const last = out[out.length - 1];
+          if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b);
+          else out.push([a, b]);
+        }
+        return out;
+      }
+      function rangesList(s, field, from, to) {
+        const desc = dirOf(s) === "desc";
+        return spansIn(s, field, from, to).map((v) => spanText(v, desc));
+      }
+      function rangesHtml(s, field, from, to) {
+        const l = rangesList(s, field, from, to);
+        return l.length ? l.map(esc).join("<br>") : "لا يوجد";
+      }
+      function overallSpan(s, field, from, to) {
+        const iv = spansIn(s, field, from, to);
+        if (!iv.length) return null;
+        return spanText([iv[0][0], iv[iv.length - 1][1]], dirOf(s) === "desc");
+      }
+      // Every ayah memorized up to `end`, as a mark per global index.
+      function memMark(s, end) {
+        const e = end || today(),
+          mark = new Uint8Array(TOTAL);
+        s.sessions.forEach((x) => {
+          if (validRange(x.mem) && x.date <= e) {
+            const [a, b] = rspan(x.mem);
+            for (let g = a; g <= b; g++) mark[g] = 1;
+          }
+        });
+        return mark;
+      }
+      // The memorized part of one juz, from its first to its last memorized ayah.
+      function juzSpan(mark, j, desc) {
+        const st = JG[j],
+          en = j < 29 ? JG[j + 1] : TOTAL;
+        let lo = -1,
+          hi = -1;
+        for (let g = st; g < en; g++)
+          if (mark[g]) {
+            if (lo < 0) lo = g;
+            hi = g;
+          }
+        return lo < 0 ? null : spanText([lo, hi], desc);
+      }
+      // Weekly goal section: the path only (asked range, start, reach, status, what is left). The bar lives in the summary card.
+      function goalBox(s, m, end) {
+        const g = weekGoal(s, end);
+        if (!g) return '<p class="fine">لا توجد خطة أسبوعية لهذا الطالب.</p>';
+        const fg = finalGoal(s, m);
+        const note = g.closed
+          ? '<p class="fine">خُفّض الهدف ' +
+            g.closed +
+            " يوم لم تُعقد فيه الحلقة.</p>"
+          : "";
+        const fin = fg
+          ? '<p class="fine">الهدف النهائي: ' +
+            esc(fg.text) +
+            " — " +
+            (fg.reached ? "تم الوصول إليه" : "متبقٍ تقريباً: " + fg.left) +
+            "</p>"
+          : "";
+        const leftTxt =
+          g.target <= 0
+            ? "—"
+            : g.reached
+              ? "لا شيء: تم الوصول إلى الموضع المطلوب"
+              : esc(g.leftSpan || "—");
+        return (
+          '<div class="goal st-' +
+          g.state +
+          '">' +
+          keyRows([
+            ["الأسبوع", esc(g.week[0] + " إلى " + g.week[1])],
+            [
+              "الموضع المطلوب خلال الأسبوع",
+              g.targetSpan ? esc(g.targetSpan) : "—",
+            ],
+            [
+              "بدأ الأسبوع عند",
+              g.startF >= 0
+                ? esc(posText(g.startF))
+                : "لم يُسجَّل حفظ قبل هذا الأسبوع",
+            ],
+            [
+              "وصل في نهاية الأسبوع إلى",
+              g.endF >= 0
+                ? esc(posText(g.endF))
+                : "لم يُسجَّل حفظ في هذا الأسبوع",
+            ],
+            ["حالة الهدف", '<span class="gtext">' + esc(g.verdict) + "</span>"],
+            ["المتبقي لإتمام الهدف", leftTxt],
+          ]) +
+          note +
+          fin +
+          "</div>"
+        );
+      }
+      // One sentence for the executive summary.
+      function goalSentence(s, end) {
+        const g = weekGoal(s, end);
+        if (!g) return "";
+        if (g.state === "closed")
+          return (
+            "لم تُعقد الحلقة في الأسبوع المنتهي بتاريخ " +
+            g.week[1] +
+            "، فلا هدف عليه فيه."
+          );
+        if (g.state === "done")
+          return (
+            "وفي الأسبوع المنتهي بتاريخ " +
+            g.week[1] +
+            " أتم الطالب هدفه الأسبوعي."
+          );
+        return (
+          "وفي الأسبوع المنتهي بتاريخ " +
+          g.week[1] +
+          " الهدف " +
+          (g.state === "late" ? "متأخر عن الموضع المطلوب" : "قيد الإنجاز") +
+          "، والمتبقي " +
+          g.leftSpan +
+          "."
+        );
+      }
+      // The card at the top of the general and detailed reports: where he is, what the period covered, attendance, goal.
+      function summaryCard(s, m, all, c, full) {
+        const g = weekGoal(s, c.to);
+        const memSpan = overallSpan(s, "mem", c.from, c.to),
+          revSpan = overallSpan(s, "rev", c.from, c.to);
+        const tile = (k, v, sub) =>
+          '<div class="sc-t"><span>' +
+          k +
+          "</span><b>" +
+          v +
+          "</b>" +
+          (sub ? "<small>" + sub + "</small>" : "") +
+          "</div>";
+        const reach =
+          all.frontier >= 0 ? posText(all.frontier) : "لم يبدأ الحفظ بعد";
+        const unitLine = all.ref ? reachText(all).split(" · ")[1] || "" : "";
+        let goalTile;
+        if (!g) goalTile = tile("الهدف الأسبوعي", "لا توجد خطة");
+        else {
+          const pct = g.pct === null ? 0 : Math.min(g.pct, 100);
+          const lines = full
+            ? "<small>المطلوب: " +
+              esc(g.target > 0 ? g.targetWords + " " + g.targetSpan : "—") +
+              "</small>" +
+              "<small>أُنجز: " +
+              esc(g.achievedSpan || "لم يُنجز شيء في هذا الأسبوع") +
+              "</small>" +
+              (g.leftSpan
+                ? "<small>المتبقي: " + esc(g.leftSpan) + "</small>"
+                : "")
+            : "<small>" +
+              (g.pct === null ? "—" : pct + "% من المطلوب") +
+              "</small>";
+          goalTile =
+            '<div class="sc-t sc-goal st-' +
+            g.state +
+            '"><span>الهدف الأسبوعي</span><b>' +
+            esc(g.verdict) +
+            "</b>" +
+            '<div class="gbar"><i style="width:' +
+            pct +
+            '%"></i></div>' +
+            lines +
+            "</div>";
+        }
+        return (
+          '<div class="sumcard">' +
+          tile("وصل الحفظ إلى", esc(reach), esc(unitLine)) +
+          tile(
+            c.from ? "إنجاز الفترة" : "إنجاز منذ التسجيل",
+            memSpan ? esc(memSpan) : "لا يوجد حفظ",
+            revSpan ? "المراجعة: " + esc(revSpan) : "لا توجد مراجعة",
+          ) +
+          tile(
+            "الحضور والانتظام",
+            m.attendedCount + " من " + m.n + " جلسة",
+            "حالة الحضور: " +
+              esc(statusOf(m)) +
+              " · متأخر " +
+              m.cnt.late +
+              " · غائب " +
+              m.cnt.absent +
+              " · عذر " +
+              m.cnt.excuse,
+          ) +
+          goalTile +
           "</div>"
         );
       }
 
+      function planLine(s, m) {
+        const p = s.plan;
+        if (!p || !p.count) return "";
+        const g = weekGoal(s, null);
+        let t =
+          "الهدف الأسبوعي: " +
+          g.targetWords +
+          " · " +
+          (g.state === "closed" ? "لا هدف هذا الأسبوع" : g.verdict);
+        const fg = finalGoal(s, m);
+        if (fg)
+          t += fg.reached
+            ? " · تم الوصول إلى الهدف النهائي"
+            : " · الهدف النهائي: " + fg.text + "، متبقٍ " + fg.left;
+        return t;
+      }
+
+      function reachText(all) {
+        return all.ref
+          ? sName(all.ref.s) +
+              " الآية " +
+              all.ref.a +
+              " · " +
+              unitLabel(all.frontier, "quarter")
+          : "لم يبدأ الحفظ بعد";
+      }
+      function plainSummary(s, m, all, c) {
+        if (!m.n && all.frontier < 0)
+          return "لم تُسجَّل جلسات بعد" + (c.from ? " في هذه الفترة." : ".");
+        const mem = overallSpan(s, "mem", c.from, c.to),
+          rev = overallSpan(s, "rev", c.from, c.to);
+        let t = "";
+        t += mem
+          ? "وكان الحفظ " + (c.from ? "في الفترة " : "") + "ضمن: " + mem + ". "
+          : "ولم يُسجَّل حفظ " + (c.from ? "في هذه الفترة" : "") + ". ";
+        if (rev) t += "والمراجعة ضمن: " + rev + ". ";
+        t +=
+          "حتى الآن أتمّ " +
+          all.juzDone +
+          " جزءاً كاملاً" +
+          (all.juzPart ? "، وبدأ في " + all.juzPart + " أجزاء أخرى" : "") +
+          "، وأتمّ " +
+          all.surahsDone +
+          " سورة. ";
+        t += "ويقف الحفظ عند " + reachText(all) + ".";
+        return t;
+      }
+      function recommendations(s, m, end) {
+        const r = [];
+        if (!m.n) return ["يُبدأ بتسجيل الجلسات لتتوفر المؤشرات."];
+        if (m.cnt.absent > m.n / 3)
+          r.push(
+            "غاب الطالب في " +
+              m.cnt.absent +
+              " من " +
+              m.n +
+              " جلسة: يُنصح بمتابعة الحضور بشكل أقرب.",
+          );
+        if (m.memDist.rows && m.memDist.cnt.redo > m.memDist.rows / 3)
+          r.push(
+            "احتاج " +
+              m.memDist.cnt.redo +
+              " من " +
+              m.memDist.rows +
+              " حفظاً إلى إعادة: يُنصح بتقليل الحفظ الجديد وتكثيف الإعادة.",
+          );
+        if (!m.reviewTotal)
+          r.push(
+            "لم تُسجَّل مراجعة في هذه الفترة: يُنصح بتخصيص جزء من الجلسات للمراجعة.",
+          );
+        const due = dueReviews(s);
+        if (due.length)
+          r.push(
+            "توجد " +
+              due.length +
+              " سورة لم تُراجع منذ أكثر من " +
+              DUE_DAYS +
+              " يوماً.",
+          );
+        const g = weekGoal(s, end);
+        if (g && g.state === "late")
+          r.push(
+            "الهدف الأسبوعي متأخر عن الموضع المطلوب" +
+              (g.leftSpan ? "، والمتبقي " + g.leftSpan : "") +
+              ". يُنصح بتعويضه في الأسبوع القادم.",
+          );
+        else if (g && g.state === "prog")
+          r.push(
+            "الهدف الأسبوعي قيد الإنجاز" +
+              (g.leftSpan ? "، والمتبقي " + g.leftSpan : "") +
+              ".",
+          );
+        else if (g && g.state === "done")
+          r.push(
+            "أتم الطالب هدفه الأسبوعي" +
+              (g.targetSpan ? " (" + g.targetSpan + ")" : "") +
+              "، ويُستمر على هذا الإيقاع.",
+          );
+        if (!r.length)
+          r.push("المستوى متوافق مع الخطة، ويُستمر عليها مع المتابعة الدورية.");
+        return r;
+      }
+      // Attendance status only. The goal has its own status.
+      function statusOf(m) {
+        if (!m.n) return "لم تبدأ";
+        if (m.cnt.absent > m.n / 3) return "يحتاج متابعة الحضور";
+        return "منتظم";
+      }
       function reportNo(s) {
         const code =
           String(s.id || "")
@@ -1840,238 +2726,238 @@
             .toUpperCase() || "000000";
         return "HQ-" + code + "-" + today().replace(/-/g, "");
       }
-      function execSummary(m) {
-        if (!m.n)
-          return "لم تُسجَّل جلسات لهذا الطالب حتى تاريخ إعداد التقرير، ولذلك لا تتوفر مؤشرات أداء.";
-        let t =
-          "سُجّلت " +
-          m.n +
-          " جلسة بنسبة حضور بلغت " +
-          m.attended.toFixed(0) +
-          "%. ";
-        t += m.memorized
-          ? "بلغ مجموع الآيات المحفوظة " +
-            m.memorized +
-            " آية، أي " +
-            m.pct.toFixed(2) +
-            "% من القرآن الكريم، وتتوزع على " +
-            m.juz.filter((j) => j.got > 0).length +
-            " جزءاً من أجزاء القرآن الثلاثين، منها " +
-            m.juzDone +
-            " جزءاً مكتملاً. "
-          : "لم تُسجَّل آيات محفوظة بعد. ";
-        t += m.ref
-          ? "ويقف التقدم عند سورة " +
-            sName(m.ref.s) +
-            " الآية " +
-            m.ref.a +
-            " (الجزء " +
-            m.juzNow +
-            ") وفق اتجاه الحفظ المعتمد: " +
-            DIR_LABEL[m.dir] +
-            ". "
-          : "";
-        t += "وبلغ مجموع آيات المراجعة " + m.reviewTotal + " آية.";
-        return t;
-      }
-      function recommendations(m) {
-        const r = [];
-        if (!m.n) return ["يُبدأ بتسجيل الجلسات لتتوفر مؤشرات الأداء."];
-        if (m.attended < 80)
-          r.push(
-            "نسبة الحضور أقل من 80%: يُنصح بمتابعة الحضور بالتنسيق مع ولي الأمر.",
-          );
-        if (m.memDist.rows && m.memDist.pct.redo > 30)
-          r.push(
-            "نسبة الحفظ التي تحتاج إعادة تتجاوز 30%: يُنصح بتقليل كمية الحفظ الجديد وتكثيف الإعادة.",
-          );
-        if (m.memTotal && m.reviewTotal < m.memorized * 0.5)
-          r.push(
-            "مجموع آيات المراجعة أقل من نصف المحفوظ: يُنصح بزيادة المراجعة لتثبيت المحفوظ.",
-          );
-        if (!r.length)
-          r.push(
-            "الأداء ضمن المستوى المتوقع، ويُستمر على الخطة الحالية مع المتابعة الدورية.",
-          );
-        return r;
-      }
 
-      // One-word standing for the general report, from the same rules as the recommendations.
-      function statusOf(m) {
-        if (!m.n) return "لم تبدأ";
-        if (m.attended < 80) return "يحتاج متابعة الحضور";
-        if (m.memDist.rows && m.memDist.pct.redo > 30) return "يحتاج تثبيت";
-        return "على المسار";
-      }
-
-      function reportGeneral(s, m, teacher) {
-        const dist = (d, label) =>
-          '<div class="dist"><h4>' +
-          label +
-          "</h4>" +
-          Object.keys(GRADE)
-            .map(
-              (g) =>
-                '<div class="drow"><span>' +
-                GRADE[g] +
-                '</span><div class="track"><i style="width:' +
-                d.pct[g].toFixed(1) +
-                "%;background:" +
-                GRADE_COLOR[g] +
-                '"></i></div><b>' +
-                d.pct[g].toFixed(0) +
-                "%</b></div>",
-            )
-            .join("") +
-          (d.rows ? "" : '<p class="muted">لا توجد تقييمات بعد</p>') +
-          "</div>";
+      // Juz grid: each juz is complete, started, or not begun. No numbers beyond the juz number.
+      function juzGrid(all) {
+        const col = {
+          done: "background:#1f5f7a;color:#fff",
+          part: "background:#bcd9e3;color:#1d2a33",
+          none: "background:#eef3f7;color:#6b7680",
+        };
         return (
-          '<article class="rep g">' +
-          '<div class="g-top"><span class="k">تقرير عام · ' +
-          esc(teacher || "المعلم") +
-          '</span><span class="meta">' +
+          '<div class="juzrow">' +
+          all.juz
+            .map((j) => '<div style="' + col[j.status] + '">' + j.n + "</div>")
+            .join("") +
+          "</div>" +
+          '<div class="legend-r"><span><i style="background:#1f5f7a"></i>مكتمل</span><span><i style="background:#bcd9e3"></i>بدأ فيه</span><span><i style="background:#eef3f7"></i>لم يبدأ</span></div>'
+        );
+      }
+      function gradeLine(d, title) {
+        return (
+          '<div class="gl"><b>' +
+          title +
+          ":</b> " +
+          Object.keys(GRADE)
+            .map((g) => GRADE[g] + " " + d.cnt[g])
+            .join(" · ") +
+          (d.rows ? "" : " (لا توجد تقييمات)") +
+          "</div>"
+        );
+      }
+      function kpi(label, value, sub, main) {
+        return (
+          '<div class="kpi' +
+          (main ? " main" : "") +
+          '"><span>' +
+          label +
+          "</span><b>" +
+          value +
+          "</b><small>" +
+          sub +
+          "</small></div>"
+        );
+      }
+
+      // Shared page parts: a letterhead, the report title with the teacher on the other side, and simple tables.
+      function reportHead(title, teacher) {
+        return (
+          '<header class="rp-top">' +
+          brandHtml() +
+          '<div class="rp-date">' +
           esc(today()) +
-          "</span></div>" +
-          "<h1>" +
-          esc(s.name) +
-          "</h1>" +
-          '<div class="meta">' +
-          [s.level, DIR_LABEL[m.dir]].filter(Boolean).map(esc).join(" · ") +
-          "</div>" +
-          '<div class="qbar"><div class="qlab"><span>تقدم الحفظ في القرآن</span><b>' +
-          m.pct.toFixed(1) +
-          '%</b></div><div class="track"><i style="width:' +
-          Math.min(100, m.pct).toFixed(2) +
-          '%"></i></div></div>' +
-          '<div class="kpis">' +
-          '<div class="kpi main"><span>نسبة الحفظ من القرآن</span><b>' +
-          m.pct.toFixed(1) +
-          "%</b><small>" +
-          m.memorized +
-          " آية من " +
-          TOTAL +
-          "</small></div>" +
-          '<div class="kpi"><span>الحضور</span><b>' +
-          m.attended.toFixed(0) +
-          "%</b><small>" +
-          m.n +
-          " جلسة</small></div>" +
-          '<div class="kpi"><span>آيات المراجعة</span><b>' +
-          m.reviewTotal +
-          "</b><small>مجموع المراجعات</small></div>" +
-          '<div class="kpi"><span>الأجزاء المكتملة</span><b>' +
-          m.juzDone +
-          " <em>/ 30</em></b><small>جزئي: " +
-          m.juzPart +
-          "</small></div>" +
-          "</div>" +
-          '<div class="reach"><span>وصل إلى</span><b>' +
-          (m.ref
-            ? esc(sName(m.ref.s)) + " · الآية " + m.ref.a
-            : "لم يبدأ بعد") +
-          "</b>" +
-          (m.juzNow ? "<small>الجزء " + m.juzNow + "</small>" : "") +
-          "</div>" +
-          '<div class="facts">' +
-          "<div><span>آخر جلسة</span><b>" +
-          (m.sess.length ? esc(m.sess[m.sess.length - 1].date) : "—") +
-          "</b></div>" +
-          "<div><span>متوسط الحفظ للجلسة الحاضرة</span><b>" +
-          (m.attendedCount
-            ? (m.memTotal / m.attendedCount).toFixed(1) + " آية"
-            : "—") +
-          "</b></div>" +
-          '<div><span>الحالة</span><b class="st">' +
-          esc(statusOf(m)) +
-          "</b></div>" +
-          "</div>" +
-          '<div class="dists">' +
-          dist(m.memDist, "توزيع تقديرات الحفظ") +
-          dist(m.revDist, "توزيع تقديرات المراجعة") +
-          "</div>" +
-          '<div class="juz-h"><h4>الأجزاء</h4><small>كلما زاد اللون زادت نسبة الحفظ</small></div>' +
-          juzCells(m, false) +
-          '<footer class="gfoot"><span>' +
-          esc(s.guardian ? "ولي الأمر: " + s.guardian : "") +
+          "</div></header>" +
+          '<div class="rp-title"><h1>' +
+          title +
+          '</h1><div class="rp-teacher">المعلم: <b>' +
+          esc(teacher || "—") +
+          "</b></div></div>"
+        );
+      }
+      // Pairs of [label, value] laid out two per row.
+      function infoGrid(pairs) {
+        return (
+          '<table class="rt rp-info"><tbody>' +
+          pairs
+            .map(([k, v]) => "<tr><th>" + k + "</th><td>" + v + "</td></tr>")
+            .join("") +
+          "</tbody></table>"
+        );
+      }
+      function section(n, title, body) {
+        return (
+          '<section class="rp-sec"><h2><span>' +
+          n +
+          "</span>" +
+          title +
+          "</h2>" +
+          body +
+          "</section>"
+        );
+      }
+      function gradeTable(m) {
+        const rows = Object.keys(GRADE)
+          .map(
+            (g) =>
+              "<tr><td>" +
+              GRADE[g] +
+              "</td><td>" +
+              m.memDist.cnt[g] +
+              "</td><td>" +
+              m.revDist.cnt[g] +
+              "</td></tr>",
+          )
+          .join("");
+        return (
+          '<table class="rt"><thead><tr><th>التقدير</th><th>مرات الحفظ</th><th>مرات المراجعة</th></tr></thead><tbody>' +
+          rows +
+          '<tr class="tot"><td>المجموع</td><td>' +
+          m.memDist.rows +
+          "</td><td>" +
+          m.revDist.rows +
+          "</td></tr></tbody></table>"
+        );
+      }
+      function reportFoot(s) {
+        return (
+          '<footer class="ft"><span>صادر بتاريخ ' +
+          esc(today()) +
           "</span><span>" +
-          esc(teacher || "") +
-          "</span></footer>" +
+          esc(reportNo(s)) +
+          "</span></footer>"
+        );
+      }
+      function keyRows(pairs) {
+        return (
+          '<table class="rt kv"><tbody>' +
+          pairs
+            .map(([k, v]) => "<tr><th>" + k + "</th><td>" + v + "</td></tr>")
+            .join("") +
+          "</tbody></table>"
+        );
+      }
+
+      // c = { from, to, all, prev }. all = figures up to the end of the period; prev = the period before it.
+      function pairGrid(pairs) {
+        let rows = "";
+        for (let i = 0; i < pairs.length; i += 2) {
+          const a = pairs[i],
+            b = pairs[i + 1];
+          rows +=
+            "<tr><th>" +
+            a[0] +
+            "</th><td>" +
+            a[1] +
+            "</td>" +
+            (b
+              ? "<th>" + b[0] + "</th><td>" + b[1] + "</td>"
+              : "<th></th><td></td>") +
+            "</tr>";
+        }
+        return '<table class="rt rp-info"><tbody>' + rows + "</tbody></table>";
+      }
+      // General report: one A4 page. Header and student facts, one summary card (four tiles), short totals, juz map, footer.
+      function reportGeneral(s, m, teacher, c) {
+        const all = c.all;
+        const period = c.from
+          ? c.from + " — " + c.to
+          : "من بداية التسجيل حتى تاريخ التقرير";
+        const info = pairGrid([
+          ["اسم الطالب", esc(s.name)],
+          ["المستوى", esc(s.level || "—")],
+          ["اتجاه الحفظ", DIR_LABEL[m.dir]],
+          ["فترة التقرير", esc(period)],
+        ]);
+        const totals = keyRows([
+          [
+            "الأجزاء المكتملة",
+            all.juzDone +
+              " من 30" +
+              (all.juzPart
+                ? "، بدأ في " +
+                  (all.juzPart === 1 ? "جزء واحد" : all.juzPart + " أجزاء")
+                : ""),
+          ],
+          ["السور المكتملة", all.surahsDone + " من 114"],
+          ["الوضع العام", esc(statusOf(m))],
+        ]);
+        return (
+          '<article class="rep rp">' +
+          reportHead("تقرير عام", teacher) +
+          info +
+          summaryCard(s, m, all, c, true) +
+          section(1, "الإنجاز الكلي", totals) +
+          section(2, "الأجزاء الثلاثون", juzGrid(all)) +
+          reportFoot(s) +
           "</article>"
         );
       }
 
-      function reportDetailed(s, m, teacher) {
-        const t = esc(teacher || "—");
-        const period = m.sess.length
-          ? m.sess[0].date + " — " + m.sess[m.sess.length - 1].date
-          : "—";
-        const meta = [
+      function reportDetailed(s, m, teacher, c) {
+        const all = c.all,
+          desc = dirOf(s) === "desc";
+        const period = c.from
+          ? c.from + " — " + c.to
+          : m.sess.length
+            ? m.sess[0].date + " — " + m.sess[m.sess.length - 1].date
+            : "—";
+        const info = infoGrid([
           ["اسم الطالب", esc(s.name)],
-          ["ولي الأمر", esc(s.guardian || "—")],
           ["المستوى", esc(s.level || "—")],
-          ["تاريخ الالتحاق", esc(s.startDate || "—")],
           ["اتجاه الحفظ", DIR_LABEL[m.dir]],
           ["فترة التقرير", esc(period)],
-          ["المعلم", t],
-          ["رقم التقرير", reportNo(s)],
-        ]
-          .map(([k, v]) => "<div><span>" + k + "</span><b>" + v + "</b></div>")
-          .join("");
-
-        const sessedAtt = m.attendedCount;
-        const indicators = [
-          ["عدد الجلسات المسجلة", m.n],
-          ["الجلسات المحضورة (حاضر ومتأخر)", sessedAtt],
-          ["نسبة الحضور", m.attended.toFixed(1) + "%"],
-          ["الآيات المحفوظة (دون تكرار)", m.memorized],
-          ["نسبة الإنجاز من القرآن الكريم", m.pct.toFixed(2) + "%"],
-          ["الأجزاء المكتملة / الجزئية", m.juzDone + " / " + m.juzPart],
+          ["تاريخ الالتحاق", esc(s.startDate || "—")],
+        ]);
+        const indicators = keyRows([
+          ["جلسات مسجلة في الفترة", m.n],
           [
-            "متوسط الحفظ الجديد للجلسة الحاضرة",
-            sessedAtt ? (m.memTotal / sessedAtt).toFixed(1) + " آية" : "—",
+            "متأخر / غائب / عذر",
+            m.cnt.late + " / " + m.cnt.absent + " / " + m.cnt.excuse,
           ],
-          ["إجمالي آيات المراجعة", m.reviewTotal],
+          ["أيام لم تُعقد فيها الحلقة (لا تُحتسب على الطالب)", m.cnt.closed],
           [
-            "متوسط المراجعة للجلسة الحاضرة",
-            sessedAtt ? (m.reviewTotal / sessedAtt).toFixed(1) + " آية" : "—",
+            "الأجزاء المكتملة / التي بدأ فيها",
+            all.juzDone + " / " + all.juzPart,
           ],
-        ]
-          .map(
-            ([k, v]) => "<tr><td>" + k + "</td><td><b>" + v + "</b></td></tr>",
-          )
-          .join("");
-
-        const juzRows = m.juz
+          ["السور المكتملة", all.surahsDone + " من 114"],
+        ]);
+        const mark = memMark(s, c.to);
+        const juzRows = all.juz
           .map((j) => {
             const st =
-              j.got === 0 ? "لم يبدأ" : j.got === j.size ? "مكتمل" : "جزئي";
+              j.status === "none"
+                ? "لم يبدأ"
+                : j.status === "done"
+                  ? "مكتمل"
+                  : "بدأ فيه";
             return (
               "<tr><td>" +
               j.n +
               "</td><td>" +
-              j.got +
-              " من " +
-              j.size +
-              "</td><td>" +
-              j.pct.toFixed(0) +
-              "%</td><td>" +
               st +
+              "</td><td>" +
+              esc(juzSpan(mark, j.n - 1, desc) || "—") +
               "</td></tr>"
             );
           })
           .join("");
-
-        const surahRows = m.surahRows
+        const surahRows = all.surahRows
           .map(
             (r) =>
               "<tr><td>" +
               r.s +
               "</td><td>" +
               esc(r.name) +
-              "</td><td>" +
-              r.got +
-              " من " +
-              r.total +
               "</td><td>" +
               (r.got === r.total ? "مكتملة" : "جزئية") +
               "</td><td>" +
@@ -2081,41 +2967,17 @@
               "</td></tr>",
           )
           .join("");
-
-        const gradeRows =
-          Object.keys(GRADE)
-            .map(
-              (g) =>
-                "<tr><td>" +
-                GRADE[g] +
-                "</td><td>" +
-                m.memDist.cnt[g] +
-                "</td><td>" +
-                m.memDist.pct[g].toFixed(0) +
-                "%</td><td>" +
-                m.revDist.cnt[g] +
-                "</td><td>" +
-                m.revDist.pct[g].toFixed(0) +
-                "%</td></tr>",
-            )
-            .join("") +
-          '<tr class="tot"><td>المجموع</td><td>' +
-          m.memDist.rows +
-          "</td><td>100%</td><td>" +
-          m.revDist.rows +
-          "</td><td>" +
-          (m.revDist.rows ? "100%" : "—") +
-          "</td></tr>";
-
         const att = {};
-        m.sess.forEach((x) => {
-          const k = x.date.slice(0, 7);
-          att[k] = att[k] || { t: 0, p: 0, a: 0, e: 0 };
-          att[k].t++;
-          if (x.att === "present" || x.att === "late") att[k].p++;
-          if (x.att === "absent") att[k].a++;
-          if (x.att === "excuse") att[k].e++;
-        });
+        m.sess
+          .filter((x) => x.att !== "closed")
+          .forEach((x) => {
+            const k = x.date.slice(0, 7);
+            att[k] = att[k] || { t: 0, p: 0, a: 0, e: 0 };
+            att[k].t++;
+            if (x.att === "present" || x.att === "late") att[k].p++;
+            if (x.att === "absent") att[k].a++;
+            if (x.att === "excuse") att[k].e++;
+          });
         const monthRows = Object.keys(att)
           .map(
             (k) =>
@@ -2129,12 +2991,9 @@
               att[k].a +
               "</td><td>" +
               att[k].e +
-              "</td><td>" +
-              ((att[k].p / att[k].t) * 100).toFixed(0) +
-              "%</td></tr>",
+              "</td></tr>",
           )
           .join("");
-
         const sessRows = m.sess
           .map(
             (x, i) =>
@@ -2146,149 +3005,262 @@
               ATT[x.att] +
               "</td>" +
               "<td>" +
-              (validRange(x.mem) ? esc(rangeText(x.mem, true)) : "—") +
-              "</td><td>" +
-              (validRange(x.mem) ? rangeCount(x.mem) : "—") +
+              (validRange(x.mem) ? esc(spanText(rspan(x.mem), desc)) : "—") +
               "</td><td>" +
               (x.memGrade ? GRADE[x.memGrade] : "—") +
               "</td>" +
               "<td>" +
-              (validRange(x.rev) ? esc(rangeText(x.rev, true)) : "—") +
-              "</td><td>" +
-              (validRange(x.rev) ? rangeCount(x.rev) : "—") +
+              (validRange(x.rev) ? esc(spanText(rspan(x.rev), desc)) : "—") +
               "</td><td>" +
               (x.revGrade ? GRADE[x.revGrade] : "—") +
               "</td></tr>",
           )
           .join("");
-
         const notes = m.sess
           .filter((x) => x.note)
           .map(
             (x) => "<li><b>" + esc(x.date) + ":</b> " + esc(x.note) + "</li>",
           )
           .join("");
-        const recs = recommendations(m)
+        const recs = recommendations(s, m, c.to)
           .map((r) => "<li>" + esc(r) + "</li>")
           .join("");
+        const due = dueReviews(s);
         const table = (head, rows) =>
-          '<div class="tw"><table><thead><tr>' +
+          '<div class="tw"><table class="rt"><thead><tr>' +
           head.map((h) => "<th>" + h + "</th>").join("") +
           "</tr></thead><tbody>" +
           rows +
           "</tbody></table></div>";
-
+        const rangeLists =
+          "<h3>" +
+          (c.from ? "الحفظ في الفترة" : "الحفظ حتى الآن") +
+          "</h3>" +
+          ul(rangesList(s, "mem", c.from, c.to)) +
+          "<h3>" +
+          (c.from ? "المراجعة في الفترة" : "المراجعة حتى الآن") +
+          "</h3>" +
+          ul(rangesList(s, "rev", c.from, c.to));
+        const secs = [
+          [
+            "الملخص",
+            "<p>" +
+              esc(plainSummary(s, m, all, c)) +
+              " " +
+              esc(goalSentence(s, c.to)) +
+              "</p>",
+          ],
+          ["الهدف الأسبوعي", goalBox(s, all, c.to)],
+          ["المؤشرات", indicators],
+          ["النطاقات المحفوظة والمراجعة", rangeLists],
+          [
+            "تقدم الأجزاء",
+            table(["الجزء", "الحالة", "المحفوظ منه (من – إلى)"], juzRows),
+          ],
+          [
+            "السور المحفوظة",
+            (all.surahRows.length
+              ? table(
+                  ["#", "السورة", "الحالة", "الجزء", "أول تسجيل"],
+                  surahRows,
+                )
+              : '<p class="muted">لا توجد سور مسجلة بعد.</p>') +
+              '<p class="fine">مرتبة وفق اتجاه الحفظ: ' +
+              DIR_LABEL[m.dir] +
+              ".</p>",
+          ],
+          [
+            "مراجعة مستحقة",
+            '<p class="fine">سور لم تُراجع منذ أكثر من ' +
+              DUE_DAYS +
+              " يوماً، حتى تاريخ إصدار التقرير.</p>" +
+              (due.length
+                ? '<div class="due">' +
+                  due.map((d) => "<span>" + esc(d.name) + "</span>").join("") +
+                  "</div>"
+                : '<p class="muted">لا توجد سور مستحقة للمراجعة.</p>'),
+          ],
+          [
+            "التقديرات والحضور",
+            gradeTable(m) +
+              (monthRows
+                ? "<h3>الحضور الشهري</h3>" +
+                  table(["الشهر", "الجلسات", "حضر", "غاب", "عذر"], monthRows)
+                : ""),
+          ],
+          repHideLog
+            ? null
+            : [
+                "سجل الجلسات",
+                sessRows
+                  ? table(
+                      [
+                        "#",
+                        "التاريخ",
+                        "الحضور",
+                        "الحفظ (من – إلى)",
+                        "التقدير",
+                        "المراجعة (من – إلى)",
+                        "التقدير",
+                      ],
+                      sessRows,
+                    )
+                  : '<p class="muted">لا توجد جلسات.</p>',
+              ],
+          notes
+            ? ["ملاحظات المعلم", '<ul class="notes">' + notes + "</ul>"]
+            : null,
+          ["التوصيات", '<ul class="recs">' + recs + "</ul>"],
+        ].filter(Boolean);
         return (
-          '<article class="rep d">' +
-          '<header class="d-head"><div class="d-brand"><span>تقرير متابعة حفظ القرآن الكريم</span><em>تقرير تفصيلي</em></div>' +
-          "<h1>" +
-          esc(s.name) +
-          "</h1>" +
-          '<div class="meta-grid">' +
-          meta +
-          "</div></header>" +
-          "<section><h2><i>1</i>الملخص التنفيذي</h2><p>" +
-          esc(execSummary(m)) +
-          "</p></section>" +
-          "<section><h2><i>2</i>مؤشرات الأداء</h2>" +
-          table(["المؤشر", "القيمة"], indicators) +
-          "</section>" +
-          "<section><h2><i>3</i>تقدم الأجزاء</h2>" +
-          table(["الجزء", "الآيات المحفوظة", "النسبة", "الحالة"], juzRows) +
-          "</section>" +
-          "<section><h2><i>4</i>السور المحفوظة</h2>" +
-          (m.surahRows.length
-            ? table(
-                ["#", "السورة", "المحفوظ", "الحالة", "الجزء", "أول تسجيل"],
-                surahRows,
-              )
-            : '<p class="muted">لا توجد سور مسجلة بعد.</p>') +
-          '<p class="fine">مرتبة وفق اتجاه الحفظ: ' +
-          DIR_LABEL[m.dir] +
-          ".</p></section>" +
-          "<section><h2><i>5</i>توزيع التقديرات والحضور</h2>" +
-          table(
-            [
-              "التقدير",
-              "عدد الحفظ",
-              "نسبة الحفظ",
-              "عدد المراجعة",
-              "نسبة المراجعة",
-            ],
-            gradeRows,
-          ) +
-          (monthRows
-            ? "<h3>الحضور الشهري</h3>" +
-              table(
-                [
-                  "الشهر",
-                  "الجلسات",
-                  "حاضر/متأخر",
-                  "غائب",
-                  "عذر",
-                  "نسبة الحضور",
-                ],
-                monthRows,
-              )
-            : "") +
-          '<p class="fine">توزيع الحضور الكلي: حاضر ' +
-          m.attPct.present.toFixed(0) +
-          "% · متأخر " +
-          m.attPct.late.toFixed(0) +
-          "% · غائب " +
-          m.attPct.absent.toFixed(0) +
-          "% · عذر " +
-          m.attPct.excuse.toFixed(0) +
-          "%.</p></section>" +
-          "<section><h2><i>6</i>سجل الجلسات</h2>" +
-          (sessRows
-            ? table(
-                [
-                  "#",
-                  "التاريخ",
-                  "الحضور",
-                  "نطاق الحفظ",
-                  "عدد",
-                  "التقدير",
-                  "نطاق المراجعة",
-                  "عدد",
-                  "التقدير",
-                ],
-                sessRows,
-              )
-            : '<p class="muted">لا توجد جلسات.</p>') +
-          "</section>" +
-          (notes
-            ? '<section><h2><i>7</i>ملاحظات المعلم</h2><ul class="notes">' +
-              notes +
-              "</ul></section>"
-            : "") +
-          "<section><h2><i>" +
-          (notes ? "8" : "7") +
-          '</i>التوصيات</h2><ul class="recs">' +
-          recs +
-          "</ul></section>" +
-          '<div class="sign"><div><span>توقيع المعلم</span><div class="line"></div><b>' +
-          t +
-          '</b></div><div><span>توقيع ولي الأمر</span><div class="line"></div><b>' +
-          esc(s.guardian || "") +
+          '<article class="rep rp">' +
+          reportHead("تقرير تفصيلي", teacher) +
+          info +
+          summaryCard(s, m, all, c, false) +
+          secs.map(([title, body], i) => section(i + 1, title, body)).join("") +
+          '<div class="sign one"><div><span>توقيع المعلم</span><div class="line"></div><b>' +
+          esc(teacher || "") +
           "</b></div></div>" +
-          '<footer class="d-foot"><span>تاريخ الإصدار: ' +
-          esc(today()) +
-          "</span><span>" +
-          esc(reportNo(s)) +
-          "</span></footer>" +
+          reportFoot(s) +
+          "</article>"
+        );
+      }
+      function ul(items) {
+        return items.length
+          ? "<ul>" +
+              items.map((x) => "<li>" + esc(x) + "</li>").join("") +
+              "</ul>"
+          : '<p class="muted">لا يوجد.</p>';
+      }
+
+      // Group report: one table for all students, with each student's reached position, ranges and weekly goal.
+      function reportGroup(list, teacher, c) {
+        const e = weekEnd(c.to);
+        const rows = list.map((s) => ({
+          s,
+          all: summarize(s, "", e),
+          m: summarize(s, c.from, e),
+          g: weekGoal(s, e),
+        }));
+        rows.sort(
+          (a, b) =>
+            b.all.memorized - a.all.memorized ||
+            a.s.name.localeCompare(b.s.name, "ar"),
+        );
+        const period = c.from
+          ? c.from + " — " + e
+          : "من بداية التسجيل حتى تاريخ التقرير";
+        const withPlan = rows.filter((r) => r.g && r.g.state !== "closed");
+        const cntState = (st) =>
+          rows.filter((r) => r.g && r.g.state === st).length;
+        const short = {
+          done: "أتم الهدف",
+          prog: "قيد الإنجاز",
+          late: "متأخر",
+          closed: "لم تُعقد",
+        };
+        const body = rows
+          .map((r, i) => {
+            const g = r.g;
+            const goalCell = !g
+              ? "—"
+              : '<span class="gpill st-' +
+                g.state +
+                '">' +
+                (g.state === "closed"
+                  ? short.closed
+                  : Math.min(g.pct, 100) + "% · " + short[g.state]) +
+                "</span>";
+            return (
+              "<tr><td>" +
+              (i + 1) +
+              "</td><td>" +
+              esc(r.s.name) +
+              '<br><small class="muted">' +
+              esc(r.s.level || "—") +
+              "</small></td>" +
+              "<td>" +
+              esc(reachText(r.all)) +
+              "</td>" +
+              "<td>" +
+              esc(overallSpan(r.s, "mem", c.from, e) || "لا يوجد") +
+              "</td>" +
+              "<td>" +
+              esc(overallSpan(r.s, "rev", c.from, e) || "لا يوجد") +
+              "</td>" +
+              "<td>" +
+              r.all.juzDone +
+              "</td><td>" +
+              r.all.surahsDone +
+              "</td>" +
+              "<td>" +
+              r.m.attendedCount +
+              " من " +
+              r.m.n +
+              "</td>" +
+              "<td>" +
+              goalCell +
+              "</td><td>" +
+              esc(statusOf(r.m)) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+        return (
+          '<article class="rep rp">' +
+          reportHead("تقرير جماعي", teacher) +
+          pairGrid([
+            ["عدد الطلاب", rows.length],
+            ["فترة التقرير", esc(period)],
+            ["الأسبوع المقيس للأهداف", esc(dayShift(e, -6) + " — " + e)],
+            ["الطلاب الذين لديهم هدف", withPlan.length],
+            [
+              "أتموا الهدف الأسبوعي",
+              cntState("done") + " من " + withPlan.length,
+            ],
+            [
+              "قيد الإنجاز / متأخرون",
+              cntState("prog") + " / " + cntState("late"),
+            ],
+          ]) +
+          section(
+            1,
+            "جدول الطلاب",
+            '<div class="tw"><table class="rt gt"><thead><tr><th>#</th><th>الطالب</th><th>وصل الحفظ إلى</th><th>الحفظ في الفترة (من – إلى)</th><th>المراجعة في الفترة (من – إلى)</th><th>الأجزاء المكتملة</th><th>السور المكتملة</th><th>الحضور</th><th>الهدف الأسبوعي</th><th>الوضع</th></tr></thead><tbody>' +
+              body +
+              "</tbody></table></div>",
+          ) +
+          reportFoot({ id: "" }) +
           "</article>"
         );
       }
 
-      function renderReport(list, type, teacher) {
+      // type: 'general' | 'detailed' | 'group'. from / to: optional ISO dates for the period.
+      function renderReport(list, type, teacher, from, to) {
+        const end = to || (from ? today() : "");
+        if (type === "group")
+          return reportGroup(list, teacher, { from: from || "", to: end });
         return list
           .map((s) => {
-            const m = summarize(s);
+            const c = { from: from || "", to: end, all: null, prev: null };
+            const m = summarize(s, c.from, c.to);
+            c.all = c.from ? summarize(s, "", c.to) : m;
+            if (c.from) {
+              const len =
+                Math.round(
+                  (new Date(c.to + "T00:00:00") -
+                    new Date(c.from + "T00:00:00")) /
+                    86400000,
+                ) + 1;
+              c.prev = summarize(
+                s,
+                dayShift(c.from, -len),
+                dayShift(c.from, -1),
+              );
+            }
             return type === "detailed"
-              ? reportDetailed(s, m, teacher)
-              : reportGeneral(s, m, teacher);
+              ? reportDetailed(s, m, teacher, c)
+              : reportGeneral(s, m, teacher, c);
           })
           .join("");
       }
@@ -2297,7 +3269,10 @@
       function stu(s) {
         const m = summarize(s);
         const alerts = [];
-        const last3 = [...m.sess].reverse().slice(0, 3);
+        const last3 = [...m.sess]
+          .filter((x) => x.att !== "closed")
+          .reverse()
+          .slice(0, 3);
         if (last3.length === 3 && last3.every((x) => x.att === "absent"))
           alerts.push("غاب ثلاث مرات متتالية");
         if (m.sess.length && daysAgo(m.sess[m.sess.length - 1].date) > 14)
@@ -2319,7 +3294,8 @@
           age: f.age.value,
           level: f.level.value.trim(),
           order: f.order.value === "desc" ? "desc" : "asc",
-          guardian: f.guardian.value.trim(),
+          plan: readPlan(f),
+          tags: parseTags(f.tags.value),
           startDate: f.startDate.value,
           sessions: [],
         };
@@ -2378,28 +3354,56 @@
         );
       }
 
+      // The session of this student on a given date, other than the one being edited.
+      function sessionOn(s, date) {
+        return (
+          s.sessions.find((x) => x.date === date && x.id !== editing) || null
+        );
+      }
+      function dupHtml(dup, date) {
+        return (
+          '<div class="alert">توجد جلسة مسجلة لهذا الطالب بتاريخ ' +
+          esc(date) +
+          " (" +
+          ATT[dup.att] +
+          "). لا يُسجَّل تاريخ مكرر. " +
+          '<button type="button" class="small" onclick="editSession(\'' +
+          dup.id +
+          "')\">فتح الجلسة الموجودة للتعديل</button></div>"
+        );
+      }
+      function checkDup(input) {
+        const s = cur(),
+          box = document.getElementById("dup-msg");
+        if (!s || !box) return;
+        const dup = sessionOn(s, input.value);
+        box.innerHTML = dup ? dupHtml(dup, input.value) : "";
+      }
       function addSession(e) {
         e.preventDefault();
         const s = cur();
         if (!s) return;
         const f = e.target;
         const num = (n) => parseInt(n) || 0;
-        const mem = f.msS.value
-          ? {
-              fs: num(f.msS.value),
-              fa: num(f.maS.value),
-              ts: num(f.msE.value),
-              ta: endAyah(f, "msE", "maE", "mEnd"),
-            }
-          : null;
-        const rev = f.rvS.value
-          ? {
-              fs: num(f.rvS.value),
-              fa: num(f.raS.value),
-              ts: num(f.rvE.value),
-              ta: endAyah(f, "rvE", "raE", "rEnd"),
-            }
-          : null;
+        const closedDay = f.att.value === "closed";
+        const mem =
+          !closedDay && f.msS.value
+            ? {
+                fs: num(f.msS.value),
+                fa: num(f.maS.value),
+                ts: num(f.msE.value),
+                ta: endAyah(f, "msE", "maE", "mEnd"),
+              }
+            : null;
+        const rev =
+          !closedDay && f.rvS.value
+            ? {
+                fs: num(f.rvS.value),
+                fa: num(f.raS.value),
+                ts: num(f.rvE.value),
+                ta: endAyah(f, "rvE", "raE", "rEnd"),
+              }
+            : null;
         if (mem && !validRange(mem)) {
           toast("راجع آيات الحفظ: الآية غير صحيحة أو النهاية قبل البداية");
           return;
@@ -2417,6 +3421,13 @@
           revGrade: f.revGrade.value,
           note: f.note.value.trim(),
         };
+        const dup = sessionOn(s, rec.date);
+        if (dup) {
+          const box = document.getElementById("dup-msg");
+          if (box) box.innerHTML = dupHtml(dup, rec.date);
+          toast("لم تُحفظ: التاريخ مسجل مسبقاً لهذا الطالب");
+          return;
+        }
         if (editing) {
           const i = s.sessions.findIndex((x) => x.id === editing);
           if (i >= 0) s.sessions[i] = { id: editing, ...rec };
@@ -2455,21 +3466,53 @@
           age: f.age.value,
           level: f.level.value.trim(),
           order: f.order.value === "desc" ? "desc" : "asc",
+          plan: readPlan(f),
+          tags: parseTags(f.tags.value),
           startDate: f.startDate.value,
-          guardian: f.guardian.value.trim(),
         });
         saveStudent(s);
         render();
         toast("تم حفظ بيانات الطالب");
       }
 
+      let undoTimer = null;
+      function showUndo(msg, fn) {
+        let bar = document.getElementById("undo-bar");
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.id = "undo-bar";
+          bar.className = "undo-bar";
+          bar.setAttribute("role", "status");
+          document.body.appendChild(bar);
+        }
+        bar.innerHTML = '<span></span><button type="button">تراجع</button>';
+        bar.firstChild.textContent = msg;
+        bar.lastChild.onclick = () => {
+          bar.classList.remove("show");
+          fn();
+        };
+        bar.classList.add("show");
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(() => bar.classList.remove("show"), 6000);
+      }
       function delSession(id) {
         const s = cur();
         if (!s) return;
+        const idx = s.sessions.findIndex((x) => x.id === id);
+        if (idx < 0) return;
+        const gone = s.sessions[idx];
         if (editing === id) editing = null;
-        s.sessions = s.sessions.filter((x) => x.id !== id);
+        s.sessions.splice(idx, 1);
         saveStudent(s);
         render();
+        showUndo("تم حذف الجلسة", () => {
+          const t = cur();
+          if (!t) return;
+          t.sessions.splice(Math.min(idx, t.sessions.length), 0, gone);
+          saveStudent(t);
+          render();
+          toast("تمت استعادة الجلسة");
+        });
       }
       function delStudent(btn) {
         if (btn.dataset.armed !== "1") {
@@ -2512,65 +3555,223 @@
         }
       }
 
-      function homeView() {
-        const tiles = data.students
+      let hq = "",
+        hsort = "name",
+        htag = "";
+      let repFrom = "",
+        repTo = "";
+      let sugUnit = "half";
+      let sessFilter = "all",
+        sessQ = "";
+      let syncMeta = {},
+        foldState = new Set();
+      let repHideLog = false;
+
+      function parseTags(v) {
+        return String(v || "")
+          .split(/[،,]/)
+          .map((t) => t.trim())
+          .filter(Boolean)
+          .slice(0, 8);
+      }
+      // Weekly plan from the form: a number of units, optionally with a goal ("حتى سورة ... آية ...").
+      function readPlan(f) {
+        const count = parseFloat(f.planCount.value) || 0;
+        const ts = parseInt(f.planS.value) || 0;
+        if (!count) return null;
+        return {
+          unit: f.planUnit.value,
+          count,
+          ts,
+          ta: ts ? parseInt(f.planA.value) || ayatOf(ts) : 0,
+        };
+      }
+      function planFields(p, pre) {
+        p = p || {};
+        const unit = p.unit || "half";
+        return (
+          '<div><label for="' +
+          pre +
+          'unit">وحدة الهدف الأسبوعي</label><select id="' +
+          pre +
+          'unit" name="planUnit">' +
+          [
+            ["juz", "جزء"],
+            ["half", "نصف جزء"],
+            ["quarter", "ربع جزء"],
+          ]
+            .map(
+              ([v, l]) =>
+                '<option value="' +
+                v +
+                '"' +
+                (unit === v ? " selected" : "") +
+                ">" +
+                l +
+                "</option>",
+            )
+            .join("") +
+          "</select></div>" +
+          '<div><label for="' +
+          pre +
+          'count">عدد الوحدات في الأسبوع</label><input id="' +
+          pre +
+          'count" name="planCount" type="number" min="0" step="0.5" inputmode="decimal" value="' +
+          (p.count || "") +
+          '"></div>' +
+          '<div><label for="' +
+          pre +
+          'gs">يُحفظ حتى سورة (اختياري)</label><select id="' +
+          pre +
+          'gs" name="planS">' +
+          surahOpts(p.ts) +
+          "</select></div>" +
+          '<div><label for="' +
+          pre +
+          'ga">الآية (اختياري)</label><input id="' +
+          pre +
+          'ga" name="planA" type="number" min="1" inputmode="numeric" value="' +
+          (p.ta || "") +
+          '"></div>'
+        );
+      }
+
+      function visibleStudents() {
+        const q = hq.trim().toLowerCase();
+        const list = data.students.filter(
+          (s) =>
+            (!q || s.name.toLowerCase().includes(q)) &&
+            (!htag || (s.tags || []).includes(htag)),
+        );
+        if (hsort === "pct") {
+          const p = new Map(list.map((s) => [s.id, summarize(s).memorized]));
+          list.sort((a, b) => p.get(b.id) - p.get(a.id));
+        } else list.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+        return list;
+      }
+      function tilesHtml(list) {
+        if (!list.length)
+          return '<p class="muted" style="text-align:center;grid-column:1/-1">لا يوجد طلاب مطابقون للبحث أو الوسم.</p>';
+        return list
           .map((s) => {
             const { m, alerts } = stu(s);
+            const due = dueReviews(s).length;
+            const g = weekGoal(s);
+            const short = {
+              done: "أتم الهدف",
+              prog: "قيد الإنجاز",
+              late: "متأخر عن الهدف",
+              closed: "لم تُعقد الحلقة",
+            };
+            const pos =
+              m.frontier >= 0 ? posText(m.frontier) : "لم يبدأ الحفظ بعد";
+            const pill = g
+              ? '<span class="gpill st-' +
+                g.state +
+                '">' +
+                short[g.state] +
+                "</span>"
+              : '<span class="muted">بدون خطة أسبوعية</span>';
+            const warn = alerts[0] || (due ? due + " سورة تحتاج مراجعة" : "");
             return (
               '<button type="button" class="pcard" onclick="openStudent(\'' +
               s.id +
-              "')\"><b>" +
+              "')\">" +
+              "<b>" +
               esc(s.name) +
-              '</b><span class="muted">' +
-              esc(s.level || "بدون مستوى") +
+              "</b>" +
+              '<span class="muted">' +
+              esc(
+                [s.level, dirOf(s) === "desc" ? "تنازلي" : ""]
+                  .filter(Boolean)
+                  .join(" · ") || "بدون مستوى",
+              ) +
               "</span>" +
-              '<span class="big" data-count="' +
-              m.pct.toFixed(1) +
-              '" data-dec="1" data-suffix="%">0%</span><span class="muted">' +
-              m.memorized +
-              " آية محفوظة</span>" +
+              '<span class="tpos">وصل إلى: ' +
+              esc(pos) +
+              "</span>" +
+              pill +
               '<div class="bar"><i data-w="' +
               Math.min(100, m.pct).toFixed(1) +
               '"></i></div>' +
-              (alerts.length
-                ? '<span style="color:var(--warn);font-weight:800;margin-top:6px">' +
-                  alerts[0] +
+              (warn
+                ? '<span class="twarn">' +
+                  (alerts[0] ? alerts[0] : esc(warn)) +
                   "</span>"
                 : "") +
               "</button>"
             );
           })
           .join("");
-        return (
-          '<div class="people">' +
-          tiles +
-          "</div>" +
-          '<div class="card" style="margin-top:14px"><details' +
-          (data.students.length ? "" : " open") +
-          "><summary>+ إضافة طالب</summary>" +
-          '<form onsubmit="addStudent(event)" style="margin-top:12px"><div class="grid">' +
-          '<div><label for="n-name">الاسم</label><input id="n-name" name="name" required></div>' +
-          '<div><label for="n-age">العمر</label><input id="n-age" name="age" type="number" inputmode="numeric"></div>' +
-          '<div><label for="n-level">المستوى</label><input id="n-level" name="level" placeholder="مثال: جزء عم"></div>' +
-          '<div><label for="n-order">اتجاه الحفظ</label><select id="n-order" name="order">' +
-          orderOpts("asc") +
-          "</select></div>" +
-          '<div><label for="n-start">تاريخ الالتحاق</label><input id="n-start" name="startDate" type="date" value="' +
-          today() +
-          '"></div>' +
-          '<div style="grid-column:1/-1"><label for="n-guardian">ولي الأمر (اختياري)</label><input id="n-guardian" name="guardian"></div>' +
-          '</div><div style="margin-top:12px"><button type="submit">إضافة</button></div></form></details></div>' +
-          (data.students.length
-            ? '<div class="card" style="margin-top:14px"><details><summary>نقل البيانات إلى اسم مستخدم</summary>' +
-              '<p class="muted">تُنسخ الطلاب والجلسات إلى حساب جديد يدخل باسم المستخدم. حسابك الحالي يبقى كما هو ولا يُحذف منه شيء.</p>' +
-              '<div class="grid"><div><label for="mv-user">اسم المستخدم الجديد</label><input id="mv-user" dir="ltr" autocomplete="off"></div>' +
-              '<div><label for="mv-pass">كلمة مرور الحساب الجديد</label><input id="mv-pass" type="password" autocomplete="new-password"></div></div>' +
-              '<button type="button" style="margin-top:12px" onclick="moveToUsername()">نسخ البيانات</button></details></div>'
-            : "") +
-          (data.students.length
-            ? ""
-            : '<p class="muted" style="text-align:center">أضف أول طالب لتبدأ تسجيل الجلسات.</p>')
-        );
+      }
+      // Typing refreshes only the tiles, so the search box keeps its focus.
+      function filterHome() {
+        const el = document.getElementById("tiles");
+        if (el) {
+          el.innerHTML = tilesHtml(visibleStudents());
+          afterRender();
+        }
+      }
+      function focusAdd() {
+        const el = document.getElementById("n-name");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.focus();
+        }
+      }
+      function setTag(el) {
+        htag = htag === el.dataset.tag ? "" : el.dataset.tag;
+        render();
+      }
+      function setSort(v) {
+        hsort = v;
+        render();
+      }
+
+      function exportBackup() {
+        const payload = {
+          app: "halaqati",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          teacher: data.teacher || "",
+          students: data.students,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {
+          type: "application/json",
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "halaqati-" + today() + ".json";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(a.href);
+          a.remove();
+        }, 1000);
+        toast("تم تجهيز النسخة الاحتياطية");
+      }
+      async function importBackup(input) {
+        const file = input.files && input.files[0];
+        input.value = "";
+        if (!file) return;
+        if (!me) {
+          toast("سجّل الدخول أولاً");
+          return;
+        }
+        try {
+          const obj = JSON.parse(await file.text());
+          if (obj.app !== "halaqati" || !Array.isArray(obj.students)) {
+            toast("هذا الملف ليس نسخة من حلقتي");
+            return;
+          }
+          const list = obj.students.filter((s) => s && s.id && s.name);
+          await Promise.all(list.map((s) => HDB.saveStudent(me, s)));
+          if (obj.teacher && !data.teacher)
+            await HDB.saveProfile(me, { teacher: obj.teacher });
+          toast("تمت استعادة " + list.length + " طالب");
+        } catch (e) {
+          toast("تعذّرت قراءة الملف أو استعادته");
+        }
       }
 
       function orderOpts(sel) {
@@ -2619,6 +3820,290 @@
           .join("");
       }
 
+      // The next portion to memorize, in the student's direction, up to the next unit boundary.
+      function suggestNext(s, unit) {
+        const m = summarize(s);
+        const starts = unitStarts(unit);
+        let from, to;
+        if (dirOf(s) === "asc") {
+          const p = m.frontier < 0 ? 0 : m.frontier + 1;
+          if (p >= TOTAL) return null;
+          let next = TOTAL;
+          for (const b of starts)
+            if (b > p) {
+              next = b;
+              break;
+            }
+          from = p;
+          to = next - 1;
+        } else {
+          const p = m.frontier < 0 ? TOTAL - 1 : m.frontier - 1;
+          if (p < 0) return null;
+          let hs = 0;
+          for (const b of starts) if (b <= p) hs = b;
+          from = p;
+          to = hs;
+        }
+        const A = refOf(from),
+          B = refOf(to);
+        return { fs: A.s, fa: A.a, ts: B.s, ta: B.a, start: from };
+      }
+      // Review suggestion. It starts at the first memorized ayah, in the student's direction, that has not been
+      // reviewed yet (if all were reviewed, the one reviewed longest ago). It runs to the next unit boundary,
+      // but stops at the last surah that was memorized completely.
+      function suggestReview(s, unit) {
+        const m = summarize(s);
+        if (m.frontier < 0) return null;
+        const desc = dirOf(s) === "desc";
+        const memMark = new Uint8Array(TOTAL);
+        const lastRev = new Array(TOTAL).fill("");
+        s.sessions.forEach((x) => {
+          if (validRange(x.mem)) {
+            const [lo, hi] = rspan(x.mem);
+            for (let g = lo; g <= hi; g++) memMark[g] = 1;
+          }
+          if (validRange(x.rev)) {
+            const [lo, hi] = rspan(x.rev);
+            for (let g = lo; g <= hi; g++)
+              if (x.date > lastRev[g]) lastRev[g] = x.date;
+          }
+        });
+        const at = (i) => (desc ? TOTAL - 1 - i : i);
+        let first = -1,
+          oldest = null;
+        for (let i = 0; i < TOTAL; i++) {
+          const g = at(i);
+          if (!memMark[g]) continue;
+          if (!lastRev[g]) {
+            first = g;
+            break;
+          }
+          if (oldest === null || lastRev[g] < lastRev[oldest]) oldest = g;
+        }
+        if (first < 0) first = oldest;
+        if (first === null || first < 0) return null;
+
+        const starts = unitStarts(unit);
+        let ui = 0;
+        for (let i = 0; i < starts.length; i++) if (starts[i] <= first) ui = i;
+        const unitTop = ui + 1 < starts.length ? starts[ui + 1] - 1 : TOTAL - 1;
+        const surahOf = (g) => refOf(g).s;
+        const fullySet = (k) => {
+          for (let g = OFF[k - 1]; g < OFF[k]; g++)
+            if (!memMark[g]) return false;
+          return true;
+        };
+        let from, to;
+        if (desc) {
+          let k = surahOf(first);
+          while (k > 1 && fullySet(k - 1)) k--;
+          const limit = OFF[k - 1];
+          from = first;
+          to = Math.max(starts[ui], limit);
+        } else {
+          let k = surahOf(first);
+          while (k < 114 && fullySet(k + 1)) k++;
+          const limit = OFF[k] - 1;
+          from = first;
+          to = Math.min(unitTop, limit);
+        }
+        const A = refOf(from),
+          B = refOf(to);
+        return {
+          fs: A.s,
+          fa: A.a,
+          ts: B.s,
+          ta: B.a,
+          start: Math.min(from, to),
+        };
+      }
+      function setSugUnit(u) {
+        sugUnit = u;
+        render();
+      }
+      // Fills the memorization or review fields of the session form with a suggestion.
+      function fillSuggest(kind, fs, fa, ts, ta) {
+        const k =
+          kind === "rev"
+            ? { s: "rs", a: "ra", e: "re", b: "rb", c: "rEnd", g: "rg" }
+            : { s: "ms", a: "ma", e: "me", b: "mb", c: "mEnd", g: "mg" };
+        document.getElementById(k.s).value = fs;
+        document.getElementById(k.a).value = fa;
+        document.getElementById(k.e).value = ts;
+        const cb = document.querySelector("input[name=" + k.c + "]");
+        if (cb && cb.checked) {
+          cb.checked = false;
+          endToggle(cb);
+        }
+        document.getElementById(k.b).value = ta;
+        document.getElementById(k.g).focus();
+        toast(
+          "تم تعبئة " + (kind === "rev" ? "المراجعة" : "الحفظ") + " بالمقترح",
+        );
+      }
+
+      function homeView() {
+        const tags = [
+          ...new Set(data.students.flatMap((s) => s.tags || [])),
+        ].sort();
+        const tagChips = tags.length
+          ? '<div class="chips">' +
+            tags
+              .map(
+                (t) =>
+                  '<button type="button" class="chip' +
+                  (htag === t ? " on" : "") +
+                  '" data-tag="' +
+                  esc(t) +
+                  '" onclick="setTag(this)">' +
+                  esc(t) +
+                  "</button>",
+              )
+              .join("") +
+            "</div>"
+          : "";
+        const closeBtn = data.students.length
+          ? '<button type="button" class="closeday" onclick="closeToday()">الحلقة لم تُعقد اليوم</button>'
+          : "";
+        const tools = data.students.length
+          ? '<div class="tools"><input id="hs" type="search" placeholder="ابحث باسم الطالب" value="' +
+            esc(hq) +
+            '" oninput="hq=this.value;filterHome()" aria-label="بحث باسم الطالب">' +
+            '<div class="chips"><button type="button" class="chip' +
+            (hsort === "name" ? " on" : "") +
+            '" onclick="setSort(\'name\')">بالاسم</button><button type="button" class="chip' +
+            (hsort === "pct" ? " on" : "") +
+            '" onclick="setSort(\'pct\')">بالإنجاز</button></div>' +
+            tagChips +
+            "</div>"
+          : "";
+        const addForm =
+          '<div class="card" style="margin-top:14px"><details' +
+          (data.students.length ? "" : " open") +
+          "><summary>+ إضافة طالب</summary>" +
+          '<form onsubmit="addStudent(event)" style="margin-top:12px"><div class="grid">' +
+          '<h3 class="fgroup" style="grid-column:1/-1">البيانات الأساسية</h3>' +
+          '<div><label for="n-name">الاسم</label><input id="n-name" name="name" required></div>' +
+          '<div><label for="n-age">العمر</label><input id="n-age" name="age" type="number" inputmode="numeric"></div>' +
+          '<div><label for="n-level">المستوى</label><input id="n-level" name="level" placeholder="مثال: جزء عم"></div>' +
+          '<div><label for="n-order">اتجاه الحفظ</label><select id="n-order" name="order">' +
+          orderOpts("asc") +
+          "</select></div>" +
+          '<div><label for="n-start">تاريخ الالتحاق</label><input id="n-start" name="startDate" type="date" value="' +
+          today() +
+          '"></div>' +
+          '<h3 class="fgroup" style="grid-column:1/-1">خطة الحفظ والهدف الأسبوعي</h3>' +
+          planFields(null, "n-") +
+          '<div style="grid-column:1/-1"><label for="n-tags">وسوم (مفصولة بفاصلة، اختياري)</label><input id="n-tags" name="tags" placeholder="مثال: صباحي، متقدم"></div>' +
+          '</div><div style="margin-top:12px"><button type="submit">إضافة</button></div></form></details></div>';
+        const moveCard = data.students.length
+          ? '<div class="card" style="margin-top:14px"><details><summary>نقل البيانات إلى اسم مستخدم</summary>' +
+            '<p class="muted">تُنسخ الطلاب والجلسات إلى حساب جديد يدخل باسم المستخدم. حسابك الحالي يبقى كما هو ولا يُحذف منه شيء.</p>' +
+            '<div class="grid"><div><label for="mv-user">اسم المستخدم الجديد</label><input id="mv-user" dir="ltr" autocomplete="off"></div>' +
+            '<div><label for="mv-pass">كلمة مرور الحساب الجديد</label><input id="mv-pass" type="password" autocomplete="new-password"></div></div>' +
+            '<button type="button" style="margin-top:12px" onclick="moveToUsername()">نسخ البيانات</button></details></div>'
+          : "";
+        const backupCard =
+          '<div class="card" style="margin-top:14px"><details><summary>النسخ الاحتياطي والاستعادة</summary>' +
+          '<p class="muted">نزّل نسخة من بيانات الحلقة في ملف واحد، أو استعد نسخة سابقة. الاستعادة تضيف الطلاب وتحدّث من لهم نفس الرقم، ولا تحذف غيرهم.</p>' +
+          '<div class="chips" style="margin-top:10px"><button type="button" onclick="exportBackup()">تنزيل نسخة احتياطية</button>' +
+          '<label class="chip" style="cursor:pointer">استعادة من ملف<input type="file" accept="application/json,.json" onchange="importBackup(this)" hidden></label></div></details></div>';
+        return (
+          closeBtn +
+          tools +
+          '<div class="people" id="tiles">' +
+          tilesHtml(visibleStudents()) +
+          "</div>" +
+          addForm +
+          moveCard +
+          backupCard +
+          (data.students.length
+            ? ""
+            : '<div class="empty"><p>لا يوجد طلاب بعد.</p><p class="muted">أضف أول طالب، ثم تسجّل جلساته ويظهر تقدمه هنا.</p><button type="button" onclick="focusAdd()">إضافة أول طالب</button></div>')
+        );
+      }
+
+      function setSessFilter(f) {
+        sessFilter = f;
+        render();
+      }
+      function sessSearch(v) {
+        sessQ = v;
+        const el = document.getElementById("sesslist");
+        const s = cur();
+        if (el && s) el.innerHTML = sessListHtml(s, stu(s).m);
+      }
+      // Rows of the session log for the current filter and search (newest first, 30 at most).
+      function sessListHtml(s, m) {
+        const q = sessQ.trim();
+        const rows = [...m.sess].reverse().filter((x) => {
+          if (sessFilter === "mem" && !validRange(x.mem)) return false;
+          if (sessFilter === "rev" && !validRange(x.rev)) return false;
+          if (sessFilter === "miss" && x.att !== "absent" && x.att !== "excuse")
+            return false;
+          if (sessFilter === "closed" && x.att !== "closed") return false;
+          if (!q) return true;
+          const text = [
+            x.date,
+            x.note || "",
+            validRange(x.mem) ? rangeText(x.mem, true) : "",
+            validRange(x.rev) ? rangeText(x.rev, true) : "",
+          ].join(" ");
+          return text.indexOf(q) >= 0;
+        });
+        if (!rows.length)
+          return (
+            '<p class="muted">' +
+            (m.sess.length
+              ? "لا توجد جلسات تطابق الفلتر أو البحث."
+              : "لا توجد جلسات بعد.") +
+            "</p>"
+          );
+        return (
+          rows
+            .slice(0, 30)
+            .map((x) => {
+              const mtxt = validRange(x.mem)
+                ? "حفظ: " + rangeText(x.mem, true)
+                : "";
+              const rtxt = validRange(x.rev)
+                ? "مراجعة: " + rangeText(x.rev, true)
+                : "";
+              return (
+                '<div class="sess"><div><b>' +
+                esc(x.date) +
+                '</b> <span class="tag' +
+                (x.att === "absent" ? " w" : "") +
+                '">' +
+                ATT[x.att] +
+                "</span>" +
+                (mtxt
+                  ? '<div class="muted">' +
+                    esc(mtxt) +
+                    (x.memGrade ? " · " + GRADE[x.memGrade] : "") +
+                    "</div>"
+                  : "") +
+                (rtxt
+                  ? '<div class="muted">' +
+                    esc(rtxt) +
+                    (x.revGrade ? " · " + GRADE[x.revGrade] : "") +
+                    "</div>"
+                  : "") +
+                (x.note ? '<div class="muted">' + esc(x.note) + "</div>" : "") +
+                '</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="small ghost" onclick="editSession(\'' +
+                x.id +
+                '\')">تعديل</button><button type="button" class="small danger" onclick="delSession(\'' +
+                x.id +
+                "')\">حذف</button></div></div>"
+              );
+            })
+            .join("") +
+          (rows.length > 30
+            ? '<p class="muted">تظهر آخر 30 جلسة. ضيّق الفلتر أو البحث لرؤية المزيد.</p>'
+            : "")
+        );
+      }
+
       function studentView(s) {
         const { m, alerts } = stu(s);
         const ed = editing ? s.sessions.find((x) => x.id === editing) : null;
@@ -2626,52 +4111,14 @@
           rr = (ed && ed.rev) || {};
         const mEndOn = !!(mr.ts && mr.ta === ayatOf(mr.ts)),
           rEndOn = !!(rr.ts && rr.ta === ayatOf(rr.ts));
-        const recent = [...m.sess]
-          .reverse()
-          .slice(0, 12)
-          .map((x) => {
-            const mtxt = validRange(x.mem)
-              ? "حفظ: " + rangeText(x.mem, true)
-              : "";
-            const rtxt = validRange(x.rev)
-              ? "مراجعة: " + rangeText(x.rev, true)
-              : "";
-            return (
-              '<div class="sess"><div><b>' +
-              esc(x.date) +
-              '</b> <span class="tag' +
-              (x.att === "absent" ? " w" : "") +
-              '">' +
-              ATT[x.att] +
-              "</span>" +
-              (mtxt
-                ? '<div class="muted">' +
-                  esc(mtxt) +
-                  (x.memGrade ? " · " + GRADE[x.memGrade] : "") +
-                  "</div>"
-                : "") +
-              (rtxt
-                ? '<div class="muted">' +
-                  esc(rtxt) +
-                  (x.revGrade ? " · " + GRADE[x.revGrade] : "") +
-                  "</div>"
-                : "") +
-              (x.note ? '<div class="muted">' + esc(x.note) + "</div>" : "") +
-              '</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="small ghost" onclick="editSession(\'' +
-              x.id +
-              '\')">تعديل</button><button type="button" class="small danger" onclick="delSession(\'' +
-              x.id +
-              "')\">حذف</button></div></div>"
-            );
-          })
-          .join("");
+        const shown = Object.keys(ATT).filter((k) => k !== "closed");
         const stackHtml = m.n
           ? '<div class="stack">' +
-            Object.keys(ATT)
+            shown
               .map(
                 (k) =>
                   '<i data-w="' +
-                  m.attPct[k].toFixed(1) +
+                  ((m.cnt[k] / m.n) * 100).toFixed(1) +
                   '" style="background:' +
                   ATT_COLOR[k] +
                   '"></i>',
@@ -2679,7 +4126,7 @@
               .join("") +
             "</div>" +
             '<div class="legend">' +
-            Object.keys(ATT)
+            shown
               .map(
                 (k) =>
                   '<span><i style="background:' +
@@ -2687,20 +4134,122 @@
                   '"></i>' +
                   ATT[k] +
                   " " +
-                  m.attPct[k].toFixed(0) +
-                  "%</span>",
+                  m.cnt[k] +
+                  "</span>",
               )
               .join("") +
             "</div>"
           : '<p class="muted">لا توجد جلسات بعد</p>';
+        const due = dueReviews(s);
+        const tagLine =
+          s.tags && s.tags.length
+            ? '<div class="muted">' +
+              s.tags
+                .map((t) => '<span class="tag">' + esc(t) + "</span>")
+                .join(" ") +
+              "</div>"
+            : "";
+        const plan =
+          s.plan && s.plan.count
+            ? '<div class="plan">' + esc(planLine(s, m)) + "</div>"
+            : "";
+        const qa =
+          '<div class="qa">' +
+          shown
+            .map(
+              (k) =>
+                '<button type="button" class="ghost" onclick="quickAtt(\'' +
+                k +
+                "')\">" +
+                ATT[k] +
+                "</button>",
+            )
+            .join("") +
+          "</div>";
+        const smap =
+          '<div class="smap" role="img" aria-label="تغطية السور">' +
+          m.surahCov
+            .map(
+              (c, i) =>
+                '<i title="' +
+                esc(sName(i + 1)) +
+                '" style="background:' +
+                (c
+                  ? "rgba(31,95,122," + Math.max(0.18, c).toFixed(2) + ")"
+                  : "var(--soft)") +
+                '"></i>',
+            )
+            .join("") +
+          "</div>";
+        const dueHtml = due.length
+          ? '<div class="due-chips">' +
+            due
+              .slice(0, 40)
+              .map((d) => "<span>" + esc(d.name) + "</span>")
+              .join("") +
+            (due.length > 40 ? "<span>+" + (due.length - 40) + "</span>" : "") +
+            "</div>"
+          : '<p class="muted">لا توجد سور تحتاج مراجعة الآن.</p>';
+        const sugR = suggestReview(s, sugUnit);
+        const sugBox = (x, kind, label) =>
+          x
+            ? '<div class="sugbox"><p><b>' +
+              label +
+              ":</b> من سورة " +
+              esc(sName(x.fs)) +
+              " الآية " +
+              x.fa +
+              " إلى سورة " +
+              esc(sName(x.ts)) +
+              " الآية " +
+              x.ta +
+              '</p><p class="muted">' +
+              esc(unitLabel(x.start, sugUnit)) +
+              '</p><button type="button" class="ghost small" onclick="fillSuggest(\'' +
+              kind +
+              "'," +
+              x.fs +
+              "," +
+              x.fa +
+              "," +
+              x.ts +
+              "," +
+              x.ta +
+              ')">تعبئة ' +
+              (kind === "rev" ? "المراجعة" : "الحفظ") +
+              " بهذا المقترح</button></div>"
+            : "";
+        const revSugBox = sugBox(sugR, "rev", "مقترح المراجعة");
+        const sugHtml =
+          '<section class="card"><h2>وحدة المقترحات</h2>' +
+          '<div class="chips">' +
+          [
+            ["juz", "جزء"],
+            ["half", "نصف جزء"],
+            ["quarter", "ربع جزء"],
+          ]
+            .map(
+              ([v, l]) =>
+                '<button type="button" class="chip' +
+                (sugUnit === v ? " on" : "") +
+                '" onclick="setSugUnit(\'' +
+                v +
+                "')\">" +
+                l +
+                "</button>",
+            )
+            .join("") +
+          "</div>" +
+          '<p class="muted">المقترح يظهر داخل قسم المراجعة في نموذج الجلسة. يقدّم أول وحدة محفوظة لم تُراجع بعد، ثم الأقدم مراجعة. الحفظ يُسجَّل يدوياً ولا علاقة له بالمقترح.</p></section>';
+
         return (
           '<div style="margin-bottom:12px"><button type="button" class="ghost small" onclick="go(\'home\')">← الطلاب</button> ' +
           '<button type="button" class="ghost small" onclick="repSel=new Set([sel]);go(\'reports\')">تقرير لهذا الطالب</button></div>' +
           '<section class="card hero-card"><div class="hero"><div class="ring" data-p="' +
           m.pct.toFixed(2) +
           '"><span>' +
-          m.pct.toFixed(1) +
-          "%</span></div>" +
+          m.memorized +
+          "</span></div>" +
           '<div class="txt"><h2>' +
           esc(s.name) +
           '</h2><div class="muted">' +
@@ -2714,24 +4263,31 @@
             .join(" · ") +
           "</div>" +
           "<div>وصل إلى: <b>" +
-          (m.ref
-            ? esc(sName(m.ref.s)) + " " + m.ref.a + " (الجزء " + m.juzNow + ")"
-            : "لم يُسجَّل بعد") +
+          esc(reachText(m)) +
           "</b></div>" +
-          "<div>محفوظ: <b>" +
-          m.memorized +
-          "</b> آية · مراجعة: <b>" +
+          "<div>أجزاء مكتملة: <b>" +
+          m.juzDone +
+          "</b> · سور مكتملة: <b>" +
+          m.surahsDone +
+          "</b> · مراجعة: <b>" +
           m.reviewTotal +
-          "</b> آية</div></div></div>" +
+          "</b> آية</div>" +
+          tagLine +
+          "</div></div>" +
+          plan +
           alerts.map((a) => '<div class="alert">' + a + "</div>").join("") +
           stackHtml +
           "</section>" +
+          '<section class="card"><h2>تسجيل حضور سريع</h2><p class="muted">اضغط الحالة لتسجيل جلسة لليوم بدون حفظ. للحفظ والمراجعة استخدم النموذج أدناه.</p>' +
+          qa +
+          "</section>" +
+          sugHtml +
           '<section class="card"><h2>' +
           (ed ? "تعديل جلسة" : "تسجيل جلسة") +
           '</h2><form onsubmit="addSession(event)">' +
           '<div class="grid"><div><label for="s-date">التاريخ</label><input id="s-date" name="date" type="date" value="' +
           esc(ed ? ed.date : today()) +
-          '"></div>' +
+          '" onchange="checkDup(this)"><div id="dup-msg"></div></div>' +
           '<div><label for="s-att">الحضور</label><select id="s-att" name="att">' +
           attSel(ed ? ed.att : "present") +
           "</select></div></div>" +
@@ -2753,6 +4309,7 @@
           '<div><label for="mg">تقييم الحفظ</label><select id="mg" name="memGrade">' +
           gradeSel(ed ? ed.memGrade : "") +
           "</select></div></div>" +
+          revSugBox +
           '<h3 style="margin:14px 0 6px;font-size:16px">المراجعة <span class="muted" style="font-weight:500">(اتركه فارغاً إن لم توجد)</span></h3>' +
           '<div class="grid3"><div><label for="rs">من سورة</label><select id="rs" name="rvS">' +
           surahOpts(rr.fs) +
@@ -2781,8 +4338,40 @@
             ? '<button type="button" class="ghost" onclick="cancelEdit()">إلغاء</button>'
             : "") +
           "</div></form></section>" +
-          '<section class="card"><h2>آخر الجلسات</h2>' +
-          (recent || '<p class="muted">لا توجد جلسات بعد.</p>') +
+          '<section class="card"><h2>سجل الجلسات</h2>' +
+          '<div class="chips">' +
+          [
+            ["all", "الكل"],
+            ["mem", "حفظ"],
+            ["rev", "مراجعة"],
+            ["miss", "غياب أو أعذار"],
+            ["closed", "لم تُعقد"],
+          ]
+            .map(
+              ([v, l]) =>
+                '<button type="button" class="chip' +
+                (sessFilter === v ? " on" : "") +
+                '" onclick="setSessFilter(\'' +
+                v +
+                "')\">" +
+                l +
+                "</button>",
+            )
+            .join("") +
+          "</div>" +
+          '<input type="search" id="sq" placeholder="ابحث بالتاريخ أو الملاحظة أو السورة" value="' +
+          esc(sessQ) +
+          '" oninput="sessSearch(this.value)" aria-label="بحث في الجلسات" style="margin-top:10px">' +
+          '<div id="sesslist">' +
+          sessListHtml(s, m) +
+          "</div></section>" +
+          '<section class="card"><h2>تغطية السور</h2><p class="muted">كل مربع سورة، وكلما زاد لونها زاد ما حُفظ منها.</p>' +
+          smap +
+          "</section>" +
+          '<section class="card"><h2>مراجعة مستحقة</h2><p class="muted">سور لم تُراجع منذ أكثر من ' +
+          DUE_DAYS +
+          " يوماً.</p>" +
+          dueHtml +
           "</section>" +
           '<section class="card"><details><summary>تعديل بيانات الطالب</summary><form onsubmit="editStudent(event)" style="margin-top:12px"><div class="grid">' +
           '<div><label for="e-name">الاسم</label><input id="e-name" name="name" required value="' +
@@ -2800,12 +4389,59 @@
           '<div><label for="e-start">تاريخ الالتحاق</label><input id="e-start" name="startDate" type="date" value="' +
           esc(s.startDate || "") +
           '"></div>' +
-          '<div style="grid-column:1/-1"><label for="e-guardian">ولي الأمر</label><input id="e-guardian" name="guardian" value="' +
-          esc(s.guardian || "") +
+          '<h3 class="fgroup" style="grid-column:1/-1">خطة الحفظ والهدف الأسبوعي</h3>' +
+          planFields(s.plan, "e-") +
+          '<div style="grid-column:1/-1"><label for="e-tags">وسوم (مفصولة بفاصلة)</label><input id="e-tags" name="tags" value="' +
+          esc((s.tags || []).join("، ")) +
           '"></div>' +
           '</div><button type="submit" style="margin-top:12px">حفظ البيانات</button></form></details></section>' +
           '<section class="card"><details><summary>حذف الطالب</summary><p class="muted">يُحذف الطالب وكل جلساته.</p><button type="button" class="danger" onclick="delStudent(this)">حذف الطالب</button></details></section>'
         );
+      }
+
+      // The whole halaqa did not meet today: every student without a session today gets a neutral record.
+      function closeToday() {
+        const t = today();
+        let n = 0;
+        data.students.forEach((s) => {
+          if (s.sessions.some((x) => x.date === t)) return;
+          s.sessions.push({
+            id: uid(),
+            date: t,
+            att: "closed",
+            mem: null,
+            memGrade: "",
+            rev: null,
+            revGrade: "",
+            note: "",
+          });
+          saveStudent(s);
+          n++;
+        });
+        render();
+        toast(
+          n
+            ? "سُجّل أن الحلقة لم تُعقد اليوم"
+            : "كل الطلاب لديهم جلسة مسجلة اليوم",
+        );
+      }
+      // Quick attendance: one session for today with no memorization or review.
+      function quickAtt(att) {
+        const s = cur();
+        if (!s) return;
+        s.sessions.push({
+          id: uid(),
+          date: today(),
+          att,
+          mem: null,
+          memGrade: "",
+          rev: null,
+          revGrade: "",
+          note: "",
+        });
+        saveStudent(s);
+        render();
+        toast("تم تسجيل الحضور: " + ATT[att]);
       }
 
       function reportsView() {
@@ -2821,18 +4457,42 @@
               "</label>",
           )
           .join("");
+        const types = [
+          ["general", "تقرير عام"],
+          ["detailed", "تقرير تفصيلي"],
+          ["group", "تقرير جماعي"],
+        ];
         return (
           '<section class="card"><h2>التقارير</h2>' +
           (data.students.length
-            ? '<p class="muted">اختر الطلاب ثم نوع التقرير.</p><div style="margin:10px 0">' +
+            ? '<p class="muted">اختر الطلاب ثم نوع التقرير والفترة.</p><div style="margin:10px 0">' +
               list +
               "</div>" +
-              '<div class="seg"><label><input type="radio" name="rep-type" value="general"' +
-              (repType === "general" ? " checked" : "") +
-              ' onchange="setType(this.value)"><span>تقرير عام</span></label>' +
-              '<label><input type="radio" name="rep-type" value="detailed"' +
-              (repType === "detailed" ? " checked" : "") +
-              ' onchange="setType(this.value)"><span>تقرير تفصيلي</span></label></div>'
+              '<div class="grid"><div><label for="rep-from">من تاريخ</label><input id="rep-from" type="date" value="' +
+              esc(repFrom) +
+              '" onchange="setPeriod()"></div>' +
+              '<div><label for="rep-to">إلى تاريخ</label><input id="rep-to" type="date" value="' +
+              esc(repTo) +
+              '" onchange="setPeriod()"></div></div>' +
+              '<p class="muted">اترك التاريخين فارغين لتقرير كامل المدة.</p>' +
+              '<label class="check"><input type="checkbox"' +
+              (repHideLog ? " checked" : "") +
+              ' onchange="repHideLog=this.checked;updatePreview()"> إخفاء سجل الجلسات من التقرير التفصيلي</label>' +
+              '<div class="seg">' +
+              types
+                .map(
+                  ([v, l]) =>
+                    '<label><input type="radio" name="rep-type" value="' +
+                    v +
+                    '"' +
+                    (repType === v ? " checked" : "") +
+                    ' onchange="setType(this.value)"><span>' +
+                    l +
+                    "</span></label>",
+                )
+                .join("") +
+              "</div>" +
+              '<div class="chips" style="margin-top:12px"><button type="button" class="ghost" onclick="printReport()">طباعة / حفظ PDF</button></div>'
             : '<p class="muted">لا يوجد طلاب بعد.</p>') +
           '</section><div id="preview" class="preview"></div>'
         );
@@ -2845,10 +4505,22 @@
         repType = v;
         updatePreview();
       }
+      function setPeriod() {
+        repFrom = document.getElementById("rep-from").value;
+        repTo = document.getElementById("rep-to").value;
+        updatePreview();
+      }
+      function printReport() {
+        if (!repSel.size) {
+          toast("اختر طالباً أو أكثر أولاً");
+          return;
+        }
+        window.print();
+      }
       function updatePreview() {
         const list = data.students.filter((s) => repSel.has(s.id));
         document.getElementById("preview").innerHTML = list.length
-          ? renderReport(list, repType, data.teacher)
+          ? renderReport(list, repType, data.teacher, repFrom, repTo)
           : '<p class="muted" style="padding:16px">اختر طالباً أو أكثر لعرض التقرير.</p>';
       }
 
@@ -2867,7 +4539,61 @@
         renderRaw();
         afterRender();
       }
+      // Sync indicator in the header: saved to the cloud, still sending, cached, or offline.
+      function updateSync() {
+        const el = document.getElementById("syncDot");
+        if (!el) return;
+        let cls = "ok",
+          txt = "محفوظ على السحابة";
+        if (!navigator.onLine) {
+          cls = "off";
+          txt = "بدون اتصال: تُحفظ التغييرات هنا وتُرسل عند عودة الاتصال";
+        } else if (syncMeta.pending) {
+          cls = "wait";
+          txt = "جارٍ الحفظ على السحابة…";
+        } else if (syncMeta.cache) {
+          cls = "wait";
+          txt = "تعمل من النسخة المحلية";
+        }
+        el.className = "sync " + cls;
+        el.textContent = txt;
+        el.title = txt;
+      }
+      window.addEventListener("online", () => updateSync());
+      window.addEventListener("offline", () => updateSync());
+      // Collapsible sections in a student's file: the heading toggles the section; the choice is kept while the page is open.
+      function foldSections() {
+        if (view !== "student") return;
+        document.querySelectorAll("#app section.card").forEach((sec) => {
+          const h = sec.querySelector(":scope > h2");
+          if (!h || sec.dataset.fold) return;
+          sec.dataset.fold = "1";
+          const key = h.textContent.trim();
+          const body = document.createElement("div");
+          body.className = "fbody";
+          while (h.nextSibling) body.appendChild(h.nextSibling);
+          sec.appendChild(body);
+          h.classList.add("fhead");
+          h.tabIndex = 0;
+          h.setAttribute("role", "button");
+          const set = () => sec.classList.toggle("folded", foldState.has(key));
+          const flip = () => {
+            foldState.has(key) ? foldState.delete(key) : foldState.add(key);
+            set();
+          };
+          h.onclick = flip;
+          h.onkeydown = (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              flip();
+            }
+          };
+          set();
+        });
+      }
       function afterRender() {
+        updateSync();
+        foldSections();
         const app = document.getElementById("app");
         const key = view + "|" + (sel || "") + "|" + (ready ? 1 : 0);
         app.classList.toggle("enter", key !== lastKey);
@@ -2994,7 +4720,15 @@
         watchStudents: (uid, cb) =>
           onSnapshot(
             collection(fs, "users", uid, "students"),
-            (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+            { includeMetadataChanges: true },
+            (snap) =>
+              cb(
+                snap.docs.map((d) => ({ id: d.id, ...d.data() })),
+                {
+                  pending: snap.metadata.hasPendingWrites,
+                  cache: snap.metadata.fromCache,
+                },
+              ),
             onErr,
           ),
         watchProfile: (uid, cb) =>
