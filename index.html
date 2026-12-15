@@ -2359,22 +2359,36 @@
         unsubT = null;
       // Roles: a teacher sees only own halaqa. An admin (listed in admins/<uid>) can open any halaqa read-only.
       let isAdmin = false,
+        isMain = false,
+        ownStatus = "loading",
         ownStudents = [],
         ownTeacher = "",
         allStudents = [],
         teacherDocs = {},
         adminTarget = null;
-      function adminRO() {
+      // An admin is inside a halaqa when the target is not his own account.
+      function inHalaqa() {
         return !!adminTarget && adminTarget !== me;
+      }
+      // Supervisors are read-only; the main admin may edit inside any halaqa.
+      function adminRO() {
+        return inHalaqa() && !isMain;
       }
       function roBlock() {
         if (!adminRO()) return false;
         toast("وضع القراءة فقط: لا يمكن التعديل من لوحة المشرف");
         return true;
       }
+      // Writes go to the halaqa on screen when the main admin is inside one, otherwise to own account.
+      function writeUid() {
+        return inHalaqa() ? adminTarget : me;
+      }
+      function teacherStatus(uid) {
+        return (teacherDocs[uid] && teacherDocs[uid].status) || "active";
+      }
       // What the screen shows: own halaqa, or the halaqa the admin opened (read-only).
       function applyData() {
-        if (adminRO()) {
+        if (inHalaqa()) {
           data.students = allStudents
             .filter((x) => x._uid === adminTarget)
             .map(({ _uid, ...r }) => r);
@@ -2392,7 +2406,7 @@
           toast("سجّل الدخول أولاً");
           return;
         }
-        HDB.saveStudent(me, st).catch(() =>
+        HDB.saveStudent(writeUid(), st).catch(() =>
           toast("تعذّر الحفظ، تأكد من الاتصال"),
         );
       }
@@ -2405,6 +2419,8 @@
           [unsubS, unsubP, unsubA, unsubAll, unsubT].forEach((f) => f && f());
           unsubS = unsubP = unsubA = unsubAll = unsubT = null;
           isAdmin = false;
+          isMain = false;
+          ownStatus = "loading";
           adminTarget = null;
           allStudents = [];
           teacherDocs = {};
@@ -2425,12 +2441,14 @@
           });
           unsubP = HDB.watchProfile(uid, (p) => {
             ownTeacher = p.teacher || "";
+            ownStatus = p.__missing ? "pending" : p.status || "active";
             applyData();
             render();
           });
-          unsubA = HDB.watchIsAdmin(uid, (v) => {
-            isAdmin = v;
-            if (v && !unsubAll) {
+          unsubA = HDB.watchIsAdmin(uid, (role) => {
+            isAdmin = !!role;
+            isMain = role === "main";
+            if (isAdmin && !unsubAll) {
               unsubAll = HDB.watchAllStudents((list) => {
                 allStudents = list;
                 applyData();
@@ -2445,7 +2463,7 @@
                 render();
               });
             }
-            if (!v) {
+            if (!isAdmin) {
               if (unsubAll) unsubAll();
               if (unsubT) unsubT();
               unsubAll = unsubT = null;
@@ -2485,6 +2503,9 @@
       async function authDo(mode) {
         const raw = document.getElementById("a-email").value.trim();
         const pw = document.getElementById("a-pass").value;
+        const name = (
+          document.getElementById("a-name") || { value: "" }
+        ).value.trim();
         const msg = document.getElementById("auth-msg");
         msg.textContent = "";
         const em = toEmail(raw);
@@ -2492,8 +2513,20 @@
           msg.textContent = "اكتب اسم مستخدم بالأحرف الإنجليزية أو الأرقام";
           return;
         }
+        if (mode === "up" && !name) {
+          msg.textContent = "اكتب اسم المعلم ليظهر في طلب التسجيل";
+          return;
+        }
         try {
-          mode === "up" ? await HDB.signUp(em, pw) : await HDB.signIn(em, pw);
+          if (mode === "up") {
+            // New accounts wait for the main admin's approval.
+            const cred = await HDB.signUp(em, pw);
+            await HDB.saveProfile(cred.user.uid, {
+              teacher: name,
+              status: "pending",
+              requestedAt: new Date().toISOString(),
+            });
+          } else await HDB.signIn(em, pw);
         } catch (e) {
           msg.textContent = authMsg(e.code);
         }
@@ -2506,7 +2539,7 @@
         if (roBlock()) return;
         data.teacher = v.trim();
         if (me)
-          HDB.saveProfile(me, { teacher: data.teacher }).then(
+          HDB.saveProfile(writeUid(), { teacher: data.teacher }).then(
             () => toast("تم حفظ اسم المعلم"),
             () => toast("تعذّر الحفظ"),
           );
@@ -4113,7 +4146,8 @@
         view = "home";
         render();
         toast("تم حذف الطالب");
-        if (me) HDB.deleteStudent(me, gone).catch(() => toast("تعذّر الحذف"));
+        if (me)
+          HDB.deleteStudent(writeUid(), gone).catch(() => toast("تعذّر الحذف"));
       }
 
       // Copies the teacher's students and sessions into a new account that signs in with a username.
@@ -4354,9 +4388,9 @@
             return;
           }
           const list = obj.students.filter((s) => s && s.id && s.name);
-          await Promise.all(list.map((s) => HDB.saveStudent(me, s)));
+          await Promise.all(list.map((s) => HDB.saveStudent(writeUid(), s)));
           if (obj.teacher && !data.teacher)
-            await HDB.saveProfile(me, { teacher: obj.teacher });
+            await HDB.saveProfile(writeUid(), { teacher: obj.teacher });
           toast("تمت استعادة " + list.length + " طالب");
         } catch (e) {
           toast("تعذّرت قراءة الملف أو استعادته");
@@ -5150,6 +5184,7 @@
         return (
           '<section class="card" style="max-width:420px;margin:24px auto"><h2>سجّل دخولك</h2><p class="muted">بياناتك محفوظة في حسابك وتظهر على كل أجهزتك.</p>' +
           '<div style="display:grid;gap:10px;margin-top:10px"><div><label for="a-email">اسم المستخدم أو البريد</label><input id="a-email" type="text" autocomplete="username" dir="ltr" placeholder="مثال: teacher1 أو name@mail.com"></div>' +
+          '<div><label for="a-name">اسم المعلم (للتسجيل الجديد فقط)</label><input id="a-name" type="text" placeholder="الاسم الذي يظهر في الحلقة"></div>' +
           '<div><label for="a-pass">كلمة المرور</label><input id="a-pass" type="password" autocomplete="current-password"></div>' +
           '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="authDo(\'in\')">دخول</button><button type="button" class="ghost" onclick="authDo(\'up\')">إنشاء حساب جديد</button></div>' +
           '<p id="auth-msg" style="color:var(--warn);font-weight:700;margin:0"></p></div></section>'
@@ -5164,7 +5199,7 @@
           (map[x._uid] = map[x._uid] || []).push(x);
         });
         Object.keys(teacherDocs).forEach((uid) => {
-          if (!map[uid]) map[uid] = [];
+          if (!map[uid] && teacherStatus(uid) === "active") map[uid] = [];
         });
         return Object.keys(map).map((uid) => ({
           uid,
@@ -5176,6 +5211,29 @@
       function adminView() {
         const gs = teacherGroups(),
           tot = gs.reduce((t, g) => t + g.list.length, 0);
+        const pend = Object.keys(teacherDocs).filter(
+          (u) => teacherStatus(u) === "pending",
+        );
+        const approvals = !isMain
+          ? ""
+          : '<section class="card"><h2>طلبات التسجيل</h2>' +
+            (pend.length
+              ? pend
+                  .map(
+                    (u) =>
+                      '<div class="chips" style="justify-content:space-between;align-items:center"><span>' +
+                      esc(teacherDocs[u].teacher || "بدون اسم") +
+                      "</span><span>" +
+                      '<button type="button" onclick="adminApprove(\'' +
+                      u +
+                      "')\">موافقة</button> " +
+                      '<button type="button" class="ghost" onclick="adminReject(\'' +
+                      u +
+                      "')\">رفض</button></span></div>",
+                  )
+                  .join("")
+              : '<p class="muted">لا توجد طلبات بانتظار الموافقة.</p>') +
+            "</section>";
         const cards = gs
           .map((g) => {
             const ss = g.list.map((s) => ({
@@ -5219,6 +5277,7 @@
           })
           .join("");
         return (
+          approvals +
           '<section class="card"><h2>لوحة المشرف العام</h2><p class="muted">' +
           gs.length +
           " حلقة · " +
@@ -5226,6 +5285,31 @@
           " طالباً. فتح الحلقة يتيح القراءة فقط.</p>" +
           '<div class="chips"><button type="button" onclick="adminAllReport()">تقرير جماعي لجميع الحلقات</button></div></section>' +
           (cards || '<p class="muted">لا توجد حلقات بعد.</p>')
+        );
+      }
+      function adminApprove(uid) {
+        HDB.setStatus(uid, "active")
+          .then(() => toast("تمت الموافقة على الحساب"))
+          .catch(() => toast("تعذّرت الموافقة، تأكد من الاتصال"));
+      }
+      function adminReject(uid) {
+        HDB.setStatus(uid, "rejected")
+          .then(() => toast("تم رفض الطلب"))
+          .catch(() => toast("تعذّر الرفض، تأكد من الاتصال"));
+      }
+      // What a teacher sees while the account is not approved.
+      function pendingView() {
+        const rejected = ownStatus === "rejected";
+        return (
+          '<section class="card" style="max-width:460px;margin:24px auto"><h2>' +
+          (rejected ? "لم تتم الموافقة على الحساب" : "حسابك بانتظار الموافقة") +
+          "</h2>" +
+          '<p class="muted">' +
+          (rejected
+            ? "تواصل مع المشرف الرئيسي."
+            : "تظهر بيانات الحلقة بعد أن يوافق المشرف الرئيسي على طلبك.") +
+          "</p>" +
+          '<div class="chips"><button type="button" class="ghost" onclick="signOutNow()">تسجيل الخروج</button></div></section>'
         );
       }
       function adminOpen(uid) {
@@ -5291,7 +5375,11 @@
       }
       function roBanner() {
         return (
-          '<div class="ro-banner" role="status"><b>معاينة فقط — صلاحية إشرافية</b><span>الحلقة: ' +
+          '<div class="ro-banner" role="status"><b>' +
+          (isMain
+            ? "وضع التعديل — المشرف الرئيسي"
+            : "معاينة فقط — صلاحية إشرافية") +
+          "</b><span>الحلقة: " +
           esc(data.teacher || "بدون اسم") +
           "</span>" +
           '<button type="button" class="ghost" onclick="adminExit()">العودة إلى لوحة المشرف</button></div>'
@@ -5355,12 +5443,11 @@
       }
       function afterRender() {
         updateSync();
-        if (adminRO()) {
+        if (inHalaqa())
           document
             .getElementById("app")
             .insertAdjacentHTML("afterbegin", roBanner());
-          lockControls();
-        }
+        if (adminRO()) lockControls();
         foldSections();
         const app = document.getElementById("app");
         const key = view + "|" + (sel || "") + "|" + (ready ? 1 : 0);
@@ -5413,7 +5500,7 @@
           ta.className = view === "admin" || view === "adminAll" ? "on" : "";
         }
         // An admin account works only from the supervisor panel; a halaqa opened from it is read-only and shows the normal tabs.
-        const adminOnly = isAdmin && !adminRO();
+        const adminOnly = isAdmin && !inHalaqa();
         document.getElementById("t-home").hidden = adminOnly;
         document.getElementById("t-rep").hidden = adminOnly;
         document.getElementById("teacher").hidden = adminOnly;
@@ -5431,12 +5518,16 @@
           app.innerHTML = loginView();
           return;
         }
+        if (!isAdmin && (ownStatus === "pending" || ownStatus === "rejected")) {
+          app.innerHTML = pendingView();
+          return;
+        }
         if (!ready) {
           app.innerHTML =
             '<p class="muted" style="text-align:center">جاري تحميل البيانات…</p>';
           return;
         }
-        if (isAdmin && !adminRO() && view !== "adminAll") view = "admin";
+        if (isAdmin && !inHalaqa() && view !== "adminAll") view = "admin";
         if (view === "admin" && isAdmin) {
           app.innerHTML = adminView();
           return;
@@ -5531,7 +5622,7 @@
         watchProfile: (uid, cb) =>
           onSnapshot(
             doc(fs, "users", uid),
-            (snap) => cb(snap.exists() ? snap.data() : {}),
+            (snap) => cb(snap.exists() ? snap.data() : { __missing: true }),
             onErr,
           ),
         saveStudent: (uid, st) => {
@@ -5546,9 +5637,12 @@
         watchIsAdmin: (uid, cb) =>
           onSnapshot(
             doc(fs, "admins", uid),
-            (snap) => cb(snap.exists()),
+            (snap) =>
+              cb(snap.exists() ? snap.data().role || "supervisor" : null),
             onErr,
           ),
+        setStatus: (uid, status) =>
+          setDoc(doc(fs, "users", uid), { status }, { merge: true }),
         watchAllStudents: (cb) =>
           onSnapshot(
             collectionGroup(fs, "students"),
