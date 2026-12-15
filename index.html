@@ -641,9 +641,29 @@
         display: flex;
         justify-content: space-between;
         gap: 10px;
-        padding: 12px 0 12px 16px;
+        padding: 12px 0;
+        padding-inline-start: 18px;
         margin-inline-start: 6px;
         border-inline-start: 2px dashed var(--line);
+      }
+      .sess > div:first-child {
+        min-width: 0;
+        flex: 1;
+      }
+      .sess > div:last-child {
+        flex-shrink: 0;
+        flex-direction: column !important;
+        align-items: flex-end;
+      }
+      .sess > div:last-child button {
+        min-width: 64px;
+      }
+      .sess b {
+        display: inline-block;
+        white-space: nowrap;
+        direction: ltr;
+        unicode-bidi: isolate;
+        margin-inline-end: 6px;
       }
       .sess::before {
         content: "";
@@ -1488,7 +1508,7 @@
       @media print {
         @page {
           size: A4;
-          margin: 12mm;
+          margin: 10mm;
         }
         body * {
           visibility: hidden;
@@ -1522,8 +1542,161 @@
         .rep .rp-sec {
           break-inside: avoid;
         }
+        html,
+        body {
+          overflow: visible !important;
+          height: auto !important;
+        }
+        .rep {
+          width: 100%;
+          max-width: 100%;
+          overflow: visible;
+        }
+        .rep .tw {
+          overflow: visible;
+        }
+        .rep table.rt {
+          width: 100%;
+          table-layout: auto;
+        }
+        .rep table.rt th,
+        .rep table.rt td {
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+        .rep table.rt tr,
+        .rep .sumcard > *,
+        .rep .goal,
+        .rep .sc-t {
+          break-inside: avoid;
+        }
+        .rep button,
+        .undo-bar,
+        .theme-btn,
+        #themeBtn {
+          display: none !important;
+        }
+        html,
+        body {
+          background: #fff !important;
+        }
+        html,
+        body {
+          height: auto !important;
+          min-height: 0 !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        #preview {
+          top: 0 !important;
+          margin: 0 !important;
+          height: auto !important;
+          min-height: 0 !important;
+        }
+        .rep {
+          min-height: 0 !important;
+          height: auto !important;
+          margin: 0 !important;
+        }
+        body *:not(:has(#preview)):not(#preview):not(#preview *) {
+          display: none !important;
+        }
+        html,
+        body,
+        #preview,
+        .rep,
+        .rep .tw {
+          width: 100% !important;
+          max-width: 100% !important;
+          overflow: visible !important;
+        }
+        .rep table.rt,
+        .rep table.gt {
+          width: 100% !important;
+          table-layout: fixed !important;
+          font-size: 10px !important;
+        }
+        .rep table.rt th,
+        .rep table.rt td,
+        .rep table.gt th,
+        .rep table.gt td {
+          white-space: normal !important;
+          position: static !important;
+          padding: 4px !important;
+          overflow-wrap: break-word !important;
+          word-break: break-word !important;
+        }
+        .rep table.gt th:nth-child(2),
+        .rep table.gt td:nth-child(2) {
+          background: transparent;
+        }
+        .rep table.gt th:nth-child(2) {
+          background: #f1f6f8;
+        }
+        .rep table.gt th:nth-child(1),
+        .rep table.gt td:nth-child(1) {
+          width: 4%;
+        }
+        .rep table.gt th:nth-child(2),
+        .rep table.gt td:nth-child(2) {
+          width: 12%;
+        }
+        .rep table.gt th:nth-child(3),
+        .rep table.gt td:nth-child(3) {
+          width: 14%;
+        }
+        .rep table.gt th:nth-child(4),
+        .rep table.gt td:nth-child(4) {
+          width: 14%;
+        }
+        .rep table.gt th:nth-child(5),
+        .rep table.gt td:nth-child(5) {
+          width: 14%;
+        }
+        .rep table.gt th:nth-child(6),
+        .rep table.gt td:nth-child(6) {
+          width: 7%;
+        }
+        .rep table.gt th:nth-child(7),
+        .rep table.gt td:nth-child(7) {
+          width: 7%;
+        }
+        .rep table.gt th:nth-child(8),
+        .rep table.gt td:nth-child(8) {
+          width: 8%;
+        }
+        .rep table.gt th:nth-child(9),
+        .rep table.gt td:nth-child(9) {
+          width: 12%;
+        }
+        .rep table.gt th:nth-child(10),
+        .rep table.gt td:nth-child(10) {
+          width: 8%;
+        }
+        .rep thead {
+          display: table-header-group;
+        }
+        .rep table tr,
+        .rep table.gt tr {
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
+        }
+        .rep .gpill,
+        .rep .gbar {
+          max-width: 100%;
+        }
+        .rep table.gt .gpill {
+          white-space: normal;
+          font-size: 9px;
+          padding: 1px 5px;
+          line-height: 1.3;
+        }
+        .rep table.gt td:nth-child(9) {
+          overflow: hidden;
+        }
       }
     </style>
+    <style id="print-page"></style>
   </head>
   <body>
     <header class="hero-head">
@@ -1725,38 +1898,250 @@
         ["الناس", 6],
       ];
       // Juz start positions [surah, ayah] (standard Mushaf divisions)
-      const JUZ_START = [
+      // Fixed reference: the 240 quarters of the Mushaf (from the attached table). Each juz = 8 quarters, each hizb = 4.
+      const QS = [
         [1, 1],
+        [2, 26],
+        [2, 44],
+        [2, 60],
+        [2, 75],
+        [2, 92],
+        [2, 106],
+        [2, 124],
         [2, 142],
+        [2, 158],
+        [2, 177],
+        [2, 189],
+        [2, 203],
+        [2, 219],
+        [2, 233],
+        [2, 243],
         [2, 253],
+        [2, 263],
+        [2, 272],
+        [2, 283],
+        [3, 15],
+        [3, 33],
+        [3, 52],
+        [3, 75],
         [3, 93],
+        [3, 113],
+        [3, 133],
+        [3, 153],
+        [3, 171],
+        [3, 186],
+        [4, 1],
+        [4, 12],
         [4, 24],
+        [4, 36],
+        [4, 58],
+        [4, 74],
+        [4, 88],
+        [4, 100],
+        [4, 114],
+        [4, 135],
         [4, 148],
+        [4, 163],
+        [5, 1],
+        [5, 12],
+        [5, 27],
+        [5, 41],
+        [5, 51],
+        [5, 67],
         [5, 82],
+        [5, 97],
+        [5, 109],
+        [6, 13],
+        [6, 36],
+        [6, 59],
+        [6, 74],
+        [6, 95],
         [6, 111],
+        [6, 127],
+        [6, 141],
+        [6, 151],
+        [7, 1],
+        [7, 31],
+        [7, 47],
+        [7, 65],
         [7, 88],
+        [7, 117],
+        [7, 142],
+        [7, 156],
+        [7, 171],
+        [7, 189],
+        [8, 1],
+        [8, 22],
         [8, 41],
+        [8, 61],
+        [9, 1],
+        [9, 19],
+        [9, 34],
+        [9, 46],
+        [9, 60],
+        [9, 75],
         [9, 93],
+        [9, 111],
+        [9, 122],
+        [10, 11],
+        [10, 26],
+        [10, 53],
+        [10, 71],
+        [10, 90],
         [11, 6],
+        [11, 24],
+        [11, 41],
+        [11, 61],
+        [11, 84],
+        [11, 108],
+        [12, 7],
+        [12, 30],
         [12, 53],
+        [12, 77],
+        [12, 101],
+        [13, 5],
+        [13, 19],
+        [13, 35],
+        [14, 10],
+        [14, 28],
         [15, 1],
+        [15, 50],
+        [16, 1],
+        [16, 30],
+        [16, 51],
+        [16, 75],
+        [16, 90],
+        [16, 111],
         [17, 1],
+        [17, 23],
+        [17, 50],
+        [17, 70],
+        [17, 99],
+        [18, 17],
+        [18, 32],
+        [18, 51],
         [18, 75],
+        [18, 99],
+        [19, 22],
+        [19, 59],
+        [20, 1],
+        [20, 55],
+        [20, 83],
+        [20, 111],
         [21, 1],
+        [21, 29],
+        [21, 51],
+        [21, 83],
+        [22, 1],
+        [22, 19],
+        [22, 38],
+        [22, 60],
         [23, 1],
+        [23, 36],
+        [23, 75],
+        [24, 1],
+        [24, 21],
+        [24, 35],
+        [24, 53],
         [25, 21],
+        [25, 53],
+        [26, 52],
+        [26, 111],
+        [26, 181],
+        [27, 1],
+        [27, 27],
         [27, 56],
+        [27, 82],
+        [28, 12],
+        [28, 29],
+        [28, 51],
+        [28, 76],
+        [29, 26],
         [29, 46],
+        [30, 1],
+        [30, 31],
+        [30, 54],
+        [31, 22],
+        [32, 11],
+        [33, 1],
+        [33, 18],
         [33, 31],
+        [33, 51],
+        [33, 60],
+        [34, 10],
+        [34, 24],
+        [34, 46],
+        [35, 15],
+        [35, 41],
         [36, 28],
+        [36, 60],
+        [37, 22],
+        [37, 83],
+        [37, 145],
+        [38, 21],
+        [38, 52],
+        [39, 8],
         [39, 32],
+        [39, 53],
+        [40, 1],
+        [40, 21],
+        [40, 41],
+        [40, 66],
+        [41, 9],
+        [41, 25],
         [41, 47],
+        [42, 13],
+        [42, 27],
+        [42, 51],
+        [43, 24],
+        [43, 57],
+        [44, 17],
+        [45, 12],
         [46, 1],
+        [46, 21],
+        [47, 10],
+        [47, 33],
+        [48, 18],
+        [49, 1],
+        [49, 14],
+        [50, 27],
         [51, 31],
+        [52, 24],
+        [53, 26],
+        [54, 9],
+        [55, 1],
+        [56, 1],
+        [56, 75],
+        [57, 16],
         [58, 1],
+        [58, 14],
+        [59, 11],
+        [60, 7],
+        [62, 1],
+        [63, 4],
+        [65, 1],
         [67, 1],
+        [68, 1],
+        [69, 1],
+        [70, 19],
+        [73, 1],
+        [73, 20],
+        [75, 1],
+        [76, 19],
         [78, 1],
+        [80, 1],
+        [82, 1],
+        [84, 1],
+        [87, 1],
+        [89, 1],
+        [91, 1],
+        [94, 1],
+        [98, 1],
+        [100, 9],
+        [103, 1],
+        [105, 1],
       ];
+      const JUZ_START = Array.from({ length: 30 }, (_, j) => QS[8 * j]);
       const TOTAL = 6236;
       const ATT = {
         present: "حاضر",
@@ -1786,10 +2171,45 @@
         return OFF[s - 1] + a - 1;
       }
       const JG = JUZ_START.map(([s, a]) => gi(s, a));
+      const QG = QS.map(([s, a]) => gi(s, a));
+      // Index (0..239) of the quarter that holds global ayah g; -1 before the start.
+      function qIdx(g) {
+        if (g < 0) return -1;
+        let lo = 0,
+          hi = QG.length - 1;
+        while (lo < hi) {
+          const m = (lo + hi + 1) >> 1;
+          if (QG[m] <= g) lo = m;
+          else hi = m - 1;
+        }
+        return lo;
+      }
       function juzOf(g) {
-        let j = 0;
-        for (let k = 0; k < 30; k++) if (JG[k] <= g) j = k;
-        return j + 1;
+        return Math.floor(qIdx(Math.max(0, g)) / 8) + 1;
+      }
+      function hizbOf(g) {
+        return Math.floor(qIdx(Math.max(0, g)) / 4) + 1;
+      }
+      const QH_LABEL = [
+        "بداية الحزب",
+        "ربع الحزب",
+        "نصف الحزب",
+        "ثلاثة أرباع الحزب",
+      ];
+      // The quarter's own name: "الربع 2 من الجزء 1 · الحزب 1 (ربع الحزب)".
+      function qLabel(g) {
+        const q = qIdx(Math.max(0, g));
+        return (
+          "الربع " +
+          ((q % 8) + 1) +
+          " من الجزء " +
+          (Math.floor(q / 8) + 1) +
+          " · الحزب " +
+          (Math.floor(q / 4) + 1) +
+          " (" +
+          QH_LABEL[q % 4] +
+          ")"
+        );
       }
       function refOf(g) {
         let k = 0;
@@ -1812,6 +2232,16 @@
       // Counts ayat in either direction, so a range read from An-Nas toward Al-Fatiha works too.
       function rangeCount(r) {
         return Math.abs(gi(r.ts, r.ta) - gi(r.fs, r.fa)) + 1;
+      }
+      // Short range text in the student's reading order: "الناس 6 – غافر 1".
+      function spanShort(iv, desc) {
+        const [A, B] = spanEnds(iv, desc);
+        return sName(A.s) + " " + A.a + " – " + sName(B.s) + " " + B.a;
+      }
+      function shortSpan(s, field, x) {
+        return validRange(x[field])
+          ? spanShort(rspan(x[field]), dirOf(s) === "desc" && field !== "rev")
+          : "";
       }
       function rangeText(r, short) {
         if (!r) return "—";
@@ -2046,31 +2476,28 @@
 
       // Where each unit starts (global ayah index, ascending). Halves and quarters split every juz evenly.
       function unitStarts(unit) {
-        const k = UNITS[unit].k,
-          out = [];
-        for (let j = 0; j < 30; j++) {
-          const st = JG[j],
-            en = j < 29 ? JG[j + 1] : TOTAL;
-          for (let i = 0; i < k; i++)
-            out.push(st + Math.round(((en - st) * i) / k));
-        }
-        return out;
+        const step = 8 / UNITS[unit].k;
+        return QG.filter((_, i) => i % step === 0);
       }
       // A readable name for where an ayah sits: "النصف الثاني من الجزء 30".
       function unitLabel(g, unit) {
-        const j = juzOf(g) - 1,
-          st = JG[j],
-          en = j < 29 ? JG[j + 1] : TOTAL;
-        const k = UNITS[unit].k;
-        const i = Math.min(k - 1, Math.floor(((g - st) * k) / (en - st)));
-        if (unit === "juz") return "الجزء " + (j + 1);
-        if (unit === "half")
-          return (i ? "النصف الثاني" : "النصف الأول") + " من الجزء " + (j + 1);
-        return "الربع " + (i + 1) + " من الجزء " + (j + 1);
+        const q = qIdx(Math.max(0, g)),
+          J = Math.floor(q / 8) + 1,
+          H = Math.floor(q / 4) + 1;
+        if (unit === "juz") return "الجزء " + J;
+        if (unit === "half") return "الحزب " + H + " من الجزء " + J;
+        return (
+          (q % 4 < 2 ? "النصف الأول" : "النصف الثاني") +
+          " من الحزب " +
+          H +
+          " (الجزء " +
+          J +
+          ")"
+        );
       }
       // Units are not all the same size, so this is an estimate.
       function unitsBetween(a, b, unit) {
-        return Math.abs(b - a) / (TOTAL / (30 * UNITS[unit].k));
+        return Math.abs(qIdx(b) - qIdx(a)) / (8 / UNITS[unit].k);
       }
       // Unit counts in Arabic: جزء واحد، جزءان، 3 أجزاء، 6 أجزاء …
       function unitWords(n, unit) {
@@ -2138,10 +2565,19 @@
             : desc
               ? Math.max(0, origin - endF)
               : Math.max(0, endF - origin);
-        return { startF, endF, origin, achieved };
+        const qStart = desc
+          ? origin >= TOTAL
+            ? QG.length
+            : qIdx(origin)
+          : qIdx(origin);
+        const qEnd = endF < 0 ? qStart : qIdx(endF);
+        const covered = desc
+          ? Math.max(0, qStart - qEnd)
+          : Math.max(0, qEnd - qStart);
+        return { startF, endF, origin, achieved, qStart, qEnd, covered };
       }
       function planUnitsDone(s, unit, end) {
-        return weekProgress(s, end).achieved / (TOTAL / (30 * UNITS[unit].k));
+        return weekProgress(s, end).covered / (8 / UNITS[unit].k);
       }
       // The weekly goal is lowered by the days the halaqa was not held in that week.
       function planWeekTarget(s, end) {
@@ -2155,20 +2591,24 @@
         const p = s.plan;
         if (!p || !p.count) return null;
         const e = weekEnd(end),
-          k = UNITS[p.unit].k,
-          per = TOTAL / (30 * k);
+          qpu = 8 / UNITS[p.unit].k;
         const desc = dirOf(s) === "desc",
           d = desc ? -1 : 1;
         const target = planWeekTarget(s, e);
         const w = weekProgress(s, e);
-        const achievedUnits = w.achieved / per;
+        const achievedUnits = w.covered / qpu;
         const remaining = Math.max(0, target - achievedUnits);
         const pct =
           target > 0 ? Math.round((achievedUnits / target) * 100) : null;
-        const targetAyat = Math.round(target * per);
-        const from0 = Math.max(0, Math.min(TOTAL - 1, w.origin + d));
-        const tgt = Math.max(0, Math.min(TOTAL - 1, w.origin + d * targetAyat));
-        const endAt = w.endF >= 0 ? w.endF : w.origin;
+        const nQ = Math.max(1, Math.round(target * qpu));
+        const cl = (q) => Math.max(0, Math.min(QG.length - 1, q));
+        const QSTART = (q) => QG[cl(q)];
+        const QEND = (q) =>
+          cl(q) + 1 < QG.length ? QG[cl(q) + 1] - 1 : TOTAL - 1;
+        const sQ = cl(desc ? w.qStart - 1 : w.qStart + 1);
+        const eQ = cl(sQ + d * (nQ - 1));
+        const from0 = desc ? QEND(sQ) : QSTART(sQ);
+        const tgt = desc ? QSTART(eQ) : QEND(eQ);
         let state, verdict;
         if (target <= 0) {
           state = "closed";
@@ -2184,6 +2624,14 @@
           verdict = "متأخر عن الهدف الأسبوعي";
         }
         const reached = state === "done";
+        const lq = w.qEnd + d;
+        let leftSpan = null;
+        if (target > 0 && !reached && lq >= 0 && lq < QG.length) {
+          leftSpan = spanText(
+            desc ? [QSTART(eQ), QEND(lq)] : [QSTART(lq), QEND(eQ)],
+            desc,
+          );
+        }
         return {
           unit: p.unit,
           L: UNITS[p.unit].label,
@@ -2203,7 +2651,10 @@
           targetWords: unitWords(target, p.unit),
           targetSpan:
             target > 0
-              ? spanText([Math.min(from0, tgt), Math.max(from0, tgt)], desc)
+              ? spanText(
+                  desc ? [QSTART(eQ), QEND(sQ)] : [QSTART(sQ), QEND(eQ)],
+                  desc,
+                )
               : null,
           achievedSpan:
             w.achieved > 0
@@ -2215,13 +2666,7 @@
                   desc,
                 )
               : null,
-          leftSpan:
-            target > 0 && !reached
-              ? spanText(
-                  [Math.min(endAt + d, tgt), Math.max(endAt + d, tgt)],
-                  desc,
-                )
-              : null,
+          leftSpan,
         };
       }
       // Long-term goal: where the student should reach, measured from the furthest point memorized.
@@ -2385,11 +2830,18 @@
         const r = refOf(g);
         return "سورة " + sName(r.s) + " الآية " + r.a;
       }
+      // The two ends of a range as {s,a}, in reading order. Within one surah the ayat always read 1 → n.
+      // Across surahs a descending student starts at ayah 1 of the surah he reached first; the end is the last ayah reached.
+      function spanEnds(iv, desc) {
+        const lo = Math.min(iv[0], iv[1]),
+          hi = Math.max(iv[0], iv[1]);
+        const L = refOf(lo),
+          H = refOf(hi);
+        if (!desc || L.s === H.s) return [L, H];
+        return [{ s: H.s, a: 1 }, L];
+      }
       function spanText(iv, desc) {
-        const a = desc ? iv[1] : iv[0],
-          b = desc ? iv[0] : iv[1];
-        const A = refOf(a),
-          B = refOf(b);
+        const [A, B] = spanEnds(iv, desc);
         if (A.s === B.s)
           return (
             "سورة " + sName(A.s) + " من الآية " + A.a + " إلى الآية " + B.a
@@ -2424,7 +2876,7 @@
         return out;
       }
       function rangesList(s, field, from, to) {
-        const desc = dirOf(s) === "desc";
+        const desc = dirOf(s) === "desc" && field !== "rev";
         return spansIn(s, field, from, to).map((v) => spanText(v, desc));
       }
       function rangesHtml(s, field, from, to) {
@@ -2434,7 +2886,31 @@
       function overallSpan(s, field, from, to) {
         const iv = spansIn(s, field, from, to);
         if (!iv.length) return null;
-        return spanText([iv[0][0], iv[iv.length - 1][1]], dirOf(s) === "desc");
+        const desc = dirOf(s) === "desc" && field === "mem";
+        if (field !== "mem")
+          return spanText([iv[0][0], iv[iv.length - 1][1]], false);
+        // Descending students: the far end is the furthest point; the near end is the last ayah saved in the latest session.
+        const last = s.sessions
+          .filter(
+            (x) =>
+              x.att !== "closed" &&
+              validRange(x.mem) &&
+              (!from || x.date >= from) &&
+              (!to || x.date <= to),
+          )
+          .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+          .pop();
+        if (!desc)
+          return spanText(
+            [
+              iv[0][0],
+              last ? gi(last.mem.ts, last.mem.ta) : iv[iv.length - 1][1],
+            ],
+            false,
+          );
+        const far = iv[iv.length - 1][1],
+          near = last ? gi(last.mem.ts, last.mem.ta) : iv[0][0];
+        return spanText([Math.min(far, near), Math.max(far, near)], true);
       }
       // Every ayah memorized up to `end`, as a mark per global index.
       function memMark(s, end) {
@@ -2553,9 +3029,9 @@
           "</b>" +
           (sub ? "<small>" + sub + "</small>" : "") +
           "</div>";
-        const reach =
-          all.frontier >= 0 ? posText(all.frontier) : "لم يبدأ الحفظ بعد";
-        const unitLine = all.ref ? reachText(all).split(" · ")[1] || "" : "";
+        const rg = reachIdx(s, all);
+        const reach = rg >= 0 ? posText(rg) : "لم يبدأ الحفظ بعد";
+        const unitLine = rg >= 0 ? reachText(all, s).split(" · ")[1] || "" : "";
         let goalTile;
         if (!g) goalTile = tile("الهدف الأسبوعي", "لا توجد خطة");
         else {
@@ -2627,14 +3103,24 @@
         return t;
       }
 
-      function reachText(all) {
-        return all.ref
-          ? sName(all.ref.s) +
-              " الآية " +
-              all.ref.a +
-              " · " +
-              unitLabel(all.frontier, "quarter")
-          : "لم يبدأ الحفظ بعد";
+      // Where memorization stands: the end of the latest saved memorization session (by date), else the furthest point.
+      function reachIdx(s, all) {
+        if (s) {
+          const ms = s.sessions
+            .filter((x) => x.att !== "closed" && validRange(x.mem))
+            .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+          if (ms.length) {
+            const [lo, hi] = rspan(ms[ms.length - 1].mem);
+            return dirOf(s) === "desc" ? lo : hi;
+          }
+        }
+        return all.frontier;
+      }
+      function reachText(all, s) {
+        const g = reachIdx(s, all);
+        if (g < 0) return "لم يبدأ الحفظ بعد";
+        const r = refOf(g);
+        return sName(r.s) + " الآية " + r.a + " · الجزء " + juzOf(g);
       }
       function plainSummary(s, m, all, c) {
         if (!m.n && all.frontier < 0)
@@ -2654,7 +3140,7 @@
           "، وأتمّ " +
           all.surahsDone +
           " سورة. ";
-        t += "ويقف الحفظ عند " + reachText(all) + ".";
+        t += "ويقف الحفظ عند " + reachText(all, s) + ".";
         return t;
       }
       function recommendations(s, m, end) {
@@ -2892,7 +3378,7 @@
           ["الوضع العام", esc(statusOf(m))],
         ]);
         return (
-          '<article class="rep rp">' +
+          '<article class="rep rp rep-gen">' +
           reportHead("تقرير عام", teacher) +
           info +
           summaryCard(s, m, all, c, true) +
@@ -3010,7 +3496,7 @@
               (x.memGrade ? GRADE[x.memGrade] : "—") +
               "</td>" +
               "<td>" +
-              (validRange(x.rev) ? esc(spanText(rspan(x.rev), desc)) : "—") +
+              (validRange(x.rev) ? esc(spanText(rspan(x.rev), false)) : "—") +
               "</td><td>" +
               (x.revGrade ? GRADE[x.revGrade] : "—") +
               "</td></tr>",
@@ -3180,7 +3666,7 @@
               esc(r.s.level || "—") +
               "</small></td>" +
               "<td>" +
-              esc(reachText(r.all)) +
+              esc(reachText(r.all, r.s)) +
               "</td>" +
               "<td>" +
               esc(overallSpan(r.s, "mem", c.from, e) || "لا يوجد") +
@@ -3207,7 +3693,7 @@
           })
           .join("");
         return (
-          '<article class="rep rp">' +
+          '<article class="rep rp rep-grp">' +
           reportHead("تقرير جماعي", teacher) +
           pairGrid([
             ["عدد الطلاب", rows.length],
@@ -4046,8 +4532,8 @@
           const text = [
             x.date,
             x.note || "",
-            validRange(x.mem) ? rangeText(x.mem, true) : "",
-            validRange(x.rev) ? rangeText(x.rev, true) : "",
+            shortSpan(s, "mem", x),
+            shortSpan(s, "rev", x),
           ].join(" ");
           return text.indexOf(q) >= 0;
         });
@@ -4064,10 +4550,10 @@
             .slice(0, 30)
             .map((x) => {
               const mtxt = validRange(x.mem)
-                ? "حفظ: " + rangeText(x.mem, true)
+                ? "حفظ: " + shortSpan(s, "mem", x)
                 : "";
               const rtxt = validRange(x.rev)
-                ? "مراجعة: " + rangeText(x.rev, true)
+                ? "مراجعة: " + shortSpan(s, "rev", x)
                 : "";
               return (
                 '<div class="sess"><div><b>' +
@@ -4263,7 +4749,7 @@
             .join(" · ") +
           "</div>" +
           "<div>وصل إلى: <b>" +
-          esc(reachText(m)) +
+          esc(reachText(m, s)) +
           "</b></div>" +
           "<div>أجزاء مكتملة: <b>" +
           m.juzDone +
@@ -4492,7 +4978,7 @@
                 )
                 .join("") +
               "</div>" +
-              '<div class="chips" style="margin-top:12px"><button type="button" class="ghost" onclick="printReport()">طباعة / حفظ PDF</button></div>'
+              '<div class="chips" style="margin-top:12px"><button type="button" class="ghost" id="printBtn" onclick="printReport()">طباعة / حفظ PDF</button></div>'
             : '<p class="muted">لا يوجد طلاب بعد.</p>') +
           '</section><div id="preview" class="preview"></div>'
         );
@@ -4510,12 +4996,45 @@
         repTo = document.getElementById("rep-to").value;
         updatePreview();
       }
+      let printing = false;
       function printReport() {
         if (!repSel.size) {
           toast("اختر طالباً أو أكثر أولاً");
           return;
         }
-        window.print();
+        if (printing) return;
+        printing = true;
+        // The group table needs the width of a landscape page; the other reports stay portrait A4.
+        const pp = document.getElementById("print-page");
+        if (pp)
+          pp.textContent =
+            repType === "group"
+              ? "@page{size:A4 landscape;margin:8mm}"
+              : "@page{size:A4;margin:10mm}";
+        const btn = document.getElementById("printBtn");
+        const restore = () => {
+          printing = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "طباعة / حفظ PDF";
+          }
+          window.removeEventListener("afterprint", restore);
+        };
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "جاري تجهيز التقرير…";
+        }
+        window.addEventListener("afterprint", restore);
+        setTimeout(() => {
+          try {
+            window.print();
+          } catch (e) {
+            toast("تعذّر فتح نافذة الطباعة");
+            restore();
+            return;
+          }
+          setTimeout(restore, 4000); // fallback for browsers that do not fire afterprint
+        }, 30);
       }
       function updatePreview() {
         const list = data.students.filter((s) => repSel.has(s.id));
