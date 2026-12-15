@@ -922,6 +922,37 @@
         margin-top: 10px;
         color: var(--brand);
       }
+
+      .ro-banner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        align-items: center;
+        background: #fff6dd;
+        color: #5b4300;
+        border: 1px solid #e8c766;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin: 0 0 12px;
+        font-size: 14px;
+      }
+      .admin-card {
+        margin-bottom: 12px;
+      }
+      .admin-card h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      button:disabled,
+      input:disabled,
+      select:disabled,
+      textarea:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      #t-adm[hidden] {
+        display: none !important;
+      }
     </style>
 
     <style id="report-css">
@@ -1741,6 +1772,8 @@
     </header>
     <nav class="tabs" id="tabs">
       <button type="button" id="t-home" onclick="go('home')">الطلاب</button
+      ><button type="button" id="t-adm" onclick="go('admin')" hidden>
+        لوحة المشرف</button
       ><button type="button" id="t-rep" onclick="go('reports')">
         التقارير
       </button>
@@ -2317,8 +2350,41 @@
       let started = false,
         authChecked = false,
         unsubS = null,
-        unsubP = null;
+        unsubP = null,
+        unsubA = null,
+        unsubAll = null,
+        unsubT = null;
+      // Roles: a teacher sees only own halaqa. An admin (listed in admins/<uid>) can open any halaqa read-only.
+      let isAdmin = false,
+        ownStudents = [],
+        ownTeacher = "",
+        allStudents = [],
+        teacherDocs = {},
+        adminTarget = null;
+      function adminRO() {
+        return !!adminTarget && adminTarget !== me;
+      }
+      function roBlock() {
+        if (!adminRO()) return false;
+        toast("وضع القراءة فقط: لا يمكن التعديل من لوحة المشرف");
+        return true;
+      }
+      // What the screen shows: own halaqa, or the halaqa the admin opened (read-only).
+      function applyData() {
+        if (adminRO()) {
+          data.students = allStudents
+            .filter((x) => x._uid === adminTarget)
+            .map(({ _uid, ...r }) => r);
+          data.teacher =
+            (teacherDocs[adminTarget] && teacherDocs[adminTarget].teacher) ||
+            "";
+        } else {
+          data.students = ownStudents;
+          data.teacher = ownTeacher;
+        }
+      }
       function saveStudent(st) {
+        if (roBlock()) return;
         if (!me) {
           toast("سجّل الدخول أولاً");
           return;
@@ -2333,14 +2399,14 @@
         HDB.onUser((uid) => {
           authChecked = true;
           me = uid;
-          if (unsubS) {
-            unsubS();
-            unsubS = null;
-          }
-          if (unsubP) {
-            unsubP();
-            unsubP = null;
-          }
+          [unsubS, unsubP, unsubA, unsubAll, unsubT].forEach((f) => f && f());
+          unsubS = unsubP = unsubA = unsubAll = unsubT = null;
+          isAdmin = false;
+          adminTarget = null;
+          allStudents = [];
+          teacherDocs = {};
+          ownStudents = [];
+          ownTeacher = "";
           if (!uid) {
             data = { students: [], teacher: "" };
             ready = false;
@@ -2348,13 +2414,43 @@
             return;
           }
           unsubS = HDB.watchStudents(uid, (list, meta) => {
-            data.students = list;
+            ownStudents = list;
             ready = true;
             syncMeta = meta || {};
+            applyData();
             render();
           });
           unsubP = HDB.watchProfile(uid, (p) => {
-            data.teacher = p.teacher || "";
+            ownTeacher = p.teacher || "";
+            applyData();
+            render();
+          });
+          unsubA = HDB.watchIsAdmin(uid, (v) => {
+            isAdmin = v;
+            if (v && !unsubAll) {
+              unsubAll = HDB.watchAllStudents((list) => {
+                allStudents = list;
+                applyData();
+                render();
+              });
+              unsubT = HDB.watchAllTeachers((list) => {
+                teacherDocs = {};
+                list.forEach((t) => {
+                  teacherDocs[t.uid] = t;
+                });
+                applyData();
+                render();
+              });
+            }
+            if (!v) {
+              if (unsubAll) unsubAll();
+              if (unsubT) unsubT();
+              unsubAll = unsubT = null;
+              allStudents = [];
+              teacherDocs = {};
+              adminTarget = null;
+              applyData();
+            }
             render();
           });
         });
@@ -2404,6 +2500,7 @@
         toast("تم تسجيل الخروج");
       }
       function setTeacher(v) {
+        if (roBlock()) return;
         data.teacher = v.trim();
         if (me)
           HDB.saveProfile(me, { teacher: data.teacher }).then(
@@ -4001,6 +4098,7 @@
         });
       }
       function delStudent(btn) {
+        if (roBlock()) return;
         if (btn.dataset.armed !== "1") {
           btn.dataset.armed = "1";
           btn.textContent = "اضغط مرة أخرى للتأكيد";
@@ -4018,6 +4116,7 @@
       // Copies the teacher's students and sessions into a new account that signs in with a username.
       // The current account is only read, never changed or deleted.
       async function moveToUsername() {
+        if (roBlock()) return;
         const em = toEmail(document.getElementById("mv-user").value.trim());
         const pw = document.getElementById("mv-pass").value;
         if (!em) {
@@ -4237,6 +4336,7 @@
         toast("تم تجهيز النسخة الاحتياطية");
       }
       async function importBackup(input) {
+        if (roBlock()) return;
         const file = input.files && input.files[0];
         input.value = "";
         if (!file) return;
@@ -4998,7 +5098,7 @@
       }
       let printing = false;
       function printReport() {
-        if (!repSel.size) {
+        if (!repSel.size && view !== "adminAll") {
           toast("اختر طالباً أو أكثر أولاً");
           return;
         }
@@ -5054,6 +5154,146 @@
       }
 
       let lastKey = null;
+      // Admin: every halaqa, grouped by teacher.
+      function teacherGroups() {
+        const map = {};
+        allStudents.forEach((x) => {
+          (map[x._uid] = map[x._uid] || []).push(x);
+        });
+        Object.keys(teacherDocs).forEach((uid) => {
+          if (!map[uid]) map[uid] = [];
+        });
+        return Object.keys(map).map((uid) => ({
+          uid,
+          name:
+            (teacherDocs[uid] && teacherDocs[uid].teacher) || "حلقة بدون اسم",
+          list: map[uid].map(({ _uid, ...r }) => r),
+        }));
+      }
+      function adminView() {
+        const gs = teacherGroups(),
+          tot = gs.reduce((t, g) => t + g.list.length, 0);
+        const cards = gs
+          .map((g) => {
+            const ss = g.list.map((s) => ({
+              m: summarize(s, "", ""),
+              g: weekGoal(s, today()),
+            }));
+            const att = ss.reduce(
+              (a, x) => {
+                a.p += x.m.cnt.present + x.m.cnt.late;
+                a.t += x.m.cnt.present + x.m.cnt.late + x.m.cnt.absent;
+                return a;
+              },
+              { p: 0, t: 0 },
+            );
+            const pct = att.t ? Math.round((att.p / att.t) * 100) : null;
+            const goals = ss.filter((x) => x.g && x.g.state !== "closed");
+            const met = goals.filter((x) => x.g.state === "done").length;
+            return (
+              '<article class="card admin-card"><h3>' +
+              esc(g.name) +
+              "</h3>" +
+              '<p class="muted">عدد الطلاب: ' +
+              g.list.length +
+              " · نسبة الحضور: " +
+              (pct === null ? "—" : pct + "%") +
+              " · الهدف الأسبوعي: " +
+              (goals.length
+                ? met + " من " + goals.length + " حققوا الهدف"
+                : "لا توجد أهداف") +
+              "</p>" +
+              '<div class="chips"><button type="button" onclick="adminOpen(\'' +
+              g.uid +
+              "')\">فتح الحلقة (قراءة فقط)</button>" +
+              '<button type="button" class="ghost" onclick="adminReport(\'' +
+              g.uid +
+              "','group')\">تقرير جماعي</button>" +
+              '<button type="button" class="ghost" onclick="adminReport(\'' +
+              g.uid +
+              "','general')\">تقرير عام</button></div></article>"
+            );
+          })
+          .join("");
+        return (
+          '<section class="card"><h2>لوحة المشرف العام</h2><p class="muted">' +
+          gs.length +
+          " حلقة · " +
+          tot +
+          " طالباً. فتح الحلقة يتيح القراءة فقط.</p>" +
+          '<div class="chips"><button type="button" onclick="adminAllReport()">تقرير جماعي لجميع الحلقات</button></div></section>' +
+          (cards || '<p class="muted">لا توجد حلقات بعد.</p>')
+        );
+      }
+      function adminOpen(uid) {
+        adminTarget = uid;
+        applyData();
+        view = "home";
+        sel = null;
+        render();
+        window.scrollTo({ top: 0 });
+      }
+      function adminExit() {
+        adminTarget = null;
+        applyData();
+        view = "admin";
+        render();
+        window.scrollTo({ top: 0 });
+      }
+      function adminReport(uid, type) {
+        adminOpen(uid);
+        repSel = new Set(data.students.map((x) => x.id));
+        repType = type;
+        repFrom = "";
+        repTo = "";
+        view = "reports";
+        render();
+        window.scrollTo({ top: 0 });
+      }
+      function adminAllReport() {
+        view = "adminAll";
+        repType = "group";
+        render();
+        window.scrollTo({ top: 0 });
+      }
+      // One group report per halaqa; each starts on its own page (see the print rules).
+      function allHalaqatHtml() {
+        return teacherGroups()
+          .filter((g) => g.list.length)
+          .map((g) => renderReport(g.list, "group", g.name, "", ""))
+          .join("");
+      }
+      // Read-only mode: only navigation, reports and sorting stay usable; every other control is disabled.
+      const RO_OK =
+        /^(go\(|openStudent|printReport|setSort|setTag|setSessFilter|cycleTheme|exportBackup|signOutNow|adminOpen|adminExit|adminReport|adminAllReport|focusAdd|filterHome|sessSearch|togglePick|setType|setPeriod|repHideLog|hq=)/;
+      function lockControls() {
+        document
+          .querySelectorAll(
+            "#app button, #app input, #app select, #app textarea",
+          )
+          .forEach((el) => {
+            const on =
+              el.getAttribute("onclick") ||
+              el.getAttribute("oninput") ||
+              el.getAttribute("onchange") ||
+              "";
+            if (el.tagName === "BUTTON" && on && RO_OK.test(on)) return;
+            if (el.tagName === "INPUT" && on && RO_OK.test(on)) return;
+            if (el.tagName === "INPUT" && el.name === "rep-type") return;
+            el.disabled = true;
+          });
+        document.querySelectorAll("#app form").forEach((f) => {
+          f.onsubmit = (e) => e.preventDefault();
+        });
+      }
+      function roBanner() {
+        return (
+          '<div class="ro-banner" role="status"><b>معاينة فقط — صلاحية إشرافية</b><span>الحلقة: ' +
+          esc(data.teacher || "بدون اسم") +
+          "</span>" +
+          '<button type="button" class="ghost" onclick="adminExit()">العودة إلى لوحة المشرف</button></div>'
+        );
+      }
       function render() {
         renderRaw();
         afterRender();
@@ -5112,6 +5352,12 @@
       }
       function afterRender() {
         updateSync();
+        if (adminRO()) {
+          document
+            .getElementById("app")
+            .insertAdjacentHTML("afterbegin", roBanner());
+          lockControls();
+        }
         foldSections();
         const app = document.getElementById("app");
         const key = view + "|" + (sel || "") + "|" + (ready ? 1 : 0);
@@ -5155,7 +5401,14 @@
       function renderRaw() {
         document.getElementById("teacher").value = data.teacher || "";
         document.getElementById("t-home").className =
-          view === "reports" ? "" : "on";
+          view === "reports" || view === "admin" || view === "adminAll"
+            ? ""
+            : "on";
+        const ta = document.getElementById("t-adm");
+        if (ta) {
+          ta.hidden = !isAdmin;
+          ta.className = view === "admin" || view === "adminAll" ? "on" : "";
+        }
         document.getElementById("t-rep").className =
           view === "reports" ? "on" : "";
         const app = document.getElementById("app");
@@ -5171,6 +5424,19 @@
         if (!ready) {
           app.innerHTML =
             '<p class="muted" style="text-align:center">جاري تحميل البيانات…</p>';
+          return;
+        }
+        if (view === "admin" && isAdmin) {
+          app.innerHTML = adminView();
+          return;
+        }
+        if (view === "adminAll" && isAdmin) {
+          app.innerHTML =
+            '<section class="card"><h2>التقرير الجماعي لجميع الحلقات</h2><p class="muted">كل حلقة في صفحة مستقلة عند الطباعة أو الحفظ كـ PDF.</p>' +
+            '<div class="chips" style="margin-top:12px"><button type="button" class="ghost" id="printBtn" onclick="printReport()">طباعة / حفظ PDF</button></div></section>' +
+            '<div id="preview" class="preview">' +
+            allHalaqatHtml() +
+            "</div>";
           return;
         }
         if (view === "reports") {
@@ -5211,6 +5477,7 @@
       import {
         getFirestore,
         collection,
+        collectionGroup,
         doc,
         setDoc,
         deleteDoc,
@@ -5264,6 +5531,32 @@
           deleteDoc(doc(fs, "users", uid, "students", id)),
         saveProfile: (uid, p) =>
           setDoc(doc(fs, "users", uid), p, { merge: true }),
+        // Admin only: the admins/<uid> document decides; Firestore rules enforce it on the server too.
+        watchIsAdmin: (uid, cb) =>
+          onSnapshot(
+            doc(fs, "admins", uid),
+            (snap) => cb(snap.exists()),
+            onErr,
+          ),
+        watchAllStudents: (cb) =>
+          onSnapshot(
+            collectionGroup(fs, "students"),
+            (snap) =>
+              cb(
+                snap.docs.map((d) => ({
+                  id: d.id,
+                  _uid: d.ref.parent.parent.id,
+                  ...d.data(),
+                })),
+              ),
+            onErr,
+          ),
+        watchAllTeachers: (cb) =>
+          onSnapshot(
+            collection(fs, "users"),
+            (snap) => cb(snap.docs.map((d) => ({ uid: d.id, ...d.data() }))),
+            onErr,
+          ),
       };
       window.dispatchEvent(new Event("hdb-ready"));
     </script>
