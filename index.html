@@ -950,7 +950,10 @@
         opacity: 0.55;
         cursor: not-allowed;
       }
-      #t-adm[hidden] {
+      #t-adm[hidden],
+      #t-home[hidden],
+      #t-rep[hidden],
+      .teacher-chip [hidden] {
         display: none !important;
       }
     </style>
@@ -5409,6 +5412,13 @@
           ta.hidden = !isAdmin;
           ta.className = view === "admin" || view === "adminAll" ? "on" : "";
         }
+        // An admin account works only from the supervisor panel; a halaqa opened from it is read-only and shows the normal tabs.
+        const adminOnly = isAdmin && !adminRO();
+        document.getElementById("t-home").hidden = adminOnly;
+        document.getElementById("t-rep").hidden = adminOnly;
+        document.getElementById("teacher").hidden = adminOnly;
+        const tcl = document.querySelector(".teacher-chip > span");
+        if (tcl) tcl.hidden = adminOnly;
         document.getElementById("t-rep").className =
           view === "reports" ? "on" : "";
         const app = document.getElementById("app");
@@ -5426,6 +5436,7 @@
             '<p class="muted" style="text-align:center">جاري تحميل البيانات…</p>';
           return;
         }
+        if (isAdmin && !adminRO() && view !== "adminAll") view = "admin";
         if (view === "admin" && isAdmin) {
           app.innerHTML = adminView();
           return;
